@@ -5,7 +5,13 @@
 <p align="center"><strong>A desktop browser that works with your local AI model.</strong><br>
 Give it a task, watch it work, and check the result against the sources.</p>
 <p align="center">
-  <a href="#install-aster"><strong>Install Aster</strong></a> &nbsp; / &nbsp;
+  <strong>Download Aster</strong><br>
+  <a href="https://github.com/thingsbyt/Aster/releases/latest/download/Aster-Windows-x64.exe"><strong>Windows x64</strong></a> &nbsp; / &nbsp;
+  <a href="https://github.com/thingsbyt/Aster/releases/latest/download/Aster-Mac-arm64.dmg"><strong>Mac (Apple Silicon)</strong></a> &nbsp; / &nbsp;
+  <a href="https://github.com/thingsbyt/Aster/releases/latest/download/Aster-Mac-x64.dmg"><strong>Mac (Intel)</strong></a>
+</p>
+<p align="center">
+  <a href="#install-aster">Installation</a> &nbsp; / &nbsp;
   <a href="#connect-your-model">Connect a model</a> &nbsp; / &nbsp;
   <a href="#meet-pip">Meet Pip</a> &nbsp; / &nbsp;
   <a href="docs/SETUP.md">Setup &amp; help</a>
@@ -17,15 +23,17 @@ Give it a task, watch it work, and check the result against the sources.</p>
 
 ## Install Aster
 
-Look under **Assets** on the [Releases page](https://github.com/thingsbyt/Aster/releases). If there is no release yet, [start from source](#start-from-source). The desktop builds include the app runtime. Your model runs separately.
+Choose your computer below. No GitHub account, Git or Node.js required. Your model runs separately.
 
 | Computer | Download | Open |
 | --- | --- | --- |
-| Windows 64-bit (Intel or AMD) | **Aster-Windows-x64.exe** | Double-click to install for your account. |
-| Mac with Apple Silicon | **Aster-Mac-arm64.dmg** | Open and drag Aster into Applications. |
-| Mac with Intel | **Aster-Mac-x64.dmg** | Open and drag Aster into Applications. |
+| Windows 64-bit (Intel or AMD) | [**Download EXE**](https://github.com/thingsbyt/Aster/releases/latest/download/Aster-Windows-x64.exe) | Double-click to install for your account. |
+| Mac with Apple Silicon | [**Download DMG**](https://github.com/thingsbyt/Aster/releases/latest/download/Aster-Mac-arm64.dmg) | Open and drag Aster into Applications. |
+| Mac with Intel | [**Download DMG**](https://github.com/thingsbyt/Aster/releases/latest/download/Aster-Mac-x64.dmg) | Open and drag Aster into Applications. |
 
-On a Mac, **Apple menu > About This Mac** shows the chip. Windows development builds are unsigned. Mac development builds are not notarized by Apple.
+On a Mac, **Apple menu > About This Mac** shows the chip or processor. The Windows installer is unsigned. The Mac apps are ad-hoc signed and have no Apple notarization.
+
+[Release notes](https://github.com/thingsbyt/Aster/releases/latest) / [SHA-256 checksums](https://github.com/thingsbyt/Aster/releases/latest/download/SHA256SUMS.txt) / [Verify a download](docs/SETUP.md#verify-your-download) / [Run from source](#start-from-source)
 
 ### If your Mac says it cannot verify Aster
 
@@ -73,4 +81,4 @@ Model requests go to the server you choose. Visiting a site still contacts that 
 
 ---
 
-[First push, pull and builds](docs/MAINTAINERS.md) · [Setup and updates](docs/SETUP.md) · [MIT + NO CLAUDE (MITNC-1.0)](LICENSE) · [Third-party notices](THIRD_PARTY.md)
+[Clone, update and build](docs/MAINTAINERS.md#clone-and-pull) · [Setup and updates](docs/SETUP.md) · [MIT + NO CLAUDE (MITNC-1.0)](LICENSE) · [Third-party notices](THIRD_PARTY.md)

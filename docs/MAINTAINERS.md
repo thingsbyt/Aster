@@ -2,48 +2,11 @@
 
 [Home](../README.md) / [Install and move data](SETUP.md)
 
-## First push
-
-Start with the **Aster_GitHub** folder prepared for upload. It has a fresh Git history and no remote. Keep the installed app, old repositories, profile exports and Windows shortcuts outside this folder.
-
-1. Install [Git](https://git-scm.com/downloads). Sign in to GitHub and [create an empty repository](https://github.com/new) under **thingsbyt** called **Aster**. Choose **Public** only for a reviewed copy intended for everyone. Leave README, .gitignore and license unchecked. The custom license is already in the project.
-2. Open the folder containing this README in Command Prompt or Terminal. On Windows you can type `cmd` in File Explorer's address bar. Run these checks with [Node.js 24](https://nodejs.org/en/download) installed.
-
-```sh
-git status --short
-git log --oneline --all
-git remote -v
-node scripts/check-upload.cjs
-```
-
-The prepared folder should show a clean working tree, one commit, no remote and zero flags. Review the files, including pictures and any changes you made. The local scanner checks the index and current branch history for common credential patterns and private filenames. It reports counts and paths without printing possible secrets. It cannot recognize every personal detail. See [Before every push](#before-every-push).
-
-3. Check the repository owner and visibility. When ready to upload, run these two commands and sign in through the Git credential prompt if asked.
-
-```sh
-git remote add origin https://github.com/thingsbyt/Aster.git
-git push -u origin main
-```
-
-4. Refresh [the repository](https://github.com/thingsbyt/Aster). Check the visibility, the README images and **main**. The first push includes the installer workflow and starts checks for all three builds. It does not publish a release.
-
-### Starting with the Git bundle instead
-
-In the folder with the bundle, run the following. Unlike a source ZIP, the bundle includes the clean Git history.
-
-```sh
-git clone Aster_0.31.1.bundle Aster
-cd Aster
-git remote set-url origin https://github.com/thingsbyt/Aster.git
-git remote -v
-node scripts/check-upload.cjs
-```
-
-Review the files, then use only the push command from step 3. If a remote already exists, check its URL before changing it. Stop and compare histories if the destination has unexpected commits. Never put a token in the URL.
+For the desktop app, [download an installer](../README.md#install-aster). The instructions below are for working with the source code.
 
 ## Clone and pull
 
-On another computer, install Git and Node.js 24. Sign in with access to the repo. In the folder where you want the project, run the following once.
+Install [Git](https://git-scm.com/downloads) and [Node.js 24](https://nodejs.org/en/download). The public repository can be cloned without signing in. In the folder where you want the project, run these commands once.
 
 ```sh
 git clone https://github.com/thingsbyt/Aster.git
@@ -56,7 +19,7 @@ To update, quit Aster. In the clone, check `git status` and save any changes. Wi
 
 ## Before every push
 
-Check your Git author name and email with `git config user.name` and `git config user.email`. They travel with commits. Use your GitHub no-reply address if you want to keep your email private. Keep site data, credentials, screenshots of real work, workspace files, models, profiles, logs and backups out of the repo.
+Pushing requires write access and GitHub authentication. Keep credentials out of the remote URL. Check your Git author name and email with `git config user.name` and `git config user.email`. They travel with commits. Use your GitHub no-reply address if you want to keep your email private. Keep site data, credentials, screenshots of real work, workspace files, models, profiles, logs and backups out of the repo.
 
 For example, after editing the README, run these commands. Stage only the files you intended to change.
 
@@ -80,18 +43,18 @@ Stop on a flag or incomplete review. If a credential was committed, remove it fr
 3. Open the run and scroll to **Artifacts**. Choose **Aster-Windows-x64**, **Aster-Mac-arm64** or **Aster-Mac-x64**. Extract the archive and keep its checksum alongside the installer. The synthetic profile is a test fixture.
 4. [Install](SETUP.md#get-the-app) on a clean account on each platform. Confirm the correct icon, launch, connection on port 8081, PDF opening, restart, profile transfer and return to the original profile. Check both Mac chips. The launch test alone cannot prove the downloaded installer works.
 
-A Windows publisher certificate and Apple Developer ID signing and notarization are still outstanding. The Mac build uses an ad-hoc signature. Keep builds for development until you have verified the download experience. Never commit signing keys.
+A Windows publisher certificate and Apple Developer ID signing and notarization are still outstanding. The Mac build uses an ad-hoc signature. State the signing status in each release and verify the public downloads without signing in. Never commit signing keys.
 
 ## Prepare a release
 
-Only after reviewing all three builds, tag the tested commit on main. For this version, run the following.
+The [first release](https://github.com/thingsbyt/Aster/releases/tag/v0.31.1) is already published. For a new version, update the package version, lockfile and handbook together. Test the new commit on main, review all three builds and check that the version is unused. In the commands below, replace `vX.Y.Z` with the new tag.
 
 ```sh
-git tag v0.31.1
-git push origin v0.31.1
+git tag vX.Y.Z
+git push origin vX.Y.Z
 ```
 
-The version must match `package.json`. The workflow checks the three installers against their hashes and creates a **draft** with `SHA256SUMS.txt`. Check the draft files and notes before clicking **Publish release**. Manual runs never create a release. The Releases page shows installers to readers only after publication.
+The version must match `package.json`. The workflow checks the three installers against their hashes and creates a **draft** with `SHA256SUMS.txt`. Check the draft files and notes before clicking **Publish release**. Manual runs never create a release. Keep the asset filenames stable so the download links on the home page keep working. After publication, download all three installers and the checksum file without signing in. Verify the downloaded hashes.
 
 To compare a Windows download, run `Get-FileHash .\Aster-Windows-x64.exe -Algorithm SHA256` in PowerShell. On a Mac run `shasum -a 256 Aster-Mac-arm64.dmg` or substitute the Intel filename. Compare with the matching line in the release checksums.
 

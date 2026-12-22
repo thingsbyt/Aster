@@ -1,20 +1,20 @@
 # Setup and updates
 
-[Home](../README.md) / [First push and builds](MAINTAINERS.md)
+[Home](../README.md) / [Builds and releases](MAINTAINERS.md#build-and-check-installers)
 
 ## Get the app
 
-If [Releases](https://github.com/thingsbyt/Aster/releases) has a build, download the file for your processor under **Assets**. The generated source archives are for working with the code. You do not need Git or Node for the installer.
+These links download the latest release directly. You can install without signing in to GitHub or installing Git or Node.js. Your model runs separately.
 
-- **Windows x64** - Run `Aster-Windows-x64.exe`. It installs for your account. If you received the portable Windows ZIP instead, use **Extract All** to a new folder and open `Aster.exe`. Keep its files together.
-- **Apple Silicon** - Look for an Apple chip in **Apple menu > About This Mac**. Open `Aster-Mac-arm64.dmg`, drag the app to Applications and open it there.
-- **Intel Mac** - If you see **Processor** with Intel, use `Aster-Mac-x64.dmg` instead. Drag the app to Applications.
+- **Windows x64** - Download and run [Aster-Windows-x64.exe](https://github.com/thingsbyt/Aster/releases/latest/download/Aster-Windows-x64.exe). It installs for your account.
+- **Apple Silicon** - If **Apple menu > About This Mac** lists an Apple chip, open [Aster-Mac-arm64.dmg](https://github.com/thingsbyt/Aster/releases/latest/download/Aster-Mac-arm64.dmg) and drag Aster into Applications.
+- **Intel Mac** - If **About This Mac** lists an Intel processor, open [Aster-Mac-x64.dmg](https://github.com/thingsbyt/Aster/releases/latest/download/Aster-Mac-x64.dmg) and drag Aster into Applications.
 
-Windows builds are unsigned. Mac development builds use an ad-hoc signature and lack Apple Developer ID and notarization. For a Mac verification warning, see [the first-open instructions](../README.md#if-your-mac-says-it-cannot-verify-aster). Managed computers may prevent this exception. Contact your administrator if so.
+The Windows installer is unsigned. Mac apps use an ad-hoc signature and lack Apple Developer ID and notarization. For a Mac verification warning, see [the first-open instructions](../README.md#if-your-mac-says-it-cannot-verify-aster). Managed computers may prevent this exception. Contact your administrator if so.
 
 ## Verify your download
 
-Get the app and SHA256SUMS.txt from the same trusted release. In the downloads folder, run the command for your file.
+Get [SHA256SUMS.txt](https://github.com/thingsbyt/Aster/releases/latest/download/SHA256SUMS.txt) for the latest release. For an older installer, use the checksum file from its [matching release](https://github.com/thingsbyt/Aster/releases). In the downloads folder, run the command for your file.
 
 | Computer | Command |
 | --- | --- |
@@ -76,7 +76,7 @@ This is a snapshot. Copies do not sync or merge. Keep your passphrase separate a
 
 ## Update
 
-Export a backup first, then quit Aster. Install the new build or extract a portable ZIP into a fresh folder. For a Git checkout, [pull the latest code](MAINTAINERS.md#clone-and-pull) and open the launcher. On the same account, later versions of this edition reuse its profile. Choose Practice to try a new version separately.
+Export a backup first, then quit Aster. [Download the latest installer](#get-the-app) for your computer and install it. For a Git checkout, [pull the latest code](MAINTAINERS.md#clone-and-pull) and open the launcher. On the same account, later versions of this edition reuse its profile. Choose Practice to try a new version separately.
 
 ## Screenshots
 
