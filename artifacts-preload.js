@@ -1,0 +1,2 @@
+const {contextBridge,ipcRenderer}=require('electron');
+contextBridge.exposeInMainWorld('artifacts',{experiment:input=>ipcRenderer.invoke('artifact-experiment',input),onUpdate:fn=>ipcRenderer.on('artifacts-update',(_e,data)=>fn(data)),onTheme:fn=>ipcRenderer.on('theme-changed',(_e,theme)=>fn(theme)),open:id=>ipcRenderer.invoke('artifact-action',id),exportCopy:(id,revision,chatId)=>ipcRenderer.invoke('artifact-export',id,revision,chatId),copySource:id=>ipcRenderer.invoke('artifact-copy-source',id)});

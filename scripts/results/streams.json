@@ -1,0 +1,3502 @@
+{
+  "runs": 4,
+  "startRun": 0,
+  "checkpoints": [
+    0,
+    1,
+    2,
+    4,
+    6,
+    8,
+    12
+  ],
+  "mechanisms": {
+    "practice": {
+      "better": 8,
+      "equal": 0,
+      "worse": 0
+    },
+    "external": {
+      "better": 7,
+      "equal": 0,
+      "worse": 5
+    },
+    "learnedVsFixed": {
+      "better": 1,
+      "equal": 9,
+      "worse": 2
+    },
+    "replayVsReplayFixed": {
+      "better": 2,
+      "equal": 8,
+      "worse": 2
+    }
+  },
+  "rowsPerFamilyPerRun": 24,
+  "practiceFamilies": 8,
+  "externalFamilies": 12,
+  "summaries": {
+    "practice": {
+      "curve": {
+        "0": 37,
+        "1": 306,
+        "2": 532,
+        "4": 697,
+        "6": 746,
+        "8": 746,
+        "12": 750
+      },
+      "stats": {
+        "n": 768,
+        "base": 37,
+        "right": 750,
+        "wrong": 10,
+        "abstain": 8,
+        "gains": 715,
+        "losses": 2,
+        "gains6to12": 8,
+        "losses6to12": 4,
+        "shuffledRight": 138
+      },
+      "bestLeaf": 441
+    },
+    "external": {
+      "curve": {
+        "0": 390,
+        "1": 405,
+        "2": 495,
+        "4": 501,
+        "6": 502,
+        "8": 502,
+        "12": 493
+      },
+      "stats": {
+        "n": 1152,
+        "base": 390,
+        "right": 493,
+        "wrong": 309,
+        "abstain": 350,
+        "gains": 159,
+        "losses": 56,
+        "gains6to12": 17,
+        "losses6to12": 26,
+        "shuffledRight": 148
+      },
+      "bestLeaf": 390
+    }
+  },
+  "adaptation": {
+    "cold": {
+      "n": 1152,
+      "base": 390,
+      "right": 827,
+      "wrong": 127,
+      "abstain": 198,
+      "gains": 438,
+      "losses": 1,
+      "attempts": 6270,
+      "guided": 0,
+      "accepted": 20
+    },
+    "fixed": {
+      "n": 1152,
+      "base": 493,
+      "right": 820,
+      "wrong": 132,
+      "abstain": 200,
+      "gains": 329,
+      "losses": 2,
+      "attempts": 6435,
+      "guided": 0,
+      "accepted": 20,
+      "priorN": 9216,
+      "priorBase": 9000,
+      "priorRight": 5826,
+      "priorLost": 3175,
+      "priorWon": 1
+    },
+    "learned": {
+      "n": 1152,
+      "base": 493,
+      "right": 808,
+      "wrong": 145,
+      "abstain": 199,
+      "gains": 315,
+      "losses": 0,
+      "attempts": 6435,
+      "guided": 1501,
+      "accepted": 19,
+      "priorN": 9216,
+      "priorBase": 9000,
+      "priorRight": 6148,
+      "priorLost": 2854,
+      "priorWon": 2
+    },
+    "fragments": {
+      "n": 1152,
+      "base": 493,
+      "right": 770,
+      "wrong": 180,
+      "abstain": 202,
+      "gains": 277,
+      "losses": 0,
+      "attempts": 6435,
+      "guided": 0,
+      "accepted": 17,
+      "priorN": 9216,
+      "priorBase": 9000,
+      "priorRight": 6350,
+      "priorLost": 2650,
+      "priorWon": 0
+    },
+    "shuffledTraining": {
+      "n": 1152,
+      "base": 493,
+      "right": 493,
+      "wrong": 309,
+      "abstain": 350,
+      "gains": 0,
+      "losses": 0,
+      "attempts": 7920,
+      "guided": 1842,
+      "accepted": 0,
+      "priorN": 9216,
+      "priorBase": 9000,
+      "priorRight": 9000,
+      "priorLost": 0,
+      "priorWon": 0
+    },
+    "paired": {
+      "n": 1152,
+      "base": 820,
+      "right": 808,
+      "wrong": 145,
+      "abstain": 199,
+      "gains": 3,
+      "losses": 15
+    },
+    "replay": {
+      "n": 1152,
+      "base": 493,
+      "right": 812,
+      "wrong": 142,
+      "abstain": 198,
+      "gains": 319,
+      "losses": 0,
+      "attempts": 7260,
+      "guided": 1657,
+      "accepted": 20,
+      "priorN": 9216,
+      "priorBase": 9000,
+      "priorRight": 8962,
+      "priorLost": 43,
+      "priorWon": 5
+    },
+    "replayFixed": {
+      "n": 1152,
+      "base": 493,
+      "right": 822,
+      "wrong": 132,
+      "abstain": 198,
+      "gains": 331,
+      "losses": 2,
+      "attempts": 7260,
+      "guided": 0,
+      "accepted": 20,
+      "priorN": 9216,
+      "priorBase": 9000,
+      "priorRight": 8960,
+      "priorLost": 44,
+      "priorWon": 4
+    },
+    "replayPaired": {
+      "n": 1152,
+      "base": 822,
+      "right": 812,
+      "wrong": 142,
+      "abstain": 198,
+      "gains": 5,
+      "losses": 15
+    }
+  },
+  "families": {
+    "Damaged lettering": {
+      "curve": {
+        "0": 0,
+        "1": 72,
+        "2": 96,
+        "4": 96,
+        "6": 96,
+        "8": 96,
+        "12": 96
+      },
+      "stats": {
+        "n": 96,
+        "base": 0,
+        "right": 96,
+        "wrong": 0,
+        "abstain": 0,
+        "gains": 96,
+        "losses": 0,
+        "gains6to12": 0,
+        "losses6to12": 0,
+        "shuffledRight": 13
+      }
+    },
+    "Shorthand": {
+      "curve": {
+        "0": 37,
+        "1": 37,
+        "2": 36,
+        "4": 49,
+        "6": 83,
+        "8": 83,
+        "12": 81
+      },
+      "stats": {
+        "n": 96,
+        "base": 37,
+        "right": 81,
+        "wrong": 10,
+        "abstain": 5,
+        "gains": 46,
+        "losses": 2,
+        "gains6to12": 0,
+        "losses6to12": 2,
+        "shuffledRight": 17
+      }
+    },
+    "Joined labels": {
+      "curve": {
+        "0": 0,
+        "1": 72,
+        "2": 96,
+        "4": 96,
+        "6": 96,
+        "8": 96,
+        "12": 95
+      },
+      "stats": {
+        "n": 96,
+        "base": 0,
+        "right": 95,
+        "wrong": 0,
+        "abstain": 1,
+        "gains": 95,
+        "losses": 0,
+        "gains6to12": 0,
+        "losses6to12": 1,
+        "shuffledRight": 20
+      }
+    },
+    "Scrambled words": {
+      "curve": {
+        "0": 0,
+        "1": 72,
+        "2": 96,
+        "4": 96,
+        "6": 96,
+        "8": 96,
+        "12": 96
+      },
+      "stats": {
+        "n": 96,
+        "base": 0,
+        "right": 96,
+        "wrong": 0,
+        "abstain": 0,
+        "gains": 96,
+        "losses": 0,
+        "gains6to12": 0,
+        "losses6to12": 0,
+        "shuffledRight": 13
+      }
+    },
+    "Drifting readings": {
+      "curve": {
+        "0": 0,
+        "1": 24,
+        "2": 96,
+        "4": 96,
+        "6": 96,
+        "8": 96,
+        "12": 96
+      },
+      "stats": {
+        "n": 96,
+        "base": 0,
+        "right": 96,
+        "wrong": 0,
+        "abstain": 0,
+        "gains": 96,
+        "losses": 0,
+        "gains6to12": 0,
+        "losses6to12": 0,
+        "shuffledRight": 19
+      }
+    },
+    "Uneven amplification": {
+      "curve": {
+        "0": 0,
+        "1": 0,
+        "2": 72,
+        "4": 96,
+        "6": 96,
+        "8": 96,
+        "12": 96
+      },
+      "stats": {
+        "n": 96,
+        "base": 0,
+        "right": 96,
+        "wrong": 0,
+        "abstain": 0,
+        "gains": 96,
+        "losses": 0,
+        "gains6to12": 0,
+        "losses6to12": 0,
+        "shuffledRight": 18
+      }
+    },
+    "Mirror motion": {
+      "curve": {
+        "0": 0,
+        "1": 27,
+        "2": 38,
+        "4": 72,
+        "6": 87,
+        "8": 87,
+        "12": 94
+      },
+      "stats": {
+        "n": 96,
+        "base": 0,
+        "right": 94,
+        "wrong": 0,
+        "abstain": 2,
+        "gains": 94,
+        "losses": 0,
+        "gains6to12": 8,
+        "losses6to12": 1,
+        "shuffledRight": 16
+      }
+    },
+    "Pulse widths": {
+      "curve": {
+        "0": 0,
+        "1": 2,
+        "2": 2,
+        "4": 96,
+        "6": 96,
+        "8": 96,
+        "12": 96
+      },
+      "stats": {
+        "n": 96,
+        "base": 0,
+        "right": 96,
+        "wrong": 0,
+        "abstain": 0,
+        "gains": 96,
+        "losses": 0,
+        "gains6to12": 0,
+        "losses6to12": 0,
+        "shuffledRight": 22
+      }
+    },
+    "Meter totals": {
+      "curve": {
+        "0": 0,
+        "1": 2,
+        "2": 2,
+        "4": 2,
+        "6": 2,
+        "8": 2,
+        "12": 2
+      },
+      "stats": {
+        "n": 96,
+        "base": 0,
+        "right": 2,
+        "wrong": 23,
+        "abstain": 71,
+        "gains": 2,
+        "losses": 0,
+        "gains6to12": 0,
+        "losses6to12": 0,
+        "shuffledRight": 4
+      },
+      "adaptation": {
+        "cold": {
+          "n": 96,
+          "base": 0,
+          "right": 96,
+          "wrong": 0,
+          "abstain": 0,
+          "gains": 96,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 4
+        },
+        "fixed": {
+          "n": 96,
+          "base": 2,
+          "right": 96,
+          "wrong": 0,
+          "abstain": 0,
+          "gains": 94,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 4,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 0,
+          "priorLost": 750,
+          "priorWon": 0
+        },
+        "learned": {
+          "n": 96,
+          "base": 2,
+          "right": 96,
+          "wrong": 0,
+          "abstain": 0,
+          "gains": 94,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 173,
+          "accepted": 4,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 0,
+          "priorLost": 750,
+          "priorWon": 0
+        },
+        "fragments": {
+          "n": 96,
+          "base": 2,
+          "right": 96,
+          "wrong": 0,
+          "abstain": 0,
+          "gains": 94,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 4,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 0,
+          "priorLost": 750,
+          "priorWon": 0
+        },
+        "shuffledTraining": {
+          "n": 96,
+          "base": 2,
+          "right": 2,
+          "wrong": 23,
+          "abstain": 71,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 173,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "paired": {
+          "n": 96,
+          "base": 96,
+          "right": 96,
+          "wrong": 0,
+          "abstain": 0,
+          "gains": 0,
+          "losses": 0
+        },
+        "replay": {
+          "n": 96,
+          "base": 2,
+          "right": 96,
+          "wrong": 0,
+          "abstain": 0,
+          "gains": 94,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 173,
+          "accepted": 4,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "replayFixed": {
+          "n": 96,
+          "base": 2,
+          "right": 96,
+          "wrong": 0,
+          "abstain": 0,
+          "gains": 94,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 4,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "replayPaired": {
+          "n": 96,
+          "base": 96,
+          "right": 96,
+          "wrong": 0,
+          "abstain": 0,
+          "gains": 0,
+          "losses": 0
+        }
+      }
+    },
+    "Switch bounce": {
+      "curve": {
+        "0": 96,
+        "1": 96,
+        "2": 95,
+        "4": 95,
+        "6": 95,
+        "8": 95,
+        "12": 87
+      },
+      "stats": {
+        "n": 96,
+        "base": 96,
+        "right": 87,
+        "wrong": 0,
+        "abstain": 9,
+        "gains": 0,
+        "losses": 9,
+        "gains6to12": 0,
+        "losses6to12": 8,
+        "shuffledRight": 20
+      },
+      "adaptation": {
+        "cold": {
+          "n": 96,
+          "base": 96,
+          "right": 96,
+          "wrong": 0,
+          "abstain": 0,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 330,
+          "guided": 0,
+          "accepted": 0
+        },
+        "fixed": {
+          "n": 96,
+          "base": 87,
+          "right": 96,
+          "wrong": 0,
+          "abstain": 0,
+          "gains": 9,
+          "losses": 0,
+          "attempts": 495,
+          "guided": 0,
+          "accepted": 2,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 525,
+          "priorLost": 226,
+          "priorWon": 1
+        },
+        "learned": {
+          "n": 96,
+          "base": 87,
+          "right": 96,
+          "wrong": 0,
+          "abstain": 0,
+          "gains": 9,
+          "losses": 0,
+          "attempts": 495,
+          "guided": 129,
+          "accepted": 2,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 517,
+          "priorLost": 234,
+          "priorWon": 1
+        },
+        "fragments": {
+          "n": 96,
+          "base": 87,
+          "right": 96,
+          "wrong": 0,
+          "abstain": 0,
+          "gains": 9,
+          "losses": 0,
+          "attempts": 495,
+          "guided": 0,
+          "accepted": 2,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 499,
+          "priorLost": 251,
+          "priorWon": 0
+        },
+        "shuffledTraining": {
+          "n": 96,
+          "base": 87,
+          "right": 87,
+          "wrong": 0,
+          "abstain": 9,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 173,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "paired": {
+          "n": 96,
+          "base": 96,
+          "right": 96,
+          "wrong": 0,
+          "abstain": 0,
+          "gains": 0,
+          "losses": 0
+        },
+        "replay": {
+          "n": 96,
+          "base": 87,
+          "right": 95,
+          "wrong": 0,
+          "abstain": 1,
+          "gains": 8,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 158,
+          "accepted": 1,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 752,
+          "priorLost": 0,
+          "priorWon": 2
+        },
+        "replayFixed": {
+          "n": 96,
+          "base": 87,
+          "right": 95,
+          "wrong": 0,
+          "abstain": 1,
+          "gains": 8,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 1,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 752,
+          "priorLost": 0,
+          "priorWon": 2
+        },
+        "replayPaired": {
+          "n": 96,
+          "base": 95,
+          "right": 95,
+          "wrong": 0,
+          "abstain": 1,
+          "gains": 0,
+          "losses": 0
+        }
+      }
+    },
+    "Race placements": {
+      "curve": {
+        "0": 0,
+        "1": 0,
+        "2": 70,
+        "4": 94,
+        "6": 94,
+        "8": 94,
+        "12": 94
+      },
+      "stats": {
+        "n": 96,
+        "base": 0,
+        "right": 94,
+        "wrong": 0,
+        "abstain": 2,
+        "gains": 94,
+        "losses": 0,
+        "gains6to12": 0,
+        "losses6to12": 0,
+        "shuffledRight": 20
+      },
+      "adaptation": {
+        "cold": {
+          "n": 96,
+          "base": 0,
+          "right": 94,
+          "wrong": 0,
+          "abstain": 2,
+          "gains": 94,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 4
+        },
+        "fixed": {
+          "n": 96,
+          "base": 94,
+          "right": 94,
+          "wrong": 0,
+          "abstain": 2,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 165,
+          "guided": 0,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "learned": {
+          "n": 96,
+          "base": 94,
+          "right": 94,
+          "wrong": 0,
+          "abstain": 2,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 165,
+          "guided": 32,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "fragments": {
+          "n": 96,
+          "base": 94,
+          "right": 94,
+          "wrong": 0,
+          "abstain": 2,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 165,
+          "guided": 0,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "shuffledTraining": {
+          "n": 96,
+          "base": 94,
+          "right": 94,
+          "wrong": 0,
+          "abstain": 2,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 173,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "paired": {
+          "n": 96,
+          "base": 94,
+          "right": 94,
+          "wrong": 0,
+          "abstain": 2,
+          "gains": 0,
+          "losses": 0
+        },
+        "replay": {
+          "n": 96,
+          "base": 94,
+          "right": 94,
+          "wrong": 0,
+          "abstain": 2,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 330,
+          "guided": 61,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "replayFixed": {
+          "n": 96,
+          "base": 94,
+          "right": 94,
+          "wrong": 0,
+          "abstain": 2,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 330,
+          "guided": 0,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "replayPaired": {
+          "n": 96,
+          "base": 94,
+          "right": 94,
+          "wrong": 0,
+          "abstain": 2,
+          "gains": 0,
+          "losses": 0
+        }
+      }
+    },
+    "Striped tape": {
+      "curve": {
+        "0": 9,
+        "1": 9,
+        "2": 9,
+        "4": 5,
+        "6": 7,
+        "8": 7,
+        "12": 5
+      },
+      "stats": {
+        "n": 96,
+        "base": 9,
+        "right": 5,
+        "wrong": 28,
+        "abstain": 63,
+        "gains": 3,
+        "losses": 7,
+        "gains6to12": 2,
+        "losses6to12": 4,
+        "shuffledRight": 5
+      },
+      "adaptation": {
+        "cold": {
+          "n": 96,
+          "base": 9,
+          "right": 9,
+          "wrong": 48,
+          "abstain": 39,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 0
+        },
+        "fixed": {
+          "n": 96,
+          "base": 5,
+          "right": 5,
+          "wrong": 28,
+          "abstain": 63,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "learned": {
+          "n": 96,
+          "base": 5,
+          "right": 5,
+          "wrong": 28,
+          "abstain": 63,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 173,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "fragments": {
+          "n": 96,
+          "base": 5,
+          "right": 5,
+          "wrong": 28,
+          "abstain": 63,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "shuffledTraining": {
+          "n": 96,
+          "base": 5,
+          "right": 5,
+          "wrong": 28,
+          "abstain": 63,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 173,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "paired": {
+          "n": 96,
+          "base": 5,
+          "right": 5,
+          "wrong": 28,
+          "abstain": 63,
+          "gains": 0,
+          "losses": 0
+        },
+        "replay": {
+          "n": 96,
+          "base": 5,
+          "right": 5,
+          "wrong": 28,
+          "abstain": 63,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 173,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "replayFixed": {
+          "n": 96,
+          "base": 5,
+          "right": 5,
+          "wrong": 28,
+          "abstain": 63,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "replayPaired": {
+          "n": 96,
+          "base": 5,
+          "right": 5,
+          "wrong": 28,
+          "abstain": 63,
+          "gains": 0,
+          "losses": 0
+        }
+      }
+    },
+    "Plotter trace": {
+      "curve": {
+        "0": 0,
+        "1": 0,
+        "2": 8,
+        "4": 7,
+        "6": 10,
+        "8": 10,
+        "12": 10
+      },
+      "stats": {
+        "n": 96,
+        "base": 0,
+        "right": 10,
+        "wrong": 55,
+        "abstain": 31,
+        "gains": 10,
+        "losses": 0,
+        "gains6to12": 2,
+        "losses6to12": 2,
+        "shuffledRight": 13
+      },
+      "adaptation": {
+        "cold": {
+          "n": 96,
+          "base": 0,
+          "right": 0,
+          "wrong": 0,
+          "abstain": 96,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 0
+        },
+        "fixed": {
+          "n": 96,
+          "base": 10,
+          "right": 10,
+          "wrong": 55,
+          "abstain": 31,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "learned": {
+          "n": 96,
+          "base": 10,
+          "right": 10,
+          "wrong": 55,
+          "abstain": 31,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 173,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "fragments": {
+          "n": 96,
+          "base": 10,
+          "right": 10,
+          "wrong": 55,
+          "abstain": 31,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "shuffledTraining": {
+          "n": 96,
+          "base": 10,
+          "right": 10,
+          "wrong": 55,
+          "abstain": 31,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 171,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "paired": {
+          "n": 96,
+          "base": 10,
+          "right": 10,
+          "wrong": 55,
+          "abstain": 31,
+          "gains": 0,
+          "losses": 0
+        },
+        "replay": {
+          "n": 96,
+          "base": 10,
+          "right": 10,
+          "wrong": 55,
+          "abstain": 31,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 173,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "replayFixed": {
+          "n": 96,
+          "base": 10,
+          "right": 10,
+          "wrong": 55,
+          "abstain": 31,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "replayPaired": {
+          "n": 96,
+          "base": 10,
+          "right": 10,
+          "wrong": 55,
+          "abstain": 31,
+          "gains": 0,
+          "losses": 0
+        }
+      }
+    },
+    "Seven segment display": {
+      "curve": {
+        "0": 11,
+        "1": 11,
+        "2": 8,
+        "4": 0,
+        "6": 2,
+        "8": 2,
+        "12": 2
+      },
+      "stats": {
+        "n": 96,
+        "base": 11,
+        "right": 2,
+        "wrong": 4,
+        "abstain": 90,
+        "gains": 2,
+        "losses": 11,
+        "gains6to12": 2,
+        "losses6to12": 2,
+        "shuffledRight": 0
+      },
+      "adaptation": {
+        "cold": {
+          "n": 96,
+          "base": 11,
+          "right": 11,
+          "wrong": 45,
+          "abstain": 40,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 0
+        },
+        "fixed": {
+          "n": 96,
+          "base": 2,
+          "right": 2,
+          "wrong": 4,
+          "abstain": 90,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "learned": {
+          "n": 96,
+          "base": 2,
+          "right": 2,
+          "wrong": 4,
+          "abstain": 90,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 173,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "fragments": {
+          "n": 96,
+          "base": 2,
+          "right": 2,
+          "wrong": 4,
+          "abstain": 90,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "shuffledTraining": {
+          "n": 96,
+          "base": 2,
+          "right": 2,
+          "wrong": 4,
+          "abstain": 90,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 173,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "paired": {
+          "n": 96,
+          "base": 2,
+          "right": 2,
+          "wrong": 4,
+          "abstain": 90,
+          "gains": 0,
+          "losses": 0
+        },
+        "replay": {
+          "n": 96,
+          "base": 2,
+          "right": 2,
+          "wrong": 4,
+          "abstain": 90,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 173,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "replayFixed": {
+          "n": 96,
+          "base": 2,
+          "right": 2,
+          "wrong": 4,
+          "abstain": 90,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "replayPaired": {
+          "n": 96,
+          "base": 2,
+          "right": 2,
+          "wrong": 4,
+          "abstain": 90,
+          "gains": 0,
+          "losses": 0
+        }
+      }
+    },
+    "Clock rollover": {
+      "curve": {
+        "0": 1,
+        "1": 4,
+        "2": 4,
+        "4": 3,
+        "6": 5,
+        "8": 5,
+        "12": 6
+      },
+      "stats": {
+        "n": 96,
+        "base": 1,
+        "right": 6,
+        "wrong": 38,
+        "abstain": 52,
+        "gains": 5,
+        "losses": 0,
+        "gains6to12": 2,
+        "losses6to12": 1,
+        "shuffledRight": 9
+      },
+      "adaptation": {
+        "cold": {
+          "n": 96,
+          "base": 1,
+          "right": 95,
+          "wrong": 0,
+          "abstain": 1,
+          "gains": 94,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 4
+        },
+        "fixed": {
+          "n": 96,
+          "base": 6,
+          "right": 95,
+          "wrong": 0,
+          "abstain": 1,
+          "gains": 89,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 4,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 0,
+          "priorLost": 750,
+          "priorWon": 0
+        },
+        "learned": {
+          "n": 96,
+          "base": 6,
+          "right": 95,
+          "wrong": 0,
+          "abstain": 1,
+          "gains": 89,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 173,
+          "accepted": 4,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 11,
+          "priorLost": 740,
+          "priorWon": 1
+        },
+        "fragments": {
+          "n": 96,
+          "base": 6,
+          "right": 95,
+          "wrong": 0,
+          "abstain": 1,
+          "gains": 89,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 4,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 7,
+          "priorLost": 743,
+          "priorWon": 0
+        },
+        "shuffledTraining": {
+          "n": 96,
+          "base": 6,
+          "right": 6,
+          "wrong": 38,
+          "abstain": 52,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 173,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "paired": {
+          "n": 96,
+          "base": 95,
+          "right": 95,
+          "wrong": 0,
+          "abstain": 1,
+          "gains": 0,
+          "losses": 0
+        },
+        "replay": {
+          "n": 96,
+          "base": 6,
+          "right": 95,
+          "wrong": 0,
+          "abstain": 1,
+          "gains": 89,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 173,
+          "accepted": 4,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 733,
+          "priorLost": 18,
+          "priorWon": 1
+        },
+        "replayFixed": {
+          "n": 96,
+          "base": 6,
+          "right": 95,
+          "wrong": 0,
+          "abstain": 1,
+          "gains": 89,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 4,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 732,
+          "priorLost": 18,
+          "priorWon": 0
+        },
+        "replayPaired": {
+          "n": 96,
+          "base": 95,
+          "right": 95,
+          "wrong": 0,
+          "abstain": 1,
+          "gains": 0,
+          "losses": 0
+        }
+      }
+    },
+    "Melody fragment": {
+      "curve": {
+        "0": 21,
+        "1": 29,
+        "2": 49,
+        "4": 49,
+        "6": 49,
+        "8": 49,
+        "12": 49
+      },
+      "stats": {
+        "n": 96,
+        "base": 21,
+        "right": 49,
+        "wrong": 34,
+        "abstain": 13,
+        "gains": 28,
+        "losses": 0,
+        "gains6to12": 0,
+        "losses6to12": 0,
+        "shuffledRight": 15
+      },
+      "adaptation": {
+        "cold": {
+          "n": 96,
+          "base": 21,
+          "right": 91,
+          "wrong": 0,
+          "abstain": 5,
+          "gains": 70,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 4
+        },
+        "fixed": {
+          "n": 96,
+          "base": 49,
+          "right": 95,
+          "wrong": 0,
+          "abstain": 1,
+          "gains": 46,
+          "losses": 0,
+          "attempts": 495,
+          "guided": 0,
+          "accepted": 3,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 514,
+          "priorLost": 236,
+          "priorWon": 0
+        },
+        "learned": {
+          "n": 96,
+          "base": 49,
+          "right": 96,
+          "wrong": 0,
+          "abstain": 0,
+          "gains": 47,
+          "losses": 0,
+          "attempts": 495,
+          "guided": 130,
+          "accepted": 3,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 475,
+          "priorLost": 275,
+          "priorWon": 0
+        },
+        "fragments": {
+          "n": 96,
+          "base": 49,
+          "right": 95,
+          "wrong": 0,
+          "abstain": 1,
+          "gains": 46,
+          "losses": 0,
+          "attempts": 495,
+          "guided": 0,
+          "accepted": 3,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 501,
+          "priorLost": 249,
+          "priorWon": 0
+        },
+        "shuffledTraining": {
+          "n": 96,
+          "base": 49,
+          "right": 49,
+          "wrong": 34,
+          "abstain": 13,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 173,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "paired": {
+          "n": 96,
+          "base": 95,
+          "right": 96,
+          "wrong": 0,
+          "abstain": 0,
+          "gains": 1,
+          "losses": 0
+        },
+        "replay": {
+          "n": 96,
+          "base": 49,
+          "right": 96,
+          "wrong": 0,
+          "abstain": 0,
+          "gains": 47,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 157,
+          "accepted": 3,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 748,
+          "priorLost": 2,
+          "priorWon": 0
+        },
+        "replayFixed": {
+          "n": 96,
+          "base": 49,
+          "right": 94,
+          "wrong": 2,
+          "abstain": 0,
+          "gains": 45,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 3,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 745,
+          "priorLost": 5,
+          "priorWon": 0
+        },
+        "replayPaired": {
+          "n": 96,
+          "base": 94,
+          "right": 96,
+          "wrong": 0,
+          "abstain": 0,
+          "gains": 2,
+          "losses": 0
+        }
+      }
+    },
+    "Vowel omission": {
+      "curve": {
+        "0": 96,
+        "1": 96,
+        "2": 92,
+        "4": 92,
+        "6": 94,
+        "8": 94,
+        "12": 92
+      },
+      "stats": {
+        "n": 96,
+        "base": 96,
+        "right": 92,
+        "wrong": 4,
+        "abstain": 0,
+        "gains": 0,
+        "losses": 4,
+        "gains6to12": 0,
+        "losses6to12": 2,
+        "shuffledRight": 15
+      },
+      "adaptation": {
+        "cold": {
+          "n": 96,
+          "base": 96,
+          "right": 96,
+          "wrong": 0,
+          "abstain": 0,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 0,
+          "guided": 0,
+          "accepted": 0
+        },
+        "fixed": {
+          "n": 96,
+          "base": 92,
+          "right": 94,
+          "wrong": 2,
+          "abstain": 0,
+          "gains": 2,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 2,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 457,
+          "priorLost": 293,
+          "priorWon": 0
+        },
+        "learned": {
+          "n": 96,
+          "base": 92,
+          "right": 94,
+          "wrong": 2,
+          "abstain": 0,
+          "gains": 2,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 115,
+          "accepted": 2,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 447,
+          "priorLost": 303,
+          "priorWon": 0
+        },
+        "fragments": {
+          "n": 96,
+          "base": 92,
+          "right": 94,
+          "wrong": 2,
+          "abstain": 0,
+          "gains": 2,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 2,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 457,
+          "priorLost": 293,
+          "priorWon": 0
+        },
+        "shuffledTraining": {
+          "n": 96,
+          "base": 92,
+          "right": 92,
+          "wrong": 4,
+          "abstain": 0,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 115,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "paired": {
+          "n": 96,
+          "base": 94,
+          "right": 94,
+          "wrong": 2,
+          "abstain": 0,
+          "gains": 0,
+          "losses": 0
+        },
+        "replay": {
+          "n": 96,
+          "base": 92,
+          "right": 94,
+          "wrong": 2,
+          "abstain": 0,
+          "gains": 2,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 115,
+          "accepted": 2,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 747,
+          "priorLost": 3,
+          "priorWon": 0
+        },
+        "replayFixed": {
+          "n": 96,
+          "base": 92,
+          "right": 93,
+          "wrong": 3,
+          "abstain": 0,
+          "gains": 1,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 1,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 747,
+          "priorLost": 3,
+          "priorWon": 0
+        },
+        "replayPaired": {
+          "n": 96,
+          "base": 93,
+          "right": 94,
+          "wrong": 2,
+          "abstain": 0,
+          "gains": 1,
+          "losses": 0
+        }
+      }
+    },
+    "Key displacement": {
+      "curve": {
+        "0": 11,
+        "1": 11,
+        "2": 12,
+        "4": 12,
+        "6": 11,
+        "8": 11,
+        "12": 17
+      },
+      "stats": {
+        "n": 96,
+        "base": 11,
+        "right": 17,
+        "wrong": 71,
+        "abstain": 8,
+        "gains": 9,
+        "losses": 3,
+        "gains6to12": 8,
+        "losses6to12": 2,
+        "shuffledRight": 11
+      },
+      "adaptation": {
+        "cold": {
+          "n": 96,
+          "base": 11,
+          "right": 94,
+          "wrong": 0,
+          "abstain": 2,
+          "gains": 84,
+          "losses": 1,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 4
+        },
+        "fixed": {
+          "n": 96,
+          "base": 17,
+          "right": 94,
+          "wrong": 0,
+          "abstain": 2,
+          "gains": 78,
+          "losses": 1,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 4,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 17,
+          "priorLost": 733,
+          "priorWon": 0
+        },
+        "learned": {
+          "n": 96,
+          "base": 17,
+          "right": 91,
+          "wrong": 4,
+          "abstain": 1,
+          "gains": 74,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 115,
+          "accepted": 4,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 198,
+          "priorLost": 552,
+          "priorWon": 0
+        },
+        "fragments": {
+          "n": 96,
+          "base": 17,
+          "right": 54,
+          "wrong": 39,
+          "abstain": 3,
+          "gains": 37,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 2,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 386,
+          "priorLost": 364,
+          "priorWon": 0
+        },
+        "shuffledTraining": {
+          "n": 96,
+          "base": 17,
+          "right": 17,
+          "wrong": 71,
+          "abstain": 8,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 115,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "paired": {
+          "n": 96,
+          "base": 94,
+          "right": 91,
+          "wrong": 4,
+          "abstain": 1,
+          "gains": 1,
+          "losses": 4
+        },
+        "replay": {
+          "n": 96,
+          "base": 17,
+          "right": 88,
+          "wrong": 6,
+          "abstain": 2,
+          "gains": 71,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 115,
+          "accepted": 4,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 735,
+          "priorLost": 15,
+          "priorWon": 0
+        },
+        "replayFixed": {
+          "n": 96,
+          "base": 17,
+          "right": 91,
+          "wrong": 2,
+          "abstain": 3,
+          "gains": 75,
+          "losses": 1,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 4,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 738,
+          "priorLost": 12,
+          "priorWon": 0
+        },
+        "replayPaired": {
+          "n": 96,
+          "base": 91,
+          "right": 88,
+          "wrong": 6,
+          "abstain": 2,
+          "gains": 1,
+          "losses": 4
+        }
+      }
+    },
+    "Rolling captions": {
+      "curve": {
+        "0": 95,
+        "1": 96,
+        "2": 96,
+        "4": 96,
+        "6": 96,
+        "8": 96,
+        "12": 96
+      },
+      "stats": {
+        "n": 96,
+        "base": 95,
+        "right": 96,
+        "wrong": 0,
+        "abstain": 0,
+        "gains": 1,
+        "losses": 0,
+        "gains6to12": 0,
+        "losses6to12": 0,
+        "shuffledRight": 17
+      },
+      "adaptation": {
+        "cold": {
+          "n": 96,
+          "base": 95,
+          "right": 95,
+          "wrong": 1,
+          "abstain": 0,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 0,
+          "guided": 0,
+          "accepted": 0
+        },
+        "fixed": {
+          "n": 96,
+          "base": 96,
+          "right": 96,
+          "wrong": 0,
+          "abstain": 0,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 0,
+          "guided": 0,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "learned": {
+          "n": 96,
+          "base": 96,
+          "right": 96,
+          "wrong": 0,
+          "abstain": 0,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 0,
+          "guided": 0,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "fragments": {
+          "n": 96,
+          "base": 96,
+          "right": 96,
+          "wrong": 0,
+          "abstain": 0,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 0,
+          "guided": 0,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "shuffledTraining": {
+          "n": 96,
+          "base": 96,
+          "right": 96,
+          "wrong": 0,
+          "abstain": 0,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 115,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "paired": {
+          "n": 96,
+          "base": 96,
+          "right": 96,
+          "wrong": 0,
+          "abstain": 0,
+          "gains": 0,
+          "losses": 0
+        },
+        "replay": {
+          "n": 96,
+          "base": 96,
+          "right": 96,
+          "wrong": 0,
+          "abstain": 0,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 330,
+          "guided": 71,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "replayFixed": {
+          "n": 96,
+          "base": 96,
+          "right": 96,
+          "wrong": 0,
+          "abstain": 0,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 330,
+          "guided": 0,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "replayPaired": {
+          "n": 96,
+          "base": 96,
+          "right": 96,
+          "wrong": 0,
+          "abstain": 0,
+          "gains": 0,
+          "losses": 0
+        }
+      }
+    },
+    "Word endings": {
+      "curve": {
+        "0": 50,
+        "1": 51,
+        "2": 50,
+        "4": 46,
+        "6": 37,
+        "8": 37,
+        "12": 33
+      },
+      "stats": {
+        "n": 96,
+        "base": 50,
+        "right": 33,
+        "wrong": 52,
+        "abstain": 11,
+        "gains": 5,
+        "losses": 22,
+        "gains6to12": 1,
+        "losses6to12": 5,
+        "shuffledRight": 19
+      },
+      "adaptation": {
+        "cold": {
+          "n": 96,
+          "base": 50,
+          "right": 50,
+          "wrong": 33,
+          "abstain": 13,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 0
+        },
+        "fixed": {
+          "n": 96,
+          "base": 33,
+          "right": 43,
+          "wrong": 43,
+          "abstain": 10,
+          "gains": 11,
+          "losses": 1,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 1,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 563,
+          "priorLost": 187,
+          "priorWon": 0
+        },
+        "learned": {
+          "n": 96,
+          "base": 33,
+          "right": 33,
+          "wrong": 52,
+          "abstain": 11,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 115,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "fragments": {
+          "n": 96,
+          "base": 33,
+          "right": 33,
+          "wrong": 52,
+          "abstain": 11,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "shuffledTraining": {
+          "n": 96,
+          "base": 33,
+          "right": 33,
+          "wrong": 52,
+          "abstain": 11,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 115,
+          "accepted": 0,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 750,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "paired": {
+          "n": 96,
+          "base": 43,
+          "right": 33,
+          "wrong": 52,
+          "abstain": 11,
+          "gains": 1,
+          "losses": 11
+        },
+        "replay": {
+          "n": 96,
+          "base": 33,
+          "right": 41,
+          "wrong": 47,
+          "abstain": 8,
+          "gains": 8,
+          "losses": 0,
+          "attempts": 660,
+          "guided": 115,
+          "accepted": 2,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 747,
+          "priorLost": 5,
+          "priorWon": 2
+        },
+        "replayFixed": {
+          "n": 96,
+          "base": 33,
+          "right": 51,
+          "wrong": 38,
+          "abstain": 7,
+          "gains": 19,
+          "losses": 1,
+          "attempts": 660,
+          "guided": 0,
+          "accepted": 3,
+          "priorN": 768,
+          "priorBase": 750,
+          "priorRight": 746,
+          "priorLost": 6,
+          "priorWon": 2
+        },
+        "replayPaired": {
+          "n": 96,
+          "base": 51,
+          "right": 41,
+          "wrong": 47,
+          "abstain": 8,
+          "gains": 1,
+          "losses": 11
+        }
+      }
+    }
+  },
+  "details": [
+    {
+      "run": 0,
+      "log": [
+        {
+          "kind": 4,
+          "retained": true,
+          "tries": 165
+        },
+        {
+          "kind": 5,
+          "retained": true,
+          "tries": 165
+        },
+        {
+          "kind": 7,
+          "retained": true,
+          "tries": 165
+        },
+        {
+          "kind": 1,
+          "retained": true,
+          "tries": 165
+        },
+        {
+          "kind": 6,
+          "retained": false,
+          "tries": 0
+        },
+        {
+          "kind": 0,
+          "retained": false,
+          "tries": 165
+        },
+        {
+          "kind": 2,
+          "retained": false,
+          "tries": 0
+        },
+        {
+          "kind": 3,
+          "retained": false,
+          "tries": 0
+        },
+        {
+          "kind": 0,
+          "retained": false,
+          "tries": 165
+        },
+        {
+          "kind": 5,
+          "retained": false,
+          "tries": 165
+        },
+        {
+          "kind": 1,
+          "retained": false,
+          "tries": 165
+        },
+        {
+          "kind": 7,
+          "retained": false,
+          "tries": 165
+        }
+      ],
+      "restartDigest": "df0e6a4ca08fa93f2634ef55a5cbc70676225ae5dce9252156c8f8d1683ac6e9",
+      "depth": 4,
+      "specialists": 5,
+      "program": [
+        4,
+        0.09999999999999998,
+        [
+          1,
+          0.23717948717948717,
+          [
+            "f",
+            "bcf",
+            2
+          ],
+          [
+            1,
+            0.13793103448275862,
+            [
+              "gf",
+              "gf",
+              2
+            ],
+            [
+              4,
+              0.0054347826086956486,
+              [
+                "dd",
+                "dd",
+                0
+              ],
+              [
+                "",
+                "",
+                0
+              ]
+            ]
+          ]
+        ],
+        [
+          "",
+          "bh",
+          0
+        ]
+      ],
+      "groups": {
+        "practice": {
+          "curve": {
+            "0": 7,
+            "1": 129,
+            "2": 153,
+            "4": 188,
+            "6": 188,
+            "8": 188,
+            "12": 188
+          },
+          "stats": {
+            "n": 192,
+            "base": 7,
+            "right": 188,
+            "wrong": 4,
+            "abstain": 0,
+            "gains": 181,
+            "losses": 0,
+            "gains6to12": 0,
+            "losses6to12": 0,
+            "shuffledRight": 34
+          },
+          "bestLeaf": 123
+        },
+        "external": {
+          "curve": {
+            "0": 101,
+            "1": 115,
+            "2": 140,
+            "4": 127,
+            "6": 127,
+            "8": 127,
+            "12": 127
+          },
+          "stats": {
+            "n": 288,
+            "base": 101,
+            "right": 127,
+            "wrong": 89,
+            "abstain": 72,
+            "gains": 39,
+            "losses": 13,
+            "gains6to12": 0,
+            "losses6to12": 0,
+            "shuffledRight": 43
+          },
+          "bestLeaf": 101
+        }
+      },
+      "adaptation": {
+        "cold": {
+          "n": 288,
+          "base": 101,
+          "right": 207,
+          "wrong": 37,
+          "abstain": 44,
+          "gains": 106,
+          "losses": 0,
+          "attempts": 1485,
+          "guided": 0,
+          "accepted": 5
+        },
+        "fixed": {
+          "n": 288,
+          "base": 127,
+          "right": 201,
+          "wrong": 33,
+          "abstain": 54,
+          "gains": 74,
+          "losses": 0,
+          "attempts": 1485,
+          "guided": 0,
+          "accepted": 4,
+          "priorN": 2304,
+          "priorBase": 2256,
+          "priorRight": 1631,
+          "priorLost": 625,
+          "priorWon": 0
+        },
+        "learned": {
+          "n": 288,
+          "base": 127,
+          "right": 201,
+          "wrong": 33,
+          "abstain": 54,
+          "gains": 74,
+          "losses": 0,
+          "attempts": 1485,
+          "guided": 350,
+          "accepted": 4,
+          "priorN": 2304,
+          "priorBase": 2256,
+          "priorRight": 1608,
+          "priorLost": 649,
+          "priorWon": 1
+        },
+        "fragments": {
+          "n": 288,
+          "base": 127,
+          "right": 180,
+          "wrong": 54,
+          "abstain": 54,
+          "gains": 53,
+          "losses": 0,
+          "attempts": 1485,
+          "guided": 0,
+          "accepted": 3,
+          "priorN": 2304,
+          "priorBase": 2256,
+          "priorRight": 1788,
+          "priorLost": 468,
+          "priorWon": 0
+        },
+        "shuffledTraining": {
+          "n": 288,
+          "base": 127,
+          "right": 127,
+          "wrong": 89,
+          "abstain": 72,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 1980,
+          "guided": 468,
+          "accepted": 0,
+          "priorN": 2304,
+          "priorBase": 2256,
+          "priorRight": 2256,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "paired": {
+          "n": 288,
+          "base": 201,
+          "right": 201,
+          "wrong": 33,
+          "abstain": 54,
+          "gains": 0,
+          "losses": 0
+        },
+        "replay": {
+          "n": 288,
+          "base": 127,
+          "right": 201,
+          "wrong": 33,
+          "abstain": 54,
+          "gains": 74,
+          "losses": 0,
+          "attempts": 1815,
+          "guided": 408,
+          "accepted": 4,
+          "priorN": 2304,
+          "priorBase": 2256,
+          "priorRight": 2235,
+          "priorLost": 22,
+          "priorWon": 1
+        },
+        "replayFixed": {
+          "n": 288,
+          "base": 127,
+          "right": 201,
+          "wrong": 33,
+          "abstain": 54,
+          "gains": 74,
+          "losses": 0,
+          "attempts": 1815,
+          "guided": 0,
+          "accepted": 4,
+          "priorN": 2304,
+          "priorBase": 2256,
+          "priorRight": 2234,
+          "priorLost": 22,
+          "priorWon": 0
+        },
+        "replayPaired": {
+          "n": 288,
+          "base": 201,
+          "right": 201,
+          "wrong": 33,
+          "abstain": 54,
+          "gains": 0,
+          "losses": 0
+        }
+      }
+    },
+    {
+      "run": 1,
+      "log": [
+        {
+          "kind": 3,
+          "retained": true,
+          "tries": 165
+        },
+        {
+          "kind": 5,
+          "retained": true,
+          "tries": 165
+        },
+        {
+          "kind": 7,
+          "retained": true,
+          "tries": 165
+        },
+        {
+          "kind": 6,
+          "retained": true,
+          "tries": 165
+        },
+        {
+          "kind": 1,
+          "retained": true,
+          "tries": 165
+        },
+        {
+          "kind": 2,
+          "retained": false,
+          "tries": 165
+        },
+        {
+          "kind": 4,
+          "retained": false,
+          "tries": 0
+        },
+        {
+          "kind": 0,
+          "retained": false,
+          "tries": 165
+        },
+        {
+          "kind": 1,
+          "retained": false,
+          "tries": 165
+        },
+        {
+          "kind": 5,
+          "retained": false,
+          "tries": 165
+        },
+        {
+          "kind": 6,
+          "retained": false,
+          "tries": 0
+        },
+        {
+          "kind": 3,
+          "retained": false,
+          "tries": 0
+        }
+      ],
+      "restartDigest": "7b096aef4688e232bbce2e8a36ad26a55d578758d9da24a6aaa91139555d4a01",
+      "depth": 5,
+      "specialists": 6,
+      "program": [
+        4,
+        0.09999999999999998,
+        [
+          1,
+          0.537037037037037,
+          [
+            1,
+            0.13513513513513514,
+            [
+              "v",
+              "vbc",
+              2
+            ],
+            [
+              1,
+              0.17619047619047618,
+              [
+                "gtt",
+                "gtt",
+                0
+              ],
+              [
+                0,
+                0.5995475113122172,
+                [
+                  "",
+                  "",
+                  0
+                ],
+                [
+                  "t",
+                  "t",
+                  0
+                ]
+              ]
+            ]
+          ],
+          [
+            "vbt",
+            "t",
+            2
+          ]
+        ],
+        [
+          "",
+          "bh",
+          0
+        ]
+      ],
+      "groups": {
+        "practice": {
+          "curve": {
+            "0": 9,
+            "1": 82,
+            "2": 139,
+            "4": 177,
+            "6": 189,
+            "8": 189,
+            "12": 189
+          },
+          "stats": {
+            "n": 192,
+            "base": 9,
+            "right": 189,
+            "wrong": 3,
+            "abstain": 0,
+            "gains": 180,
+            "losses": 0,
+            "gains6to12": 0,
+            "losses6to12": 0,
+            "shuffledRight": 42
+          },
+          "bestLeaf": 108
+        },
+        "external": {
+          "curve": {
+            "0": 93,
+            "1": 94,
+            "2": 113,
+            "4": 113,
+            "6": 113,
+            "8": 113,
+            "12": 113
+          },
+          "stats": {
+            "n": 288,
+            "base": 93,
+            "right": 113,
+            "wrong": 66,
+            "abstain": 109,
+            "gains": 30,
+            "losses": 10,
+            "gains6to12": 0,
+            "losses6to12": 0,
+            "shuffledRight": 31
+          },
+          "bestLeaf": 93
+        }
+      },
+      "adaptation": {
+        "cold": {
+          "n": 288,
+          "base": 93,
+          "right": 203,
+          "wrong": 38,
+          "abstain": 47,
+          "gains": 111,
+          "losses": 1,
+          "attempts": 1650,
+          "guided": 0,
+          "accepted": 5
+        },
+        "fixed": {
+          "n": 288,
+          "base": 113,
+          "right": 200,
+          "wrong": 31,
+          "abstain": 57,
+          "gains": 88,
+          "losses": 1,
+          "attempts": 1650,
+          "guided": 0,
+          "accepted": 6,
+          "priorN": 2304,
+          "priorBase": 2268,
+          "priorRight": 1422,
+          "priorLost": 846,
+          "priorWon": 0
+        },
+        "learned": {
+          "n": 288,
+          "base": 113,
+          "right": 198,
+          "wrong": 35,
+          "abstain": 55,
+          "gains": 85,
+          "losses": 0,
+          "attempts": 1650,
+          "guided": 388,
+          "accepted": 6,
+          "priorN": 2304,
+          "priorBase": 2268,
+          "priorRight": 1568,
+          "priorLost": 700,
+          "priorWon": 0
+        },
+        "fragments": {
+          "n": 288,
+          "base": 113,
+          "right": 181,
+          "wrong": 49,
+          "abstain": 58,
+          "gains": 68,
+          "losses": 0,
+          "attempts": 1650,
+          "guided": 0,
+          "accepted": 5,
+          "priorN": 2304,
+          "priorBase": 2268,
+          "priorRight": 1570,
+          "priorLost": 698,
+          "priorWon": 0
+        },
+        "shuffledTraining": {
+          "n": 288,
+          "base": 113,
+          "right": 113,
+          "wrong": 66,
+          "abstain": 109,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 1980,
+          "guided": 458,
+          "accepted": 0,
+          "priorN": 2304,
+          "priorBase": 2268,
+          "priorRight": 2268,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "paired": {
+          "n": 288,
+          "base": 200,
+          "right": 198,
+          "wrong": 35,
+          "abstain": 55,
+          "gains": 2,
+          "losses": 4
+        },
+        "replay": {
+          "n": 288,
+          "base": 113,
+          "right": 198,
+          "wrong": 32,
+          "abstain": 58,
+          "gains": 85,
+          "losses": 0,
+          "attempts": 1815,
+          "guided": 417,
+          "accepted": 6,
+          "priorN": 2304,
+          "priorBase": 2268,
+          "priorRight": 2256,
+          "priorLost": 12,
+          "priorWon": 0
+        },
+        "replayFixed": {
+          "n": 288,
+          "base": 113,
+          "right": 199,
+          "wrong": 30,
+          "abstain": 59,
+          "gains": 87,
+          "losses": 1,
+          "attempts": 1815,
+          "guided": 0,
+          "accepted": 6,
+          "priorN": 2304,
+          "priorBase": 2268,
+          "priorRight": 2256,
+          "priorLost": 12,
+          "priorWon": 0
+        },
+        "replayPaired": {
+          "n": 288,
+          "base": 199,
+          "right": 198,
+          "wrong": 32,
+          "abstain": 58,
+          "gains": 3,
+          "losses": 4
+        }
+      }
+    },
+    {
+      "run": 2,
+      "log": [
+        {
+          "kind": 3,
+          "retained": false,
+          "tries": 165
+        },
+        {
+          "kind": 0,
+          "retained": true,
+          "tries": 165
+        },
+        {
+          "kind": 5,
+          "retained": true,
+          "tries": 165
+        },
+        {
+          "kind": 7,
+          "retained": true,
+          "tries": 165
+        },
+        {
+          "kind": 6,
+          "retained": true,
+          "tries": 165
+        },
+        {
+          "kind": 1,
+          "retained": true,
+          "tries": 165
+        },
+        {
+          "kind": 2,
+          "retained": false,
+          "tries": 0
+        },
+        {
+          "kind": 4,
+          "retained": false,
+          "tries": 165
+        },
+        {
+          "kind": 6,
+          "retained": false,
+          "tries": 165
+        },
+        {
+          "kind": 0,
+          "retained": false,
+          "tries": 165
+        },
+        {
+          "kind": 3,
+          "retained": true,
+          "tries": 165
+        },
+        {
+          "kind": 1,
+          "retained": false,
+          "tries": 165
+        }
+      ],
+      "restartDigest": "f1320c438a9c0a101ce25e012fc81b689a20d0af7a24061e1d3826bb83dea64b",
+      "depth": 6,
+      "specialists": 7,
+      "program": [
+        4,
+        0.11274509803921562,
+        [
+          "dgtv",
+          "dgt",
+          2
+        ],
+        [
+          4,
+          0.09999999999999998,
+          [
+            4,
+            0.010135135135135143,
+            [
+              "rdgt",
+              "rdgt",
+              1
+            ],
+            [
+              1,
+              0.13157894736842105,
+              [
+                "bp",
+                "bcfbp",
+                2
+              ],
+              [
+                1,
+                0.13333333333333333,
+                [
+                  "rtt",
+                  "rtt",
+                  0
+                ],
+                [
+                  1,
+                  0.13738738738738737,
+                  [
+                    "",
+                    "",
+                    0
+                  ],
+                  [
+                    "dt",
+                    "dt",
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            "",
+            "bh",
+            0
+          ]
+        ]
+      ],
+      "groups": {
+        "practice": {
+          "curve": {
+            "0": 11,
+            "1": 11,
+            "2": 106,
+            "4": 154,
+            "6": 182,
+            "8": 182,
+            "12": 186
+          },
+          "stats": {
+            "n": 192,
+            "base": 11,
+            "right": 186,
+            "wrong": 0,
+            "abstain": 6,
+            "gains": 177,
+            "losses": 2,
+            "gains6to12": 8,
+            "losses6to12": 4,
+            "shuffledRight": 38
+          },
+          "bestLeaf": 99
+        },
+        "external": {
+          "curve": {
+            "0": 100,
+            "1": 100,
+            "2": 118,
+            "4": 140,
+            "6": 142,
+            "8": 142,
+            "12": 133
+          },
+          "stats": {
+            "n": 288,
+            "base": 100,
+            "right": 133,
+            "wrong": 83,
+            "abstain": 72,
+            "gains": 61,
+            "losses": 28,
+            "gains6to12": 17,
+            "losses6to12": 26,
+            "shuffledRight": 36
+          },
+          "bestLeaf": 100
+        }
+      },
+      "adaptation": {
+        "cold": {
+          "n": 288,
+          "base": 100,
+          "right": 210,
+          "wrong": 24,
+          "abstain": 54,
+          "gains": 110,
+          "losses": 0,
+          "attempts": 1485,
+          "guided": 0,
+          "accepted": 5
+        },
+        "fixed": {
+          "n": 288,
+          "base": 133,
+          "right": 203,
+          "wrong": 46,
+          "abstain": 39,
+          "gains": 70,
+          "losses": 0,
+          "attempts": 1485,
+          "guided": 0,
+          "accepted": 4,
+          "priorN": 2304,
+          "priorBase": 2232,
+          "priorRight": 1540,
+          "priorLost": 693,
+          "priorWon": 1
+        },
+        "learned": {
+          "n": 288,
+          "base": 133,
+          "right": 203,
+          "wrong": 46,
+          "abstain": 39,
+          "gains": 70,
+          "losses": 0,
+          "attempts": 1485,
+          "guided": 333,
+          "accepted": 4,
+          "priorN": 2304,
+          "priorBase": 2232,
+          "priorRight": 1562,
+          "priorLost": 671,
+          "priorWon": 1
+        },
+        "fragments": {
+          "n": 288,
+          "base": 133,
+          "right": 203,
+          "wrong": 46,
+          "abstain": 39,
+          "gains": 70,
+          "losses": 0,
+          "attempts": 1485,
+          "guided": 0,
+          "accepted": 4,
+          "priorN": 2304,
+          "priorBase": 2232,
+          "priorRight": 1544,
+          "priorLost": 688,
+          "priorWon": 0
+        },
+        "shuffledTraining": {
+          "n": 288,
+          "base": 133,
+          "right": 133,
+          "wrong": 83,
+          "abstain": 72,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 1980,
+          "guided": 444,
+          "accepted": 0,
+          "priorN": 2304,
+          "priorBase": 2232,
+          "priorRight": 2232,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "paired": {
+          "n": 288,
+          "base": 203,
+          "right": 203,
+          "wrong": 46,
+          "abstain": 39,
+          "gains": 0,
+          "losses": 0
+        },
+        "replay": {
+          "n": 288,
+          "base": 133,
+          "right": 207,
+          "wrong": 46,
+          "abstain": 35,
+          "gains": 74,
+          "losses": 0,
+          "attempts": 1815,
+          "guided": 402,
+          "accepted": 5,
+          "priorN": 2304,
+          "priorBase": 2232,
+          "priorRight": 2236,
+          "priorLost": 0,
+          "priorWon": 4
+        },
+        "replayFixed": {
+          "n": 288,
+          "base": 133,
+          "right": 207,
+          "wrong": 46,
+          "abstain": 35,
+          "gains": 74,
+          "losses": 0,
+          "attempts": 1815,
+          "guided": 0,
+          "accepted": 5,
+          "priorN": 2304,
+          "priorBase": 2232,
+          "priorRight": 2236,
+          "priorLost": 0,
+          "priorWon": 4
+        },
+        "replayPaired": {
+          "n": 288,
+          "base": 207,
+          "right": 207,
+          "wrong": 46,
+          "abstain": 35,
+          "gains": 0,
+          "losses": 0
+        }
+      }
+    },
+    {
+      "run": 3,
+      "log": [
+        {
+          "kind": 3,
+          "retained": true,
+          "tries": 165
+        },
+        {
+          "kind": 5,
+          "retained": true,
+          "tries": 165
+        },
+        {
+          "kind": 6,
+          "retained": true,
+          "tries": 165
+        },
+        {
+          "kind": 7,
+          "retained": true,
+          "tries": 165
+        },
+        {
+          "kind": 1,
+          "retained": true,
+          "tries": 165
+        },
+        {
+          "kind": 2,
+          "retained": false,
+          "tries": 165
+        },
+        {
+          "kind": 4,
+          "retained": false,
+          "tries": 0
+        },
+        {
+          "kind": 0,
+          "retained": false,
+          "tries": 0
+        },
+        {
+          "kind": 5,
+          "retained": false,
+          "tries": 165
+        },
+        {
+          "kind": 1,
+          "retained": false,
+          "tries": 165
+        },
+        {
+          "kind": 2,
+          "retained": false,
+          "tries": 165
+        },
+        {
+          "kind": 7,
+          "retained": false,
+          "tries": 165
+        }
+      ],
+      "restartDigest": "6c5666b1be45026fcc7625f9d61705eba79c51caf24b20fa0752f34be0d30cfe",
+      "depth": 5,
+      "specialists": 6,
+      "program": [
+        4,
+        0.09999999999999998,
+        [
+          1,
+          0.1388888888888889,
+          [
+            "",
+            "bcu",
+            2
+          ],
+          [
+            1,
+            0.7857142857142857,
+            [
+              1,
+              0.13333333333333333,
+              [
+                "gtt",
+                "gtt",
+                0
+              ],
+              [
+                0,
+                0.6115288220551378,
+                [
+                  "",
+                  "",
+                  0
+                ],
+                [
+                  "t",
+                  "t",
+                  0
+                ]
+              ]
+            ],
+            [
+              "vgttt",
+              "gttt",
+              1
+            ]
+          ]
+        ],
+        [
+          "",
+          "bh",
+          0
+        ]
+      ],
+      "groups": {
+        "practice": {
+          "curve": {
+            "0": 10,
+            "1": 84,
+            "2": 134,
+            "4": 178,
+            "6": 187,
+            "8": 187,
+            "12": 187
+          },
+          "stats": {
+            "n": 192,
+            "base": 10,
+            "right": 187,
+            "wrong": 3,
+            "abstain": 2,
+            "gains": 177,
+            "losses": 0,
+            "gains6to12": 0,
+            "losses6to12": 0,
+            "shuffledRight": 24
+          },
+          "bestLeaf": 111
+        },
+        "external": {
+          "curve": {
+            "0": 96,
+            "1": 96,
+            "2": 124,
+            "4": 121,
+            "6": 120,
+            "8": 120,
+            "12": 120
+          },
+          "stats": {
+            "n": 288,
+            "base": 96,
+            "right": 120,
+            "wrong": 71,
+            "abstain": 97,
+            "gains": 29,
+            "losses": 5,
+            "gains6to12": 0,
+            "losses6to12": 0,
+            "shuffledRight": 38
+          },
+          "bestLeaf": 96
+        }
+      },
+      "adaptation": {
+        "cold": {
+          "n": 288,
+          "base": 96,
+          "right": 207,
+          "wrong": 28,
+          "abstain": 53,
+          "gains": 111,
+          "losses": 0,
+          "attempts": 1650,
+          "guided": 0,
+          "accepted": 5
+        },
+        "fixed": {
+          "n": 288,
+          "base": 120,
+          "right": 216,
+          "wrong": 22,
+          "abstain": 50,
+          "gains": 97,
+          "losses": 1,
+          "attempts": 1815,
+          "guided": 0,
+          "accepted": 6,
+          "priorN": 2304,
+          "priorBase": 2244,
+          "priorRight": 1233,
+          "priorLost": 1011,
+          "priorWon": 0
+        },
+        "learned": {
+          "n": 288,
+          "base": 120,
+          "right": 206,
+          "wrong": 31,
+          "abstain": 51,
+          "gains": 86,
+          "losses": 0,
+          "attempts": 1815,
+          "guided": 430,
+          "accepted": 5,
+          "priorN": 2304,
+          "priorBase": 2244,
+          "priorRight": 1410,
+          "priorLost": 834,
+          "priorWon": 0
+        },
+        "fragments": {
+          "n": 288,
+          "base": 120,
+          "right": 206,
+          "wrong": 31,
+          "abstain": 51,
+          "gains": 86,
+          "losses": 0,
+          "attempts": 1815,
+          "guided": 0,
+          "accepted": 5,
+          "priorN": 2304,
+          "priorBase": 2244,
+          "priorRight": 1448,
+          "priorLost": 796,
+          "priorWon": 0
+        },
+        "shuffledTraining": {
+          "n": 288,
+          "base": 120,
+          "right": 120,
+          "wrong": 71,
+          "abstain": 97,
+          "gains": 0,
+          "losses": 0,
+          "attempts": 1980,
+          "guided": 472,
+          "accepted": 0,
+          "priorN": 2304,
+          "priorBase": 2244,
+          "priorRight": 2244,
+          "priorLost": 0,
+          "priorWon": 0
+        },
+        "paired": {
+          "n": 288,
+          "base": 216,
+          "right": 206,
+          "wrong": 31,
+          "abstain": 51,
+          "gains": 1,
+          "losses": 11
+        },
+        "replay": {
+          "n": 288,
+          "base": 120,
+          "right": 206,
+          "wrong": 31,
+          "abstain": 51,
+          "gains": 86,
+          "losses": 0,
+          "attempts": 1815,
+          "guided": 430,
+          "accepted": 5,
+          "priorN": 2304,
+          "priorBase": 2244,
+          "priorRight": 2235,
+          "priorLost": 9,
+          "priorWon": 0
+        },
+        "replayFixed": {
+          "n": 288,
+          "base": 120,
+          "right": 215,
+          "wrong": 23,
+          "abstain": 50,
+          "gains": 96,
+          "losses": 1,
+          "attempts": 1815,
+          "guided": 0,
+          "accepted": 5,
+          "priorN": 2304,
+          "priorBase": 2244,
+          "priorRight": 2234,
+          "priorLost": 10,
+          "priorWon": 0
+        },
+        "replayPaired": {
+          "n": 288,
+          "base": 215,
+          "right": 206,
+          "wrong": 31,
+          "abstain": 51,
+          "gains": 2,
+          "losses": 11
+        }
+      }
+    }
+  ]
+}

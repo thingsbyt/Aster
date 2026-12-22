@@ -1,0 +1,37 @@
+:root{color-scheme:dark;font-family:Inter,"Segoe UI",sans-serif;background:#101815;color:#ecf6e9}*{box-sizing:border-box}body{margin:0}header{height:75px;display:flex;align-items:center;gap:13px;padding:0 22px;border-bottom:1px solid #34443a;background:#17241d}.mark{color:#bcf397;font-size:28px}.eyebrow{font-size:10px;color:#9eb9a0;letter-spacing:.15em;font-weight:700}h1{margin:4px 0 0;font-size:18px}.intro{padding:14px 20px;color:#a6baaa;font-size:12px;line-height:1.45}main{display:grid;grid-template-columns:minmax(145px,42%) 1fr;gap:12px;padding:0 14px 14px;height:calc(100vh - 127px)}#list,#detail{overflow:auto;border:1px solid #34483a;border-radius:10px;background:#152019;padding:8px}button.item{display:block;width:100%;text-align:left;background:#223329;border:1px solid #3e5444;border-radius:8px;padding:10px;color:#eff8ec;margin-bottom:7px;cursor:pointer}button.item:hover,button.item.selected{border-color:#b9ed98;background:#304636}button.item strong,button.item small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}button.item strong{font-size:12px}button.item small{margin-top:4px;font-size:10px;color:#a5c6a7}.empty{color:#92a998;font-size:12px;padding:13px;line-height:1.5}#detail{padding:16px;overflow-wrap:anywhere}#detail h2{font-size:15px;margin:0 0 12px}#detail p{font-size:12px;line-height:1.5;color:#bed1bf}#detail button{border:0;border-radius:7px;background:#b9ed98;color:#132118;padding:9px 12px;font-weight:700;cursor:pointer}#error{color:#ffbbad}
+:root{color-scheme:light;background:#f8f6fa;color:#342c3b}header{background:#fff;border-color:#e8e1ec}.mark{color:#9a73cd}.eyebrow{color:#9b8fa5}.intro,.empty{color:#8f8497}#list,#detail{background:#fff;border-color:#e9e2ee}button.item{background:#f8f5fa;border-color:#eee8f1;color:#403648}button.item:hover,button.item.selected{background:#eee6f8;border-color:#cbb4df}button.item small,#detail p{color:#82738d}#detail button{background:#8057bd;color:#fff}#error{color:#ad425d}
+
+#file-content{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;color:#403648;user-select:text}
+
+#detail button.export-copy{display:block;margin-top:10px;background:#f1eaf8;color:#5e4281;border:1px solid #d8c5e9}#detail button:disabled{opacity:.6;cursor:wait}
+
+#detail blockquote{margin:8px 0;padding:8px 10px;border-left:3px solid #aa8dc7;color:#51465b;white-space:pre-wrap;font-size:12px}
+
+#detail button.copy-source{display:block;margin-top:10px;background:#f1eaf8;color:#5e4281;border:1px solid #d8c5e9}
+
+.versions { margin: .75rem 0; padding: .8rem; border: 1px solid #a890bc80; border-radius: .65rem; }
+.versions h3 { margin: 0 0 .65rem; }
+.versions input { max-width: 95%; padding: .35rem; font: inherit; }
+.versions button { margin: .3rem .2rem; }
+.versions p:empty { display: none; }
+:root[data-theme="dark"]{color-scheme:dark;background:#0e1017;color:#eceef6}
+:root[data-theme="dark"] header{background:#12151f;border-color:#262d42}
+:root[data-theme="dark"] .mark{color:#a78bfa}
+:root[data-theme="dark"] .eyebrow{color:#8e97b4}
+:root[data-theme="dark"] .intro,
+:root[data-theme="dark"] .empty{color:#919ab5}
+:root[data-theme="dark"] #list,
+:root[data-theme="dark"] #detail{background:#151926;border-color:#262d42}
+:root[data-theme="dark"] button.item{background:#1a1f2f;border-color:#2b3248;color:#eceef6}
+:root[data-theme="dark"] button.item:hover,
+:root[data-theme="dark"] button.item.selected{background:#261f42;border-color:#6d56b5}
+:root[data-theme="dark"] button.item small,
+:root[data-theme="dark"] #detail p{color:#9aa3be}
+:root[data-theme="dark"] #detail button{background:#7c52e0;color:#fff}
+:root[data-theme="dark"] #detail button.export-copy,
+:root[data-theme="dark"] #detail button.copy-source{background:#231e3b;color:#dcd0ff;border-color:#4b3d7a}
+:root[data-theme="dark"] #error{color:#fda4af}
+:root[data-theme="dark"] #file-content{color:#e2e8f0}
+:root[data-theme="dark"] #detail blockquote{border-left-color:#8b5cf6;color:#d6d0eb;background:#1b182d;border-radius:0 7px 7px 0}
+:root[data-theme="dark"] .versions{border-color:#343c57;background:#121520}
+:root[data-theme="dark"] .versions input{background:#0e111a;border:1px solid #303852;border-radius:6px;color:#eceef6}

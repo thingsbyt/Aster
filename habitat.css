@@ -1,0 +1,77 @@
+#aster-habitat canvas{width:19px;height:19px;flex:none;margin-left:-1px}
+#aster-habitat #hab-pulse{font-size:10px;max-width:76px;text-overflow:ellipsis;overflow:hidden}
+.hv{--hp:#0d1620;--hb:#22323e;--ht:#edf5f7;--hm:#9cb2bf;--hmono:'Cascadia Mono',Consolas,monospace;--hc:#83f0d8;color-scheme:dark;font:14px/1.46 'Segoe UI',system-ui,sans-serif;color:var(--ht);background:var(--hp);border:1px solid #304453;box-shadow:0 25px 110px #0009;border-radius:21px;overflow:auto;width:min(1210px,96vw);max-width:96vw;max-height:94vh;padding:0;margin:auto;scrollbar-width:thin}
+.hv::backdrop{background:#020710b5}
+.hv,.hv *{box-sizing:border-box}
+.hv :is(button,input){font:inherit;margin:0;min-width:0;height:auto;border:0;background:none;color:inherit;box-shadow:none;padding:0;cursor:pointer}
+.hv button:focus-visible,.hv input:focus-visible{outline:2px solid #91dccb;outline-offset:3px}
+.hv :is(.hv-head,.hv-strip,.hv-name,.hv-meta,.hv-item,.hv-end,.hv-sky){display:flex;align-items:center;gap:12px}
+.hv .hv-head{height:69px;background:var(--hp);position:static;border:0;border-bottom:1px solid var(--hb);padding:0 22px;box-shadow:none}
+.hv-name{margin-right:auto}.hv-spark{font:31px/1 sans-serif;color:#83f0d8}
+.hv-title{font-size:21px;font-weight:580;letter-spacing:-.6px}
+.hv-live,.hv-stage,.hv-clock,.hv-caption,.hv-tag,.hv-actor,.hv-count,.hv-number,.hv-value,.hv-learn{font:11px/1.4 var(--hmono);letter-spacing:.7px}
+.hv-live,.hv-caption,.hv-actor,.hv-sky{text-transform:uppercase}
+.hv-live{color:var(--hm)}.hv-live:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:8px;vertical-align:2px}
+.hv-live[data-on=true]{color:#83f0d8}
+.hv :is(.hv-motion,.hv-follow,.hv-play,.hv-close){font-size:13px;color:var(--hm);padding:7px 13px;background:#14222e;border:1px solid var(--hb);border-radius:9px}
+.hv :is(.hv-motion,.hv-follow,.hv-play,.hv-close):hover{color:#fff;background:#1e3645}
+.hv .hv-close{padding:3px 10px;font-size:20px;line-height:1.32;background:transparent;border-color:transparent}
+.hv .hv-grid{display:grid;grid-template-columns:minmax(0,1fr) 307px;background:#08121e}
+.hv .hv-world{position:relative;min-width:0;overflow:hidden;align-self:stretch;background:linear-gradient(#070d1c,#071320)}
+.hv .hv-field{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hv .hv-sky{position:absolute;left:23px;right:23px;top:20px;color:#bad0d9;justify-content:space-between}
+.hv .hv-point{position:absolute;transform:translate(-50%,-50%);background:#071220cc;backdrop-filter:blur(7px);color:var(--actor);border:1px solid #b0e0ff3a;border-radius:18px;font:600 12px/1.4 'Segoe UI',sans-serif;letter-spacing:.2px;padding:5px 14px}
+.hv .hv-point[data-active=true],.hv .hv-point:hover{border-color:var(--actor);box-shadow:0 0 15px #65d2dd33}
+.hv-point[data-place="0"]{left:22.3%;top:66%}.hv-point[data-place="1"]{left:50%;top:47%}.hv-point[data-place="2"]{left:79%;top:66%}.hv-point[data-place="3"]{left:50%;top:85%}
+.hv .hv-panel{display:flex;flex-direction:column;position:static;background:var(--hp);border:0;border-left:1px solid var(--hb);padding:24px;min-height:498px;min-width:0;overflow:hidden}
+.hv .hv-meta{justify-content:space-between}
+.hv-actor{color:var(--hc);font-weight:700}.hv-tag{color:var(--hm);letter-spacing:0}
+.hv .hv-action{font:580 24px/1.13 'Segoe UI',sans-serif;letter-spacing:-.6px;color:var(--ht);margin:12px 0 10px;overflow-wrap:anywhere}
+.hv :is(.hv-why,.hv-empty){font-size:13px;color:#bccedb;margin:0;line-height:1.54}
+.hv .hv-why{min-height:81px}
+.hv-sensors{margin:16px 0 20px;border-block:1px solid var(--hb);padding:12px 0;display:grid;gap:9px}
+.hv .hv-meter{display:grid;grid-template-columns:61px 1fr 49px;gap:8px;align-items:center;font-size:12px;color:var(--hm)}
+.hv-value{text-align:right;letter-spacing:0;color:#d5e5e9}
+.hv-bar{background:#243342;height:4px;border-radius:6px}
+.hv-fill{height:100%;border-radius:6px}
+.hv-caption{color:var(--hm)}
+.hv-list{margin-top:7px;display:grid;gap:3px}
+.hv .hv-item{width:100%;min-width:0;padding:7px 5px;text-align:left;font-size:13px;gap:10px;border-radius:6px}
+.hv .hv-item:hover{background:#1d3040}
+.hv .hv-led{width:7px;height:7px;border-radius:50%;background:var(--actor);flex:none}
+.hv .hv-item-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hv .hv-number{margin-left:auto;color:var(--hm)}
+.hv .hv-strip{border-top:1px solid var(--hb);padding:14px 23px;gap:19px}
+.hv .hv-play{background:#a3ecd6;border-color:#a3ecd6;color:#062620;min-width:69px;text-align:center;font-weight:650}
+.hv .hv-play:hover{background:#cff8ec;color:#062620}
+.hv button:disabled{opacity:.48;cursor:default}
+.hv-track{position:relative;flex:1;height:38px}
+.hv-bars{inset:3px 0;position:absolute;display:flex;gap:1px;align-items:end}
+.hv-tick{display:block;flex:1;border-radius:2px}
+.hv-track:after{position:absolute;top:1px;bottom:0;left:clamp(0px,var(--pos),calc(100% - 2px));background:white;width:2px;content:'';pointer-events:none;box-shadow:0 0 6px #fff9}
+.hv .hv-slider{position:absolute;opacity:0;inset:0;height:100%;width:100%}
+.hv-track:focus-within{outline:2px solid #83f0d8;outline-offset:4px}
+.hv .hv-end{justify-content:space-between;color:var(--hm);font-size:12px;padding:0 23px 15px}
+.hv-learn{letter-spacing:0;color:#c6b8ed}
+@media(max-width:1000px){
+.hv .hv-grid{grid-template-columns:minmax(0,1fr) 260px}
+.hv .hv-panel{padding:18px;min-height:425px}
+.hv .hv-action{font-size:20px}
+.hv .hv-item{font-size:12px;padding:4px}
+}
+@media(max-width:810px){
+.hv .hv-grid{display:block}
+.hv .hv-world{aspect-ratio:16/10}
+.hv .hv-panel{min-height:0;border:0;padding:14px 20px}
+.hv .hv-why{min-height:0}
+.hv .hv-sensors{margin:10px 0}
+.hv .hv-point{font-size:10px;padding:4px 7px}
+.hv .hv-head{padding:0 12px;height:54px;gap:7px}
+.hv .hv-name{gap:7px}.hv-title{font-size:16px}
+.hv .hv-motion{font-size:11px;padding:6px 8px}
+.hv .hv-strip{padding:10px 14px;gap:9px}
+.hv .hv-end{flex-wrap:wrap;gap:5px}
+.hv .hv-sky{top:9px;left:11px;right:11px}
+.hv-stage,.hv-clock,.hv-live,.hv-count{font-size:10px}
+.hv .hv-legend{display:none}
+}

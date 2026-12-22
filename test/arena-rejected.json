@@ -1,0 +1,334 @@
+{
+ "training": {
+  "id": "7b07ca2656488582e4e5b8f5c53ea03f8996334a6031c842431924a03ff7a3bc",
+  "ms": 11411,
+  "accepted": true,
+  "methods": [
+   {
+    "name": "Original",
+    "first": 28,
+    "top4": 34,
+    "total": 44
+   },
+   {
+    "name": "Heading",
+    "first": 16,
+    "top4": 32,
+    "total": 44
+   },
+   {
+    "name": "Index",
+    "first": 20,
+    "top4": 28,
+    "total": 44
+   },
+   {
+    "name": "Body",
+    "first": 20,
+    "top4": 25,
+    "total": 44
+   },
+   {
+    "name": "Topic vector",
+    "first": 19,
+    "top4": 31,
+    "total": 44
+   },
+   {
+    "name": "Passage vector",
+    "first": 27,
+    "top4": 37,
+    "total": 44
+   },
+   {
+    "name": "Character overlap",
+    "first": 23,
+    "top4": 28,
+    "total": 44
+   },
+   {
+    "name": "Term coverage",
+    "first": 23,
+    "top4": 25,
+    "total": 44
+   },
+   {
+    "name": "Index vector",
+    "first": 30,
+    "top4": 36,
+    "total": 44
+   },
+   {
+    "name": "Mean of passages",
+    "first": 26,
+    "top4": 36,
+    "total": 44
+   }
+  ],
+  "original": {
+   "name": "Original",
+   "first": 28,
+   "top4": 34,
+   "total": 44
+  },
+  "chosen": {
+   "first": 33,
+   "top4": 36,
+   "total": 44
+  },
+  "prior": {
+   "first": 27,
+   "top4": 32,
+   "total": 44
+  },
+  "fixed": {
+   "first": 33,
+   "top4": 36,
+   "total": 44
+  },
+  "tree": {
+   "first": 32,
+   "top4": 36,
+   "total": 44
+  },
+  "diff": {
+   "wins": 6,
+   "losses": 1
+  },
+  "depth": 0,
+  "nodes": 1,
+  "steps": [
+   {
+    "type": "mix",
+    "tried": 51,
+    "first": 100
+   },
+   {
+    "type": "mix",
+    "tried": 102,
+    "first": 100
+   },
+   {
+    "type": "selector",
+    "tried": 9870,
+    "first": 103
+   },
+   {
+    "type": "selector",
+    "tried": 9870,
+    "first": 105
+   },
+   {
+    "type": "selector",
+    "tried": 9870,
+    "first": 107
+   }
+  ],
+  "train": 132,
+  "dense": true,
+  "retired": false,
+  "misses": 0
+ },
+ "evaluation": {
+  "id": "7b07ca2656488582e4e5b8f5c53ea03f8996334a6031c842431924a03ff7a3bc",
+  "active": true,
+  "used": 132,
+  "medianWarmMs": [
+   3.33,
+   5.54
+  ],
+  "all": {
+   "n": 132,
+   "scores": {
+    "base": {
+     "first": 99,
+     "top4": 123
+    },
+    "live": {
+     "first": 72,
+     "top4": 105
+    },
+    "Original": {
+     "first": 99,
+     "top4": 123
+    },
+    "Heading": {
+     "first": 45,
+     "top4": 113
+    },
+    "Index": {
+     "first": 53,
+     "top4": 96
+    },
+    "Body": {
+     "first": 80,
+     "top4": 111
+    },
+    "Topic vector": {
+     "first": 78,
+     "top4": 106
+    },
+    "Passage vector": {
+     "first": 82,
+     "top4": 116
+    },
+    "Character overlap": {
+     "first": 56,
+     "top4": 87
+    },
+    "Term coverage": {
+     "first": 97,
+     "top4": 120
+    },
+    "Index vector": {
+     "first": 72,
+     "top4": 101
+    },
+    "Mean of passages": {
+     "first": 84,
+     "top4": 118
+    },
+    "Equal mix": {
+     "first": 95,
+     "top4": 121
+    },
+    "Learned mix": {
+     "first": 72,
+     "top4": 105
+    },
+    "Recursive": {
+     "first": 86,
+     "top4": 112
+    },
+    "Candidate": {
+     "first": 72,
+     "top4": 105
+    }
+   },
+   "wins": 4,
+   "losses": 31,
+   "improved": [
+    "wiki",
+    "companion",
+    "arena",
+    "connection"
+   ],
+   "regressed": [
+    "start",
+    "start",
+    "skill-progress",
+    "skill-progress",
+    "copy-run",
+    "setup",
+    "oversight",
+    "models",
+    "research",
+    "steer",
+    "context",
+    "self-study",
+    "genesis",
+    "companion",
+    "habitat",
+    "defender",
+    "ecology",
+    "recovery",
+    "recovery",
+    "inquiry",
+    "director",
+    "director",
+    "practice",
+    "sites",
+    "shortcuts",
+    "shortcuts",
+    "secret-protection",
+    "defender-trace",
+    "defender-trace",
+    "mcp",
+    "connection"
+   ]
+  },
+  "heldTopics": {
+   "n": 33,
+   "scores": {
+    "base": {
+     "first": 26,
+     "top4": 30
+    },
+    "live": {
+     "first": 18,
+     "top4": 24
+    },
+    "Original": {
+     "first": 26,
+     "top4": 30
+    },
+    "Heading": {
+     "first": 16,
+     "top4": 28
+    },
+    "Index": {
+     "first": 14,
+     "top4": 25
+    },
+    "Body": {
+     "first": 21,
+     "top4": 28
+    },
+    "Topic vector": {
+     "first": 21,
+     "top4": 29
+    },
+    "Passage vector": {
+     "first": 20,
+     "top4": 27
+    },
+    "Character overlap": {
+     "first": 14,
+     "top4": 19
+    },
+    "Term coverage": {
+     "first": 23,
+     "top4": 30
+    },
+    "Index vector": {
+     "first": 18,
+     "top4": 26
+    },
+    "Mean of passages": {
+     "first": 23,
+     "top4": 30
+    },
+    "Equal mix": {
+     "first": 24,
+     "top4": 29
+    },
+    "Learned mix": {
+     "first": 18,
+     "top4": 24
+    },
+    "Recursive": {
+     "first": 22,
+     "top4": 28
+    },
+    "Candidate": {
+     "first": 18,
+     "top4": 24
+    }
+   },
+   "wins": 0,
+   "losses": 8,
+   "improved": [],
+   "regressed": [
+    "setup",
+    "context",
+    "recovery",
+    "recovery",
+    "director",
+    "director",
+    "practice",
+    "mcp"
+   ]
+  },
+  "restored": 132
+ }
+}

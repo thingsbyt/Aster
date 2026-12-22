@@ -1,0 +1,3 @@
+function canRetryAtSiteHome(error,current,stopped){if(stopped||!String(error?.message||error).includes('No search field was found'))return false;try{const u=new URL(current);return ['http:','https:'].includes(u.protocol)&&(u.pathname!=='/'||!!u.search);}catch{return false;}}
+async function searchWithRecovery({current,query,search,open,allowed,stopped,onRetry=()=>{}}){try{return await search(query);}catch(error){if(!canRetryAtSiteHome(error,current,stopped()))throw error;const home=new URL(current).origin+'/';if(!allowed(home))throw error;onRetry();await open(home);if(stopped())throw new Error('Task stopped.');return search(query);}}
+module.exports={canRetryAtSiteHome,searchWithRecovery};

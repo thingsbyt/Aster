@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; form-action 'none'; base-uri 'none'; frame-src 'none'">
+<title>Aster / Private entries</title>
+<link rel="stylesheet" href="profile.css"><link rel="stylesheet" href="private-entry.css">
+</head>
+<body><main>
+ <div class="kicker">ASTER &nbsp; / &nbsp; LOCAL VAULT</div>
+ <h1>Private entries</h1>
+ <p>Encrypted on this device until you forget them. You can view saved values here. Aster never fills these entries into a model request.</p>
+ <form id="entry" autocomplete="off">
+  <div class="row">
+   <div><label for="kind">Type</label>
+    <select id="kind">
+     <option value="password">Password</option>
+     <option value="ssn">Social Security number</option>
+     <option value="card">Card number</option>
+    </select>
+   </div>
+   <div><label for="label">Private label</label>
+    <input id="label" maxlength="40" placeholder="e.g. Personal email" spellcheck="false" autocomplete="off" required>
+   </div>
+  </div>
+  <label for="value" id="value-label">Password</label>
+  <input id="value" type="password" maxlength="1024" autocomplete="new-password" spellcheck="false" autocapitalize="off" aria-describedby="hint" required>
+  <p class="tip" id="hint">Use at least four characters. Keep the value out of the label.</p>
+  <div id="note" role="alert"></div>
+  <footer><div></div><button id="close" type="button">Close</button><button id="save" disabled>Encrypt and save</button></footer>
+ </form>
+ <section aria-labelledby="heading">
+  <h2 id="heading">Saved on this device</h2>
+  <div id="items"></div>
+  <p class="tip">Shown values hide after 10 seconds or when you leave this window. Anyone using your unlocked session can view them here. This window closes after 3 minutes.</p>
+ </section>
+</main></body></html>

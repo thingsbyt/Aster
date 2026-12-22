@@ -1,0 +1,21 @@
+{
+  "test/aster.test.js": "152b7b757d2fc607a793cdd997a0264400dc68e60161fc82671ae80c8fe9016f",
+  "test/creative-privacy.test.js": "42e68fa4cb0981f746a5137df6cdb7319dba1f7e8043633d5aa03f36fa05d087",
+  "test/evidence-log.test.js": "0bcae922332fc436b65f699c91c30b01aa53fe973463eb8b48999dbf4855bcd4",
+  "test/evidence-report.test.js": "83871372724e506b5abc970f0f076c166af81dc97411e14b79a32942b88bfce9",
+  "test/held-responses.test.js": "275acba6d4422633a2bfd45b474fae9cf81252165dabea91dbd93f7af2677f1c",
+  "test/mcp-vault.test.js": "8447bc6d70e848cbc003e05101ea8b721114070a598531bfb3c406bc51626ce3",
+  "test/message-content.test.js": "44f90cd810679b82c9787d4d8c202f1d3f9876a36dc37f6ced9f76ff377ec2ff",
+  "test/openbot-inspired-upgrades.test.js": "a40dd65a28075d3c8bd4acfd18924b53fd661ac2dfc05abe158fb0a4992994fa",
+  "test/oversight.test.js": "011a5f53429f73ee1ab1363e2af92a8dd21ed7de7e8575f5c13bab5ddf6cdfe6",
+  "test/personal.test.js": "d2fd81cbdbec0d2825d9bebb5ed59cdc75e30d9f8214c8b76970e38f57a4763c",
+  "test/policy.test.js": "89551c0f7648b3380bfcc67033668de15d1dd2faa05f92db8139e06d1d5487a6",
+  "test/private-tab-preview.test.js": "5187764ff890fac652b89cdbd439735cff01e74e0bf312f738ef1c044e102b30",
+  "test/private-turn.test.js": "7d4fb6313f1c92cd4625233c2cc54ae910b7318e63b25548293410534d895961",
+  "test/project-knowledge.test.js": "3c80a299cc08e16e66d9010f1b1673a6113b1c7c9ed5c91c98db82fbe467eb1b",
+  "test/run-copy.test.js": "383655a8a0764909ebbbc6951746e7d4bfcb59a2be18159e80dab672bbaf9e74",
+  "test/unit-adapter.test.js": "e813a1356371013e44020ef2c9fbd91df4932c2e560ad2e5787324d35a9e12a9",
+  "test/unit-errand-recovery.test.js": "67553dfaa6d0fcad27310542c71bc57ae4487e907bf9f4d2666756d0cfb5226f",
+  "test/unit-library.test.js": "2ee451571ce87fc194ff1e4137e900297cb44cd001ae3feb6daa9f9a748329c6",
+  "test/unit-pip-actuators.test.js": "7a3472e9af48b0a3daee1e048d3444ecde1f9140031f7f880a32780a789e3cd0"
+}

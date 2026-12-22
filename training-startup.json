@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "startup": ["handbook", "passages"],
+  "activities": ["mentor", "pair", "worksheet"],
+  "schedule": {
+    "quietSeconds": 120,
+    "startupSeconds": 8,
+    "cooldownSeconds": 180,
+    "maxSeconds": 120,
+    "dailyLessons": null,
+    "explorations": null
+  },
+  "promotion": {"minChecks": 24, "minGains": 2},
+  "journalSize": 120,
+  "shortlist": 5,
+  "modelProposals": true,
+  "playground": true
+}

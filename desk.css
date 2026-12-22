@@ -1,0 +1,111 @@
+/* The real composer moves between the landing screen and the task pane. */
+body #desk-host{position:fixed;inset:112px 0 0 var(--sidebar,650px);width:auto;height:auto;z-index:2;min-width:0}
+body #desk-host.front{inset:0;z-index:220}
+body.has-page #desk-host:not(.front){pointer-events:none}
+body.desk-ready #empty,body.desk-ready #aster-bench,body.desk-ready #here-menu-wrap,body.desk-ready [data-hub="adapters"],body.desk-ready [data-hub="cartridges"],body.desk-ready [data-hub="bench"],body.desk-ready #unit-adapter-export{display:none!important}
+html:root[data-theme] body #desk-host #composer{
+ padding:18px 17px 13px 22px;background:linear-gradient(112deg,#181f24,#12191f 74%,#131f23);
+ border:1px solid #ffffff24;border-radius:24px;box-shadow:0 20px 60px #0004,inset 0 1px #ffffff05;width:100%;margin:0;color:#f3f3ed;min-height:123px;max-height:none;overflow:visible
+}
+html:root[data-theme] body #desk-host #composer:focus-within{border-color:#74cdb78c}
+html:root[data-theme] body #desk-host #composer #prompt{color:#f1f5f3;background:none;border:0;box-shadow:none;min-height:54px;max-height:30vh;font:17px/1.5 "Segoe UI",system-ui,sans-serif;outline:0;padding:0}
+#desk-host #composer #prompt::placeholder{color:#a0a9b2}
+#desk-host .composer-footer>*:not(#send):not(#attach):not(#team-open):not(.session-settings-wrap),#desk-host #composer-grip,#desk-host #composer-tools{display:none!important}
+#desk-host .session-settings-btn{color:#ebf5f4;background:#ffffff0a;border-color:#ffffff33}
+#desk-host .session-settings-btn.is-active{color:#a8efdc;border-color:#74cdb78c}
+html:root[data-theme] body #desk-host #composer .composer-footer{display:flex;align-items:center;background:none;padding:0;margin-top:0}
+html:root[data-theme] body #desk-host #composer #send{font:24px/1 "Segoe UI",sans-serif;color:#06211d;background:#a8efdc;width:41px;min-width:41px;height:41px;border:0;box-shadow:none;padding:0;margin-left:auto;border-radius:50%}
+html:root[data-theme] body #desk-host #composer #attach{background:none;color:#a7b8be;padding:7px;border:0;font:14px "Segoe UI",sans-serif;box-shadow:none}
+html:root[data-theme] body #desk-host #composer #attach:hover{background:#ffffff0e;color:white}
+html:root[data-theme] body #desk-host #composer #send:hover{background:#d4fdf3}
+html:root[data-theme] body #desk-host #composer #send:disabled{opacity:.45}
+#desk-host #attachments:empty{display:none}
+body.desk-ready:not(.details-on) #unit-boundary,body.desk-ready:not(.details-on) #unit-steer-bar,body.desk-ready:not(.details-on) #model-stats,body.desk-ready:not(.details-on) .thinking-label,body.desk-ready:not(.details-on) #aster-lab{display:none!important}
+html:root[data-theme] body.desk-ready:not(.details-on) #unit-cockpit:not(:has(> :not([hidden],#unit-boundary,#unit-steer-bar,.unit-hud))){display:none!important}
+body.desk-ready [hidden]{display:none!important}
+html:root[data-theme] body.desk-ready #live-pair{display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0;margin:1px 0 9px;border:1px solid var(--line);border-radius:16px;padding:5px}
+html:root[data-theme] body.desk-ready #live-pair button,html:root[data-theme] body.desk-ready #desk-profile,html:root[data-theme] body.desk-ready #desk-tools{box-shadow:none;border:0;background:none;color:inherit;font:13px "Segoe UI",sans-serif;padding:7px 9px;border-radius:11px;text-align:left;min-width:0;line-height:1.35}
+#live-pair button:nth-child(-n+2){flex:1}
+#live-pair b:before{content:'';display:inline-block;margin-right:7px;width:6px;height:6px;background:#d88b4b;box-shadow:0 0 8px #ffbd72a1;border-radius:50%;vertical-align:middle}
+#live-pair button:nth-child(2) b:before{background:#45cbb6;box-shadow:0 0 8px #62e9cb80}
+#live-pair small{display:block;font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+html:root[data-theme] body.desk-ready #live-pair button:hover,html:root[data-theme] body.desk-ready #desk-profile:hover,html:root[data-theme] body.desk-ready #desk-tools:hover{background:#8fa9ac17}
+body.desk-ready header .brand{cursor:pointer}
+html:root[data-theme="dark"] body.desk-ready{--sky:#10171b;--line:#263239;--muted:#9eacb4}
+html:root[data-theme="dark"] body.desk-ready :is(#sidebar,.chat-sidebar,header,#browser-tab-bar){background:#0b1015}
+html:root[data-theme="dark"] body.desk-ready #composer:not(#desk-host *){background:#111a20;border-radius:18px}
+html:root[data-theme="dark"] body.desk-ready #messages .user{background:#1b3a3a;border:1px solid #69ceb329;color:#edf9f6;border-radius:17px}
+body.desk-ready #desk-warning{font-size:13px;line-height:1.4;padding:10px;color:#fcbd83;background:#432614;border-radius:12px}
+body.desk-ready .footnote{display:none!important}
+body.desk-ready:not(.details-on) #unit-cockpit .unit-hud{display:none!important}
+#live-pair button svg{display:block;width:17px;height:17px}
+#desk-host::part(profile-transfer){margin:0 0 16px;padding:14px 16px;border-radius:16px;background:#71d6c80c;border:1px solid #71d6c82e;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+#desk-host::part(transfer-heading){color:var(--ink);font-size:15px;font-weight:600;margin-bottom:3px}
+#desk-host::part(transfer-actions){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(110px,100%),1fr));gap:8px;margin-top:12px}
+#desk-host::part(transfer-button){margin:0;padding:9px 7px;border-color:#84ead64d;background:#84ead60c;color:var(--ink)}
+#desk-host::part(transfer-back){grid-column:1/-1;padding:5px;border:0;background:none;color:var(--teal)}
+#desk-host::part(transfer-button):disabled{opacity:.52;cursor:default}
+#desk-host::part(transfer-button):enabled:hover{background:#84ead621}
+#desk-host::part(transfer-status){color:var(--teal);font-size:13px}
+#desk-host::part(transfer-status):not(:empty){margin-top:10px}
+body.desk-ready:not(.details-on) :is(#preferences-toggle,#theme-toggle,#settings-toggle){display:none!important}
+html:root[data-theme] body.desk-ready #sidebar .connection{padding-bottom:4px}
+html:root[data-theme] body.desk-ready #sidebar .connection .row{min-height:20px}
+html:root[data-theme] body.desk-ready #sidebar .connection #connection-label{max-width:95%}
+
+#desk-warning .feedback-row{display:flex;gap:8px;margin-top:6px;align-items:center;flex-wrap:wrap}
+#desk-warning .feedback-row button{font-size:12px;padding:5px 12px;border-radius:16px;color:inherit;background:transparent;border:1px solid currentColor}
+
+.section-title .actions{flex-wrap:wrap;row-gap:3px} #copy-full-run{white-space:nowrap;color:var(--accent,#8fe2ce)}
+
+.wiki-bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:3px 2px 6px}
+.wiki-bar button[aria-pressed=true]{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+#unit-library-panel .wiki-long{white-space:pre-wrap;line-height:1.5;overflow-wrap:anywhere;max-height:none;display:block}
+#wiki-status{width:100%;font-size:11px;opacity:.82}
+#unit-library-panel .wiki-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:7px}
+#unit-library-panel .wiki-links button{white-space:normal;text-align:left}
+#unit-library-panel:not([hidden]){overflow:auto;max-height:clamp(165px,36vh,440px);flex-shrink:1}
+#unit-library-panel #unit-lib-cards{overflow:visible;max-height:none}
+#unit-library-panel .unit-wb-header{position:sticky;top:-8px;z-index:2;background:inherit;padding:6px 0}
+#unit-library-panel .unit-lib-actions{display:flex;gap:12px}
+#unit-library-panel .unit-book-card{font-size:12px}
+#unit-library-panel .wiki-long{font-size:12px}
+
+/* Native top-layer private review, shared by Home and the chat composer. */
+html:root body #private-choice {
+ --ink:#f1f5f4;--sub:#b6c4c9;--accent:#a1ebd9;--rule:#34474d;--card:#17262b;
+ width:min(480px,calc(100vw - 28px));max-width:none;max-height:calc(100dvh - 32px);
+ margin:auto;box-sizing:border-box;padding:clamp(17px,4vw,26px);overflow:auto;
+ border:1px solid var(--rule);border-radius:23px;box-shadow:0 22px 82px #0007;
+ color:var(--ink);background:linear-gradient(140deg,#14242a,#10181e 61%);
+ font:14px/1.5 "Segoe UI",system-ui,sans-serif;color-scheme:dark
+}
+html:root[data-theme="light"] body #private-choice {
+ --ink:#122527;--sub:#456164;--accent:#006954;--rule:#c6d8d6;--card:#eff7f6;
+ background:#fcfefd;color-scheme:light
+}
+#private-choice::backdrop{background:#02090db8;backdrop-filter:blur(5px)}
+#private-choice .private-brand{display:flex;align-items:center;gap:7px;color:var(--accent);font-size:12px;font-weight:650;letter-spacing:.04em}
+#private-choice .private-brand svg{display:block;width:19px;height:19px}
+#private-choice #private-title{margin:11px 0 7px;font:600 clamp(21px,5vw,25px)/1.23 "Segoe UI",system-ui,sans-serif;color:var(--ink);letter-spacing:-.025em}
+#private-choice #private-description{color:var(--sub);margin:0 0 19px}
+html:root body #private-choice button {
+ box-sizing:border-box;border:1px solid var(--rule);border-radius:20px;cursor:pointer;
+ font:inherit;font-size:13px;letter-spacing:normal;text-transform:none;padding:7px 15px;
+ background:transparent;color:var(--ink);box-shadow:none;height:auto;white-space:normal
+}
+html:root body #private-choice button.private-action {
+ display:block;text-align:left;width:100%;border-radius:15px;
+ padding:13px 16px;margin:9px 0;background:var(--card)
+}
+html:root body #private-choice button:hover{border-color:var(--accent)}
+html:root body #private-choice :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#private-choice .private-action strong{font-size:15px;font-weight:600}
+#private-choice .private-action span{display:block;margin-top:3px;color:var(--sub);line-height:1.45}
+#private-choice .private-footer,#private-choice .private-learn,#private-choice .feedback-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#private-choice .private-footer,#private-choice .private-learn{justify-content:space-between;margin-top:17px}
+#private-choice .private-learn,#private-choice .private-footer label{font-size:13px;color:var(--sub)}
+#private-choice .private-footer label{cursor:pointer}
+#private-choice input[type="checkbox"]{width:16px;height:16px;accent-color:var(--accent);cursor:pointer;margin:0}
+#private-choice .private-cancel{display:block;margin-left:auto}
+#private-choice .private-answer{padding:14px 16px;background:var(--card);border-radius:12px;overflow:auto;max-height:40dvh;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:20px;user-select:text}

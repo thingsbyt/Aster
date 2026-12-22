@@ -1,0 +1,203 @@
+{
+  "runs": [
+    {
+      "topic": "source",
+      "mode": "partner",
+      "done": 0,
+      "total": 2,
+      "phase": "propose",
+      "previous": 0
+    },
+    {
+      "topic": "source",
+      "mode": "partner",
+      "done": 0,
+      "total": 2,
+      "phase": "compare",
+      "previous": 0,
+      "arm": "alternative",
+      "advice": "Prefer the most recent or explicitly superseding entry, quote it verbatim, then confirm no later statement contradicts it before answering."
+    },
+    {
+      "topic": "source",
+      "mode": "partner",
+      "done": 1,
+      "total": 2,
+      "phase": "compare",
+      "previous": 0,
+      "arm": "baseline",
+      "advice": "Prefer the most recent or explicitly superseding entry, quote it verbatim, then confirm no later statement contradicts it before answering."
+    },
+    {
+      "topic": "source",
+      "mode": "partner",
+      "done": 0,
+      "total": 2,
+      "phase": "propose",
+      "previous": 1
+    },
+    {
+      "topic": "source",
+      "mode": "partner",
+      "done": 0,
+      "total": 2,
+      "phase": "compare",
+      "previous": 1,
+      "arm": "alternative",
+      "advice": "Scan all entries before answering, choose the latest-dated or explicitly superseding claim, quote it verbatim as evidence, then check nothing later overrides it."
+    },
+    {
+      "topic": "source",
+      "mode": "partner",
+      "done": 1,
+      "total": 2,
+      "phase": "compare",
+      "previous": 1,
+      "arm": "baseline",
+      "advice": "Scan all entries before answering, choose the latest-dated or explicitly superseding claim, quote it verbatim as evidence, then check nothing later overrides it."
+    }
+  ],
+  "partners": [
+    {
+      "topic": "source",
+      "advice": "Prefer the most recent or explicitly superseding entry, quote it verbatim, then confirm no later statement contradicts it before answering.",
+      "base": {
+        "pass": true,
+        "steps": 3,
+        "ms": 5891,
+        "tokens": 15991,
+        "miss": null
+      },
+      "alt": {
+        "pass": true,
+        "steps": 3,
+        "ms": 3234,
+        "tokens": 16167,
+        "miss": null
+      },
+      "seed": 1421536,
+      "previous": 0,
+      "first": "alternative"
+    },
+    {
+      "topic": "source",
+      "advice": "Scan all entries before answering, choose the latest-dated or explicitly superseding claim, quote it verbatim as evidence, then check nothing later overrides it.",
+      "base": {
+        "pass": true,
+        "steps": 3,
+        "ms": 1637,
+        "tokens": 15989,
+        "miss": null
+      },
+      "alt": {
+        "pass": true,
+        "steps": 3,
+        "ms": 2625,
+        "tokens": 16103,
+        "miss": null
+      },
+      "seed": 6713732,
+      "previous": 1,
+      "first": "alternative"
+    }
+  ],
+  "experiments": [
+    {
+      "n": 1,
+      "base": 1,
+      "hint": 1,
+      "wins": 0,
+      "losses": 0,
+      "ms": 10767,
+      "ams": 6422,
+      "tokens": 15958,
+      "at": 16086,
+      "why": "Gathering the first six comparisons. No change to live tasks.",
+      "id": 1,
+      "topic": "source",
+      "stage": "exploring",
+      "cue": "Start from the current record and ignore superseded entries. Check that each reference supports the exact claim next to it.",
+      "held": {
+        "n": 0,
+        "base": 0,
+        "hint": 0,
+        "wins": 0,
+        "losses": 0,
+        "ms": 0,
+        "ams": 0,
+        "tokens": 0,
+        "at": 0
+      },
+      "live": {
+        "n": 0,
+        "base": 0,
+        "hint": 0,
+        "wins": 0,
+        "losses": 0,
+        "ms": 0,
+        "ams": 0,
+        "tokens": 0,
+        "at": 0
+      },
+      "assisted": 0,
+      "original": 0,
+      "last": 3
+    }
+  ],
+  "frames": [
+    {
+      "seq": 1,
+      "ms": 0,
+      "who": 0,
+      "title": "A new task begins",
+      "tag": "Started",
+      "why": "Waiting for the first tool or controller decision.",
+      "alert": false
+    },
+    {
+      "seq": 2,
+      "ms": 11770,
+      "who": 3,
+      "title": "Draft read",
+      "tag": "Returned",
+      "why": "The tool returned a result. Review the task receipt for independent checks.",
+      "alert": false
+    },
+    {
+      "seq": 3,
+      "ms": 27900,
+      "who": 3,
+      "title": "Draft preview",
+      "tag": "Returned",
+      "why": "The tool returned a result. Review the task receipt for independent checks.",
+      "alert": false
+    },
+    {
+      "seq": 4,
+      "ms": 43079,
+      "who": 3,
+      "title": "Preview test click",
+      "tag": "Returned",
+      "why": "The tool returned a result. Review the task receipt for independent checks.",
+      "alert": false
+    },
+    {
+      "seq": 5,
+      "ms": 45209,
+      "who": 3,
+      "title": "Sandbox save draft",
+      "tag": "Returned",
+      "why": "The tool returned a result. Review the task receipt for independent checks.",
+      "alert": false
+    },
+    {
+      "seq": 6,
+      "ms": 49865,
+      "who": 0,
+      "title": "Completed",
+      "tag": "Receipt",
+      "why": "The task receipt lists 0 recent verified steps. Check the deliverable before relying on the result.",
+      "alert": false
+    }
+  ]
+}

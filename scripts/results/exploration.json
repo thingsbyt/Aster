@@ -1,0 +1,4571 @@
+{
+  "mode": "final",
+  "root": "92b5604daf540c675616fd2d",
+  "histories": 16,
+  "checkpoints": [
+    0,
+    8,
+    16
+  ],
+  "perDomain": 24,
+  "nearPerHistory": 128,
+  "design": [
+    "Models share one core per history. Base uses the core alone. Active and random add the same capped exploration procedure with different challenge choices.",
+    "Actual search counts are reported separately. Skills counts are sums of final sizes. Only nominated rules incur the additional ordinary-case checks and the two arms may differ in compute cost. Elapsed time covers the entire run, including scoring and process costs.",
+    "Cases are scored once per condition at each checkpoint. They are withheld from training. Abstentions are misses. Wins and losses at history level compare counts on identical cases.",
+    "Practice uses unseen samples from the eight training families. Transfer uses the twelve existing external generators. Blind uses eight separately authored synthetic everyday distortions withheld from the pilot.",
+    "Near uses 128 fresh observation changes per history from the same generator as exploration. Every condition sees the same samples even if a transformation loses information. Ambiguous targets are counted using the original source index. No cases were replaced or removed.",
+    "These tasks are synthetic seven-choice matching. Neither the exam size nor the number of cases implies that many independent real tasks. A history is the replication unit. signP is the two-sided exact binomial sign test on non-tied histories. Values are unadjusted exploratory comparisons."
+  ],
+  "cost": {
+    "coreTries": 36630,
+    "active": {
+      "tried": 32768,
+      "probes": 3840,
+      "kept": 121,
+      "validations": 4096,
+      "nominated": 161,
+      "skills": 121
+    },
+    "random": {
+      "tried": 32768,
+      "probes": 3840,
+      "kept": 62,
+      "validations": 4096,
+      "nominated": 176,
+      "skills": 62
+    }
+  },
+  "totals": {
+    "0": {
+      "practice": {
+        "n": 3072,
+        "duplicateChoices": 1,
+        "ambiguousTarget": 0,
+        "base": 143,
+        "random": 143,
+        "active": 143,
+        "baseAbstain": 2746,
+        "randomAbstain": 2746,
+        "activeAbstain": 2746,
+        "gainedVsBase": 0,
+        "lostVsBase": 0,
+        "gainedVsRandom": 0,
+        "lostVsRandom": 0,
+        "historiesVsBase": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        },
+        "historiesVsRandom": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        }
+      },
+      "transfer": {
+        "n": 4608,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 1602,
+        "random": 1602,
+        "active": 1602,
+        "baseAbstain": 1941,
+        "randomAbstain": 1941,
+        "activeAbstain": 1941,
+        "gainedVsBase": 0,
+        "lostVsBase": 0,
+        "gainedVsRandom": 0,
+        "lostVsRandom": 0,
+        "historiesVsBase": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        },
+        "historiesVsRandom": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        }
+      },
+      "blind": {
+        "n": 3072,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 1206,
+        "random": 1206,
+        "active": 1206,
+        "baseAbstain": 1757,
+        "randomAbstain": 1757,
+        "activeAbstain": 1757,
+        "gainedVsBase": 0,
+        "lostVsBase": 0,
+        "gainedVsRandom": 0,
+        "lostVsRandom": 0,
+        "historiesVsBase": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        },
+        "historiesVsRandom": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        }
+      },
+      "near": {
+        "n": 2048,
+        "duplicateChoices": 134,
+        "ambiguousTarget": 86,
+        "base": 597,
+        "random": 597,
+        "active": 597,
+        "baseAbstain": 1140,
+        "randomAbstain": 1140,
+        "activeAbstain": 1140,
+        "gainedVsBase": 0,
+        "lostVsBase": 0,
+        "gainedVsRandom": 0,
+        "lostVsRandom": 0,
+        "historiesVsBase": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        },
+        "historiesVsRandom": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        }
+      }
+    },
+    "8": {
+      "practice": {
+        "n": 3072,
+        "duplicateChoices": 1,
+        "ambiguousTarget": 0,
+        "base": 2943,
+        "random": 2947,
+        "active": 2950,
+        "baseAbstain": 80,
+        "randomAbstain": 78,
+        "activeAbstain": 75,
+        "gainedVsBase": 7,
+        "lostVsBase": 0,
+        "gainedVsRandom": 6,
+        "lostVsRandom": 3,
+        "historiesVsBase": {
+          "wins": 5,
+          "ties": 11,
+          "losses": 0,
+          "signP": 0.0625
+        },
+        "historiesVsRandom": {
+          "wins": 5,
+          "ties": 9,
+          "losses": 2,
+          "signP": 0.453125
+        }
+      },
+      "transfer": {
+        "n": 4608,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 1687,
+        "random": 1754,
+        "active": 1916,
+        "baseAbstain": 1697,
+        "randomAbstain": 1640,
+        "activeAbstain": 1553,
+        "gainedVsBase": 229,
+        "lostVsBase": 0,
+        "gainedVsRandom": 162,
+        "lostVsRandom": 0,
+        "historiesVsBase": {
+          "wins": 11,
+          "ties": 5,
+          "losses": 0,
+          "signP": 0.0009765625
+        },
+        "historiesVsRandom": {
+          "wins": 8,
+          "ties": 8,
+          "losses": 0,
+          "signP": 0.0078125
+        }
+      },
+      "blind": {
+        "n": 3072,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 1770,
+        "random": 1788,
+        "active": 1783,
+        "baseAbstain": 1044,
+        "randomAbstain": 1023,
+        "activeAbstain": 1034,
+        "gainedVsBase": 15,
+        "lostVsBase": 2,
+        "gainedVsRandom": 6,
+        "lostVsRandom": 11,
+        "historiesVsBase": {
+          "wins": 3,
+          "ties": 12,
+          "losses": 1,
+          "signP": 0.625
+        },
+        "historiesVsRandom": {
+          "wins": 2,
+          "ties": 12,
+          "losses": 2,
+          "signP": 1
+        }
+      },
+      "near": {
+        "n": 2048,
+        "duplicateChoices": 134,
+        "ambiguousTarget": 86,
+        "base": 637,
+        "random": 726,
+        "active": 781,
+        "baseAbstain": 974,
+        "randomAbstain": 925,
+        "activeAbstain": 898,
+        "gainedVsBase": 144,
+        "lostVsBase": 0,
+        "gainedVsRandom": 70,
+        "lostVsRandom": 15,
+        "historiesVsBase": {
+          "wins": 16,
+          "ties": 0,
+          "losses": 0,
+          "signP": 0.000030517578125
+        },
+        "historiesVsRandom": {
+          "wins": 9,
+          "ties": 5,
+          "losses": 2,
+          "signP": 0.0654296875
+        }
+      }
+    },
+    "16": {
+      "practice": {
+        "n": 3072,
+        "duplicateChoices": 1,
+        "ambiguousTarget": 0,
+        "base": 2972,
+        "random": 2976,
+        "active": 2979,
+        "baseAbstain": 58,
+        "randomAbstain": 56,
+        "activeAbstain": 53,
+        "gainedVsBase": 7,
+        "lostVsBase": 0,
+        "gainedVsRandom": 6,
+        "lostVsRandom": 3,
+        "historiesVsBase": {
+          "wins": 5,
+          "ties": 11,
+          "losses": 0,
+          "signP": 0.0625
+        },
+        "historiesVsRandom": {
+          "wins": 5,
+          "ties": 9,
+          "losses": 2,
+          "signP": 0.453125
+        }
+      },
+      "transfer": {
+        "n": 4608,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 1700,
+        "random": 1865,
+        "active": 2026,
+        "baseAbstain": 1785,
+        "randomAbstain": 1666,
+        "activeAbstain": 1570,
+        "gainedVsBase": 326,
+        "lostVsBase": 0,
+        "gainedVsRandom": 161,
+        "lostVsRandom": 0,
+        "historiesVsBase": {
+          "wins": 14,
+          "ties": 2,
+          "losses": 0,
+          "signP": 0.0001220703125
+        },
+        "historiesVsRandom": {
+          "wins": 8,
+          "ties": 8,
+          "losses": 0,
+          "signP": 0.0078125
+        }
+      },
+      "blind": {
+        "n": 3072,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 1793,
+        "random": 1811,
+        "active": 1814,
+        "baseAbstain": 1056,
+        "randomAbstain": 1029,
+        "activeAbstain": 1037,
+        "gainedVsBase": 24,
+        "lostVsBase": 3,
+        "gainedVsRandom": 12,
+        "lostVsRandom": 9,
+        "historiesVsBase": {
+          "wins": 4,
+          "ties": 10,
+          "losses": 2,
+          "signP": 0.6875
+        },
+        "historiesVsRandom": {
+          "wins": 2,
+          "ties": 13,
+          "losses": 1,
+          "signP": 1
+        }
+      },
+      "near": {
+        "n": 2048,
+        "duplicateChoices": 134,
+        "ambiguousTarget": 86,
+        "base": 632,
+        "random": 787,
+        "active": 867,
+        "baseAbstain": 1027,
+        "randomAbstain": 945,
+        "activeAbstain": 894,
+        "gainedVsBase": 235,
+        "lostVsBase": 0,
+        "gainedVsRandom": 89,
+        "lostVsRandom": 9,
+        "historiesVsBase": {
+          "wins": 16,
+          "ties": 0,
+          "losses": 0,
+          "signP": 0.000030517578125
+        },
+        "historiesVsRandom": {
+          "wins": 14,
+          "ties": 1,
+          "losses": 1,
+          "signP": 0.0009765625
+        }
+      }
+    }
+  },
+  "byDomain": {
+    "practice": {
+      "Damaged lettering": {
+        "n": 384,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 372,
+        "random": 373,
+        "active": 373,
+        "baseAbstain": 7,
+        "randomAbstain": 7,
+        "activeAbstain": 7,
+        "gainedVsBase": 1,
+        "lostVsBase": 0,
+        "gainedVsRandom": 0,
+        "lostVsRandom": 0,
+        "historiesVsBase": {
+          "wins": 1,
+          "ties": 15,
+          "losses": 0,
+          "signP": 1
+        },
+        "historiesVsRandom": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        }
+      },
+      "Shorthand": {
+        "n": 384,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 316,
+        "random": 317,
+        "active": 316,
+        "baseAbstain": 36,
+        "randomAbstain": 36,
+        "activeAbstain": 36,
+        "gainedVsBase": 0,
+        "lostVsBase": 0,
+        "gainedVsRandom": 0,
+        "lostVsRandom": 1,
+        "historiesVsBase": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        },
+        "historiesVsRandom": {
+          "wins": 0,
+          "ties": 15,
+          "losses": 1,
+          "signP": 1
+        }
+      },
+      "Joined labels": {
+        "n": 384,
+        "duplicateChoices": 1,
+        "ambiguousTarget": 0,
+        "base": 383,
+        "random": 383,
+        "active": 383,
+        "baseAbstain": 1,
+        "randomAbstain": 1,
+        "activeAbstain": 1,
+        "gainedVsBase": 0,
+        "lostVsBase": 0,
+        "gainedVsRandom": 0,
+        "lostVsRandom": 0,
+        "historiesVsBase": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        },
+        "historiesVsRandom": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        }
+      },
+      "Scrambled words": {
+        "n": 384,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 383,
+        "random": 383,
+        "active": 383,
+        "baseAbstain": 0,
+        "randomAbstain": 0,
+        "activeAbstain": 0,
+        "gainedVsBase": 0,
+        "lostVsBase": 0,
+        "gainedVsRandom": 0,
+        "lostVsRandom": 0,
+        "historiesVsBase": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        },
+        "historiesVsRandom": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        }
+      },
+      "Drifting readings": {
+        "n": 384,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 381,
+        "random": 381,
+        "active": 381,
+        "baseAbstain": 3,
+        "randomAbstain": 3,
+        "activeAbstain": 3,
+        "gainedVsBase": 0,
+        "lostVsBase": 0,
+        "gainedVsRandom": 0,
+        "lostVsRandom": 0,
+        "historiesVsBase": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        },
+        "historiesVsRandom": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        }
+      },
+      "Uneven amplification": {
+        "n": 384,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 382,
+        "random": 382,
+        "active": 383,
+        "baseAbstain": 1,
+        "randomAbstain": 1,
+        "activeAbstain": 1,
+        "gainedVsBase": 1,
+        "lostVsBase": 0,
+        "gainedVsRandom": 1,
+        "lostVsRandom": 0,
+        "historiesVsBase": {
+          "wins": 1,
+          "ties": 15,
+          "losses": 0,
+          "signP": 1
+        },
+        "historiesVsRandom": {
+          "wins": 1,
+          "ties": 15,
+          "losses": 0,
+          "signP": 1
+        }
+      },
+      "Mirror motion": {
+        "n": 384,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 382,
+        "random": 382,
+        "active": 383,
+        "baseAbstain": 1,
+        "randomAbstain": 1,
+        "activeAbstain": 0,
+        "gainedVsBase": 1,
+        "lostVsBase": 0,
+        "gainedVsRandom": 1,
+        "lostVsRandom": 0,
+        "historiesVsBase": {
+          "wins": 1,
+          "ties": 15,
+          "losses": 0,
+          "signP": 1
+        },
+        "historiesVsRandom": {
+          "wins": 1,
+          "ties": 15,
+          "losses": 0,
+          "signP": 1
+        }
+      },
+      "Pulse widths": {
+        "n": 384,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 373,
+        "random": 375,
+        "active": 377,
+        "baseAbstain": 9,
+        "randomAbstain": 7,
+        "activeAbstain": 5,
+        "gainedVsBase": 4,
+        "lostVsBase": 0,
+        "gainedVsRandom": 4,
+        "lostVsRandom": 2,
+        "historiesVsBase": {
+          "wins": 3,
+          "ties": 13,
+          "losses": 0,
+          "signP": 0.25
+        },
+        "historiesVsRandom": {
+          "wins": 3,
+          "ties": 12,
+          "losses": 1,
+          "signP": 0.625
+        }
+      }
+    },
+    "transfer": {
+      "Meter totals": {
+        "n": 384,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 19,
+        "random": 179,
+        "active": 336,
+        "baseAbstain": 257,
+        "randomAbstain": 143,
+        "activeAbstain": 48,
+        "gainedVsBase": 317,
+        "lostVsBase": 0,
+        "gainedVsRandom": 157,
+        "lostVsRandom": 0,
+        "historiesVsBase": {
+          "wins": 14,
+          "ties": 2,
+          "losses": 0,
+          "signP": 0.0001220703125
+        },
+        "historiesVsRandom": {
+          "wins": 7,
+          "ties": 9,
+          "losses": 0,
+          "signP": 0.015625
+        }
+      },
+      "Switch bounce": {
+        "n": 384,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 323,
+        "random": 323,
+        "active": 323,
+        "baseAbstain": 56,
+        "randomAbstain": 56,
+        "activeAbstain": 56,
+        "gainedVsBase": 0,
+        "lostVsBase": 0,
+        "gainedVsRandom": 0,
+        "lostVsRandom": 0,
+        "historiesVsBase": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        },
+        "historiesVsRandom": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        }
+      },
+      "Race placements": {
+        "n": 384,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 366,
+        "random": 371,
+        "active": 375,
+        "baseAbstain": 14,
+        "randomAbstain": 9,
+        "activeAbstain": 8,
+        "gainedVsBase": 9,
+        "lostVsBase": 0,
+        "gainedVsRandom": 4,
+        "lostVsRandom": 0,
+        "historiesVsBase": {
+          "wins": 4,
+          "ties": 12,
+          "losses": 0,
+          "signP": 0.125
+        },
+        "historiesVsRandom": {
+          "wins": 2,
+          "ties": 14,
+          "losses": 0,
+          "signP": 0.5
+        }
+      },
+      "Striped tape": {
+        "n": 384,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 24,
+        "random": 24,
+        "active": 24,
+        "baseAbstain": 254,
+        "randomAbstain": 254,
+        "activeAbstain": 254,
+        "gainedVsBase": 0,
+        "lostVsBase": 0,
+        "gainedVsRandom": 0,
+        "lostVsRandom": 0,
+        "historiesVsBase": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        },
+        "historiesVsRandom": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        }
+      },
+      "Plotter trace": {
+        "n": 384,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 12,
+        "random": 12,
+        "active": 12,
+        "baseAbstain": 284,
+        "randomAbstain": 284,
+        "activeAbstain": 284,
+        "gainedVsBase": 0,
+        "lostVsBase": 0,
+        "gainedVsRandom": 0,
+        "lostVsRandom": 0,
+        "historiesVsBase": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        },
+        "historiesVsRandom": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        }
+      },
+      "Seven segment display": {
+        "n": 384,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 13,
+        "random": 13,
+        "active": 13,
+        "baseAbstain": 289,
+        "randomAbstain": 289,
+        "activeAbstain": 289,
+        "gainedVsBase": 0,
+        "lostVsBase": 0,
+        "gainedVsRandom": 0,
+        "lostVsRandom": 0,
+        "historiesVsBase": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        },
+        "historiesVsRandom": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        }
+      },
+      "Clock rollover": {
+        "n": 384,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 19,
+        "random": 19,
+        "active": 19,
+        "baseAbstain": 240,
+        "randomAbstain": 240,
+        "activeAbstain": 240,
+        "gainedVsBase": 0,
+        "lostVsBase": 0,
+        "gainedVsRandom": 0,
+        "lostVsRandom": 0,
+        "historiesVsBase": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        },
+        "historiesVsRandom": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        }
+      },
+      "Melody fragment": {
+        "n": 384,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 162,
+        "random": 162,
+        "active": 162,
+        "baseAbstain": 118,
+        "randomAbstain": 118,
+        "activeAbstain": 118,
+        "gainedVsBase": 0,
+        "lostVsBase": 0,
+        "gainedVsRandom": 0,
+        "lostVsRandom": 0,
+        "historiesVsBase": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        },
+        "historiesVsRandom": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        }
+      },
+      "Vowel omission": {
+        "n": 384,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 252,
+        "random": 252,
+        "active": 252,
+        "baseAbstain": 39,
+        "randomAbstain": 39,
+        "activeAbstain": 39,
+        "gainedVsBase": 0,
+        "lostVsBase": 0,
+        "gainedVsRandom": 0,
+        "lostVsRandom": 0,
+        "historiesVsBase": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        },
+        "historiesVsRandom": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        }
+      },
+      "Key displacement": {
+        "n": 384,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 55,
+        "random": 55,
+        "active": 55,
+        "baseAbstain": 93,
+        "randomAbstain": 93,
+        "activeAbstain": 93,
+        "gainedVsBase": 0,
+        "lostVsBase": 0,
+        "gainedVsRandom": 0,
+        "lostVsRandom": 0,
+        "historiesVsBase": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        },
+        "historiesVsRandom": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        }
+      },
+      "Rolling captions": {
+        "n": 384,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 370,
+        "random": 370,
+        "active": 370,
+        "baseAbstain": 3,
+        "randomAbstain": 3,
+        "activeAbstain": 3,
+        "gainedVsBase": 0,
+        "lostVsBase": 0,
+        "gainedVsRandom": 0,
+        "lostVsRandom": 0,
+        "historiesVsBase": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        },
+        "historiesVsRandom": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        }
+      },
+      "Word endings": {
+        "n": 384,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 85,
+        "random": 85,
+        "active": 85,
+        "baseAbstain": 138,
+        "randomAbstain": 138,
+        "activeAbstain": 138,
+        "gainedVsBase": 0,
+        "lostVsBase": 0,
+        "gainedVsRandom": 0,
+        "lostVsRandom": 0,
+        "historiesVsBase": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        },
+        "historiesVsRandom": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        }
+      }
+    },
+    "blind": {
+      "parcelLabel": {
+        "n": 384,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 225,
+        "random": 219,
+        "active": 222,
+        "baseAbstain": 133,
+        "randomAbstain": 130,
+        "activeAbstain": 133,
+        "gainedVsBase": 0,
+        "lostVsBase": 3,
+        "gainedVsRandom": 3,
+        "lostVsRandom": 0,
+        "historiesVsBase": {
+          "wins": 0,
+          "ties": 14,
+          "losses": 2,
+          "signP": 0.5
+        },
+        "historiesVsRandom": {
+          "wins": 1,
+          "ties": 15,
+          "losses": 0,
+          "signP": 1
+        }
+      },
+      "voiceOrder": {
+        "n": 384,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 355,
+        "random": 355,
+        "active": 355,
+        "baseAbstain": 16,
+        "randomAbstain": 16,
+        "activeAbstain": 16,
+        "gainedVsBase": 0,
+        "lostVsBase": 0,
+        "gainedVsRandom": 0,
+        "lostVsRandom": 0,
+        "historiesVsBase": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        },
+        "historiesVsRandom": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        }
+      },
+      "recipeNote": {
+        "n": 384,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 331,
+        "random": 331,
+        "active": 331,
+        "baseAbstain": 26,
+        "randomAbstain": 26,
+        "activeAbstain": 26,
+        "gainedVsBase": 0,
+        "lostVsBase": 0,
+        "gainedVsRandom": 0,
+        "lostVsRandom": 0,
+        "historiesVsBase": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        },
+        "historiesVsRandom": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        }
+      },
+      "folderSearch": {
+        "n": 384,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 322,
+        "random": 322,
+        "active": 322,
+        "baseAbstain": 43,
+        "randomAbstain": 43,
+        "activeAbstain": 43,
+        "gainedVsBase": 0,
+        "lostVsBase": 0,
+        "gainedVsRandom": 0,
+        "lostVsRandom": 0,
+        "historiesVsBase": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        },
+        "historiesVsRandom": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        }
+      },
+      "doorChime": {
+        "n": 384,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 319,
+        "random": 342,
+        "active": 333,
+        "baseAbstain": 65,
+        "randomAbstain": 42,
+        "activeAbstain": 51,
+        "gainedVsBase": 14,
+        "lostVsBase": 0,
+        "gainedVsRandom": 0,
+        "lostVsRandom": 9,
+        "historiesVsBase": {
+          "wins": 2,
+          "ties": 14,
+          "losses": 0,
+          "signP": 0.5
+        },
+        "historiesVsRandom": {
+          "wins": 0,
+          "ties": 15,
+          "losses": 1,
+          "signP": 1
+        }
+      },
+      "washerPower": {
+        "n": 384,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 157,
+        "random": 158,
+        "active": 167,
+        "baseAbstain": 168,
+        "randomAbstain": 167,
+        "activeAbstain": 163,
+        "gainedVsBase": 10,
+        "lostVsBase": 0,
+        "gainedVsRandom": 9,
+        "lostVsRandom": 0,
+        "historiesVsBase": {
+          "wins": 3,
+          "ties": 13,
+          "losses": 0,
+          "signP": 0.25
+        },
+        "historiesVsRandom": {
+          "wins": 2,
+          "ties": 14,
+          "losses": 0,
+          "signP": 0.5
+        }
+      },
+      "bikeRide": {
+        "n": 384,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 81,
+        "random": 81,
+        "active": 81,
+        "baseAbstain": 228,
+        "randomAbstain": 228,
+        "activeAbstain": 228,
+        "gainedVsBase": 0,
+        "lostVsBase": 0,
+        "gainedVsRandom": 0,
+        "lostVsRandom": 0,
+        "historiesVsBase": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        },
+        "historiesVsRandom": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        }
+      },
+      "kitchenScale": {
+        "n": 384,
+        "duplicateChoices": 0,
+        "ambiguousTarget": 0,
+        "base": 3,
+        "random": 3,
+        "active": 3,
+        "baseAbstain": 377,
+        "randomAbstain": 377,
+        "activeAbstain": 377,
+        "gainedVsBase": 0,
+        "lostVsBase": 0,
+        "gainedVsRandom": 0,
+        "lostVsRandom": 0,
+        "historiesVsBase": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        },
+        "historiesVsRandom": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "signP": 1
+        }
+      }
+    },
+    "near": {
+      "Fresh observation changes": {
+        "n": 2048,
+        "duplicateChoices": 134,
+        "ambiguousTarget": 86,
+        "base": 632,
+        "random": 787,
+        "active": 867,
+        "baseAbstain": 1027,
+        "randomAbstain": 945,
+        "activeAbstain": 894,
+        "gainedVsBase": 235,
+        "lostVsBase": 0,
+        "gainedVsRandom": 89,
+        "lostVsRandom": 9,
+        "historiesVsBase": {
+          "wins": 16,
+          "ties": 0,
+          "losses": 0,
+          "signP": 0.000030517578125
+        },
+        "historiesVsRandom": {
+          "wins": 14,
+          "ties": 1,
+          "losses": 1,
+          "signP": 0.0009765625
+        }
+      }
+    }
+  },
+  "perHistory": [
+    {
+      "index": 0,
+      "history": 1612573395,
+      "cost": {
+        "coreTries": 2640,
+        "active": {
+          "tried": 2048,
+          "probes": 240,
+          "kept": 6,
+          "validations": 256,
+          "nominated": 10,
+          "skills": 6
+        },
+        "random": {
+          "tried": 2048,
+          "probes": 240,
+          "kept": 4,
+          "validations": 256,
+          "nominated": 7,
+          "skills": 4
+        }
+      },
+      "summary": {
+        "0": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 8,
+            "random": 8,
+            "active": 8,
+            "baseAbstain": 171,
+            "randomAbstain": 171,
+            "activeAbstain": 171,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 105,
+            "random": 105,
+            "active": 105,
+            "baseAbstain": 127,
+            "randomAbstain": 127,
+            "activeAbstain": 127,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 74,
+            "random": 74,
+            "active": 74,
+            "baseAbstain": 113,
+            "randomAbstain": 113,
+            "activeAbstain": 113,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 8,
+            "ambiguousTarget": 4,
+            "base": 39,
+            "random": 39,
+            "active": 39,
+            "baseAbstain": 72,
+            "randomAbstain": 72,
+            "activeAbstain": 72,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          }
+        },
+        "8": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 188,
+            "random": 188,
+            "active": 188,
+            "baseAbstain": 2,
+            "randomAbstain": 2,
+            "activeAbstain": 2,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 91,
+            "random": 91,
+            "active": 91,
+            "baseAbstain": 104,
+            "randomAbstain": 104,
+            "activeAbstain": 104,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 100,
+            "random": 109,
+            "active": 100,
+            "baseAbstain": 84,
+            "randomAbstain": 72,
+            "activeAbstain": 84,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 9
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 8,
+            "ambiguousTarget": 4,
+            "base": 28,
+            "random": 43,
+            "active": 43,
+            "baseAbstain": 59,
+            "randomAbstain": 54,
+            "activeAbstain": 53,
+            "gainedVsBase": 15,
+            "lostVsBase": 0,
+            "gainedVsRandom": 2,
+            "lostVsRandom": 2
+          }
+        },
+        "16": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 188,
+            "random": 188,
+            "active": 188,
+            "baseAbstain": 2,
+            "randomAbstain": 2,
+            "activeAbstain": 2,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 91,
+            "random": 115,
+            "active": 115,
+            "baseAbstain": 104,
+            "randomAbstain": 92,
+            "activeAbstain": 92,
+            "gainedVsBase": 24,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 100,
+            "random": 109,
+            "active": 100,
+            "baseAbstain": 84,
+            "randomAbstain": 72,
+            "activeAbstain": 84,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 9
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 8,
+            "ambiguousTarget": 4,
+            "base": 28,
+            "random": 45,
+            "active": 47,
+            "baseAbstain": 59,
+            "randomAbstain": 53,
+            "activeAbstain": 51,
+            "gainedVsBase": 19,
+            "lostVsBase": 0,
+            "gainedVsRandom": 2,
+            "lostVsRandom": 0
+          }
+        }
+      },
+      "examDigest": "b375f0ca7e848102793b3126f0a9fbc6d693ea5b3313d0a1dd73dd8401aac9cc"
+    },
+    {
+      "index": 1,
+      "history": 2336531402,
+      "cost": {
+        "coreTries": 2475,
+        "active": {
+          "tried": 2048,
+          "probes": 240,
+          "kept": 11,
+          "validations": 256,
+          "nominated": 14,
+          "skills": 11
+        },
+        "random": {
+          "tried": 2048,
+          "probes": 240,
+          "kept": 4,
+          "validations": 256,
+          "nominated": 11,
+          "skills": 4
+        }
+      },
+      "summary": {
+        "0": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 7,
+            "random": 7,
+            "active": 7,
+            "baseAbstain": 172,
+            "randomAbstain": 172,
+            "activeAbstain": 172,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 103,
+            "random": 103,
+            "active": 103,
+            "baseAbstain": 119,
+            "randomAbstain": 119,
+            "activeAbstain": 119,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 75,
+            "random": 75,
+            "active": 75,
+            "baseAbstain": 114,
+            "randomAbstain": 114,
+            "activeAbstain": 114,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 4,
+            "ambiguousTarget": 2,
+            "base": 39,
+            "random": 39,
+            "active": 39,
+            "baseAbstain": 69,
+            "randomAbstain": 69,
+            "activeAbstain": 69,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          }
+        },
+        "8": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 183,
+            "random": 184,
+            "active": 186,
+            "baseAbstain": 3,
+            "randomAbstain": 3,
+            "activeAbstain": 1,
+            "gainedVsBase": 3,
+            "lostVsBase": 0,
+            "gainedVsRandom": 2,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 109,
+            "random": 109,
+            "active": 109,
+            "baseAbstain": 67,
+            "randomAbstain": 67,
+            "activeAbstain": 67,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 127,
+            "random": 136,
+            "active": 136,
+            "baseAbstain": 60,
+            "randomAbstain": 51,
+            "activeAbstain": 51,
+            "gainedVsBase": 9,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 4,
+            "ambiguousTarget": 2,
+            "base": 36,
+            "random": 43,
+            "active": 42,
+            "baseAbstain": 46,
+            "randomAbstain": 42,
+            "activeAbstain": 45,
+            "gainedVsBase": 6,
+            "lostVsBase": 0,
+            "gainedVsRandom": 4,
+            "lostVsRandom": 5
+          }
+        },
+        "16": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 183,
+            "random": 184,
+            "active": 186,
+            "baseAbstain": 3,
+            "randomAbstain": 3,
+            "activeAbstain": 1,
+            "gainedVsBase": 3,
+            "lostVsBase": 0,
+            "gainedVsRandom": 2,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 109,
+            "random": 109,
+            "active": 131,
+            "baseAbstain": 67,
+            "randomAbstain": 67,
+            "activeAbstain": 56,
+            "gainedVsBase": 22,
+            "lostVsBase": 0,
+            "gainedVsRandom": 22,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 127,
+            "random": 136,
+            "active": 136,
+            "baseAbstain": 60,
+            "randomAbstain": 51,
+            "activeAbstain": 51,
+            "gainedVsBase": 9,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 4,
+            "ambiguousTarget": 2,
+            "base": 36,
+            "random": 43,
+            "active": 58,
+            "baseAbstain": 46,
+            "randomAbstain": 42,
+            "activeAbstain": 35,
+            "gainedVsBase": 22,
+            "lostVsBase": 0,
+            "gainedVsRandom": 15,
+            "lostVsRandom": 0
+          }
+        }
+      },
+      "examDigest": "f2064d440380d59906819b3896b521c6b7ff5e9bb551aa3aaf187398df25fe03"
+    },
+    {
+      "index": 2,
+      "history": 3193003348,
+      "cost": {
+        "coreTries": 2145,
+        "active": {
+          "tried": 2048,
+          "probes": 240,
+          "kept": 9,
+          "validations": 256,
+          "nominated": 12,
+          "skills": 9
+        },
+        "random": {
+          "tried": 2048,
+          "probes": 240,
+          "kept": 5,
+          "validations": 256,
+          "nominated": 9,
+          "skills": 5
+        }
+      },
+      "summary": {
+        "0": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 3,
+            "random": 3,
+            "active": 3,
+            "baseAbstain": 172,
+            "randomAbstain": 172,
+            "activeAbstain": 172,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 113,
+            "random": 113,
+            "active": 113,
+            "baseAbstain": 126,
+            "randomAbstain": 126,
+            "activeAbstain": 126,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 72,
+            "random": 72,
+            "active": 72,
+            "baseAbstain": 111,
+            "randomAbstain": 111,
+            "activeAbstain": 111,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 11,
+            "ambiguousTarget": 8,
+            "base": 33,
+            "random": 33,
+            "active": 33,
+            "baseAbstain": 83,
+            "randomAbstain": 83,
+            "activeAbstain": 83,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          }
+        },
+        "8": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 187,
+            "random": 187,
+            "active": 187,
+            "baseAbstain": 5,
+            "randomAbstain": 5,
+            "activeAbstain": 5,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 129,
+            "random": 129,
+            "active": 129,
+            "baseAbstain": 102,
+            "randomAbstain": 102,
+            "activeAbstain": 102,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 110,
+            "random": 110,
+            "active": 110,
+            "baseAbstain": 77,
+            "randomAbstain": 77,
+            "activeAbstain": 77,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 11,
+            "ambiguousTarget": 8,
+            "base": 47,
+            "random": 49,
+            "active": 55,
+            "baseAbstain": 71,
+            "randomAbstain": 70,
+            "activeAbstain": 65,
+            "gainedVsBase": 8,
+            "lostVsBase": 0,
+            "gainedVsRandom": 6,
+            "lostVsRandom": 0
+          }
+        },
+        "16": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 187,
+            "random": 187,
+            "active": 187,
+            "baseAbstain": 5,
+            "randomAbstain": 5,
+            "activeAbstain": 5,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 129,
+            "random": 153,
+            "active": 153,
+            "baseAbstain": 102,
+            "randomAbstain": 81,
+            "activeAbstain": 81,
+            "gainedVsBase": 24,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 110,
+            "random": 110,
+            "active": 110,
+            "baseAbstain": 77,
+            "randomAbstain": 77,
+            "activeAbstain": 77,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 11,
+            "ambiguousTarget": 8,
+            "base": 47,
+            "random": 55,
+            "active": 59,
+            "baseAbstain": 71,
+            "randomAbstain": 65,
+            "activeAbstain": 61,
+            "gainedVsBase": 12,
+            "lostVsBase": 0,
+            "gainedVsRandom": 4,
+            "lostVsRandom": 0
+          }
+        }
+      },
+      "examDigest": "31fea7be7832520763f8c15aeb907f053b265c65d726e60c73be55f640e6d70f"
+    },
+    {
+      "index": 3,
+      "history": 2654960274,
+      "cost": {
+        "coreTries": 2310,
+        "active": {
+          "tried": 2048,
+          "probes": 240,
+          "kept": 8,
+          "validations": 256,
+          "nominated": 9,
+          "skills": 8
+        },
+        "random": {
+          "tried": 2048,
+          "probes": 240,
+          "kept": 2,
+          "validations": 256,
+          "nominated": 13,
+          "skills": 2
+        }
+      },
+      "summary": {
+        "0": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 10,
+            "random": 10,
+            "active": 10,
+            "baseAbstain": 171,
+            "randomAbstain": 171,
+            "activeAbstain": 171,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 102,
+            "random": 102,
+            "active": 102,
+            "baseAbstain": 116,
+            "randomAbstain": 116,
+            "activeAbstain": 116,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 72,
+            "random": 72,
+            "active": 72,
+            "baseAbstain": 112,
+            "randomAbstain": 112,
+            "activeAbstain": 112,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 13,
+            "ambiguousTarget": 9,
+            "base": 36,
+            "random": 36,
+            "active": 36,
+            "baseAbstain": 75,
+            "randomAbstain": 75,
+            "activeAbstain": 75,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          }
+        },
+        "8": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 189,
+            "random": 189,
+            "active": 189,
+            "baseAbstain": 3,
+            "randomAbstain": 3,
+            "activeAbstain": 3,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 122,
+            "random": 122,
+            "active": 144,
+            "baseAbstain": 96,
+            "randomAbstain": 96,
+            "activeAbstain": 83,
+            "gainedVsBase": 22,
+            "lostVsBase": 0,
+            "gainedVsRandom": 22,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 125,
+            "random": 125,
+            "active": 125,
+            "baseAbstain": 55,
+            "randomAbstain": 55,
+            "activeAbstain": 55,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 13,
+            "ambiguousTarget": 9,
+            "base": 44,
+            "random": 44,
+            "active": 47,
+            "baseAbstain": 64,
+            "randomAbstain": 64,
+            "activeAbstain": 61,
+            "gainedVsBase": 3,
+            "lostVsBase": 0,
+            "gainedVsRandom": 3,
+            "lostVsRandom": 0
+          }
+        },
+        "16": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 189,
+            "random": 189,
+            "active": 189,
+            "baseAbstain": 3,
+            "randomAbstain": 3,
+            "activeAbstain": 3,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 122,
+            "random": 145,
+            "active": 146,
+            "baseAbstain": 96,
+            "randomAbstain": 82,
+            "activeAbstain": 81,
+            "gainedVsBase": 24,
+            "lostVsBase": 0,
+            "gainedVsRandom": 1,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 125,
+            "random": 127,
+            "active": 134,
+            "baseAbstain": 55,
+            "randomAbstain": 50,
+            "activeAbstain": 46,
+            "gainedVsBase": 9,
+            "lostVsBase": 0,
+            "gainedVsRandom": 7,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 13,
+            "ambiguousTarget": 9,
+            "base": 44,
+            "random": 49,
+            "active": 55,
+            "baseAbstain": 64,
+            "randomAbstain": 61,
+            "activeAbstain": 56,
+            "gainedVsBase": 11,
+            "lostVsBase": 0,
+            "gainedVsRandom": 6,
+            "lostVsRandom": 0
+          }
+        }
+      },
+      "examDigest": "6455c7e34aa9fe25300f464c13bcb0af19fe4f7e32adc66fddada93a0c4fd00c"
+    },
+    {
+      "index": 4,
+      "history": 2135928014,
+      "cost": {
+        "coreTries": 2310,
+        "active": {
+          "tried": 2048,
+          "probes": 240,
+          "kept": 6,
+          "validations": 256,
+          "nominated": 10,
+          "skills": 6
+        },
+        "random": {
+          "tried": 2048,
+          "probes": 240,
+          "kept": 5,
+          "validations": 256,
+          "nominated": 10,
+          "skills": 5
+        }
+      },
+      "summary": {
+        "0": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 7,
+            "random": 7,
+            "active": 7,
+            "baseAbstain": 172,
+            "randomAbstain": 172,
+            "activeAbstain": 172,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 99,
+            "random": 99,
+            "active": 99,
+            "baseAbstain": 122,
+            "randomAbstain": 122,
+            "activeAbstain": 122,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 77,
+            "random": 77,
+            "active": 77,
+            "baseAbstain": 108,
+            "randomAbstain": 108,
+            "activeAbstain": 108,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 18,
+            "ambiguousTarget": 11,
+            "base": 31,
+            "random": 31,
+            "active": 31,
+            "baseAbstain": 73,
+            "randomAbstain": 73,
+            "activeAbstain": 73,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          }
+        },
+        "8": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 184,
+            "random": 184,
+            "active": 184,
+            "baseAbstain": 3,
+            "randomAbstain": 3,
+            "activeAbstain": 3,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 92,
+            "random": 116,
+            "active": 116,
+            "baseAbstain": 168,
+            "randomAbstain": 144,
+            "activeAbstain": 144,
+            "gainedVsBase": 24,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 121,
+            "random": 121,
+            "active": 121,
+            "baseAbstain": 45,
+            "randomAbstain": 45,
+            "activeAbstain": 45,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 18,
+            "ambiguousTarget": 11,
+            "base": 34,
+            "random": 36,
+            "active": 36,
+            "baseAbstain": 89,
+            "randomAbstain": 87,
+            "activeAbstain": 87,
+            "gainedVsBase": 2,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          }
+        },
+        "16": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 184,
+            "random": 184,
+            "active": 184,
+            "baseAbstain": 3,
+            "randomAbstain": 3,
+            "activeAbstain": 3,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 92,
+            "random": 116,
+            "active": 116,
+            "baseAbstain": 168,
+            "randomAbstain": 144,
+            "activeAbstain": 144,
+            "gainedVsBase": 24,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 121,
+            "random": 121,
+            "active": 121,
+            "baseAbstain": 45,
+            "randomAbstain": 45,
+            "activeAbstain": 45,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 18,
+            "ambiguousTarget": 11,
+            "base": 34,
+            "random": 43,
+            "active": 45,
+            "baseAbstain": 89,
+            "randomAbstain": 81,
+            "activeAbstain": 79,
+            "gainedVsBase": 11,
+            "lostVsBase": 0,
+            "gainedVsRandom": 2,
+            "lostVsRandom": 0
+          }
+        }
+      },
+      "examDigest": "8bd1abe501f1103dad8a684bc1808754f218ae1357db2adeefa10b6df70683af"
+    },
+    {
+      "index": 5,
+      "history": 3233908346,
+      "cost": {
+        "coreTries": 1650,
+        "active": {
+          "tried": 2048,
+          "probes": 240,
+          "kept": 10,
+          "validations": 256,
+          "nominated": 13,
+          "skills": 10
+        },
+        "random": {
+          "tried": 2048,
+          "probes": 240,
+          "kept": 6,
+          "validations": 256,
+          "nominated": 16,
+          "skills": 6
+        }
+      },
+      "summary": {
+        "0": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 12,
+            "random": 12,
+            "active": 12,
+            "baseAbstain": 171,
+            "randomAbstain": 171,
+            "activeAbstain": 171,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 99,
+            "random": 99,
+            "active": 99,
+            "baseAbstain": 125,
+            "randomAbstain": 125,
+            "activeAbstain": 125,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 75,
+            "random": 75,
+            "active": 75,
+            "baseAbstain": 111,
+            "randomAbstain": 111,
+            "activeAbstain": 111,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 5,
+            "ambiguousTarget": 2,
+            "base": 35,
+            "random": 35,
+            "active": 35,
+            "baseAbstain": 75,
+            "randomAbstain": 75,
+            "activeAbstain": 75,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          }
+        },
+        "8": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 189,
+            "random": 189,
+            "active": 190,
+            "baseAbstain": 1,
+            "randomAbstain": 1,
+            "activeAbstain": 0,
+            "gainedVsBase": 1,
+            "lostVsBase": 0,
+            "gainedVsRandom": 1,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 117,
+            "random": 117,
+            "active": 141,
+            "baseAbstain": 125,
+            "randomAbstain": 125,
+            "activeAbstain": 101,
+            "gainedVsBase": 24,
+            "lostVsBase": 0,
+            "gainedVsRandom": 24,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 121,
+            "random": 121,
+            "active": 121,
+            "baseAbstain": 68,
+            "randomAbstain": 68,
+            "activeAbstain": 68,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 5,
+            "ambiguousTarget": 2,
+            "base": 31,
+            "random": 43,
+            "active": 43,
+            "baseAbstain": 82,
+            "randomAbstain": 71,
+            "activeAbstain": 72,
+            "gainedVsBase": 12,
+            "lostVsBase": 0,
+            "gainedVsRandom": 1,
+            "lostVsRandom": 1
+          }
+        },
+        "16": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 189,
+            "random": 189,
+            "active": 190,
+            "baseAbstain": 1,
+            "randomAbstain": 1,
+            "activeAbstain": 0,
+            "gainedVsBase": 1,
+            "lostVsBase": 0,
+            "gainedVsRandom": 1,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 117,
+            "random": 117,
+            "active": 141,
+            "baseAbstain": 125,
+            "randomAbstain": 125,
+            "activeAbstain": 101,
+            "gainedVsBase": 24,
+            "lostVsBase": 0,
+            "gainedVsRandom": 24,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 121,
+            "random": 121,
+            "active": 121,
+            "baseAbstain": 68,
+            "randomAbstain": 68,
+            "activeAbstain": 68,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 5,
+            "ambiguousTarget": 2,
+            "base": 31,
+            "random": 46,
+            "active": 48,
+            "baseAbstain": 82,
+            "randomAbstain": 69,
+            "activeAbstain": 67,
+            "gainedVsBase": 17,
+            "lostVsBase": 0,
+            "gainedVsRandom": 4,
+            "lostVsRandom": 2
+          }
+        }
+      },
+      "examDigest": "dab976a2be9134a8e84fdf49345eb9518515c8f2a8b3c4da999897bf894d296a"
+    },
+    {
+      "index": 6,
+      "history": 1388568352,
+      "cost": {
+        "coreTries": 2475,
+        "active": {
+          "tried": 2048,
+          "probes": 240,
+          "kept": 8,
+          "validations": 256,
+          "nominated": 11,
+          "skills": 8
+        },
+        "random": {
+          "tried": 2048,
+          "probes": 240,
+          "kept": 5,
+          "validations": 256,
+          "nominated": 10,
+          "skills": 5
+        }
+      },
+      "summary": {
+        "0": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 12,
+            "random": 12,
+            "active": 12,
+            "baseAbstain": 171,
+            "randomAbstain": 171,
+            "activeAbstain": 171,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 92,
+            "random": 92,
+            "active": 92,
+            "baseAbstain": 120,
+            "randomAbstain": 120,
+            "activeAbstain": 120,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 77,
+            "random": 77,
+            "active": 77,
+            "baseAbstain": 111,
+            "randomAbstain": 111,
+            "activeAbstain": 111,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 8,
+            "ambiguousTarget": 6,
+            "base": 35,
+            "random": 35,
+            "active": 35,
+            "baseAbstain": 72,
+            "randomAbstain": 72,
+            "activeAbstain": 72,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          }
+        },
+        "8": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 186,
+            "random": 188,
+            "active": 186,
+            "baseAbstain": 4,
+            "randomAbstain": 2,
+            "activeAbstain": 4,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 2
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 122,
+            "random": 122,
+            "active": 145,
+            "baseAbstain": 90,
+            "randomAbstain": 90,
+            "activeAbstain": 79,
+            "gainedVsBase": 23,
+            "lostVsBase": 0,
+            "gainedVsRandom": 23,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 131,
+            "random": 131,
+            "active": 131,
+            "baseAbstain": 53,
+            "randomAbstain": 53,
+            "activeAbstain": 53,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 8,
+            "ambiguousTarget": 6,
+            "base": 42,
+            "random": 45,
+            "active": 55,
+            "baseAbstain": 61,
+            "randomAbstain": 58,
+            "activeAbstain": 56,
+            "gainedVsBase": 13,
+            "lostVsBase": 0,
+            "gainedVsRandom": 10,
+            "lostVsRandom": 0
+          }
+        },
+        "16": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 186,
+            "random": 188,
+            "active": 186,
+            "baseAbstain": 4,
+            "randomAbstain": 2,
+            "activeAbstain": 4,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 2
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 122,
+            "random": 146,
+            "active": 146,
+            "baseAbstain": 90,
+            "randomAbstain": 78,
+            "activeAbstain": 78,
+            "gainedVsBase": 24,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 131,
+            "random": 130,
+            "active": 130,
+            "baseAbstain": 53,
+            "randomAbstain": 53,
+            "activeAbstain": 53,
+            "gainedVsBase": 0,
+            "lostVsBase": 1,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 8,
+            "ambiguousTarget": 6,
+            "base": 42,
+            "random": 61,
+            "active": 62,
+            "baseAbstain": 61,
+            "randomAbstain": 50,
+            "activeAbstain": 49,
+            "gainedVsBase": 20,
+            "lostVsBase": 0,
+            "gainedVsRandom": 1,
+            "lostVsRandom": 0
+          }
+        }
+      },
+      "examDigest": "212b7d620064e8de1489e00f7be929ef0686211710bfa0bcaaca9db81dd0c6d2"
+    },
+    {
+      "index": 7,
+      "history": 2842127356,
+      "cost": {
+        "coreTries": 1980,
+        "active": {
+          "tried": 2048,
+          "probes": 240,
+          "kept": 9,
+          "validations": 256,
+          "nominated": 10,
+          "skills": 9
+        },
+        "random": {
+          "tried": 2048,
+          "probes": 240,
+          "kept": 3,
+          "validations": 256,
+          "nominated": 10,
+          "skills": 3
+        }
+      },
+      "summary": {
+        "0": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 8,
+            "random": 8,
+            "active": 8,
+            "baseAbstain": 172,
+            "randomAbstain": 172,
+            "activeAbstain": 172,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 96,
+            "random": 96,
+            "active": 96,
+            "baseAbstain": 121,
+            "randomAbstain": 121,
+            "activeAbstain": 121,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 72,
+            "random": 72,
+            "active": 72,
+            "baseAbstain": 107,
+            "randomAbstain": 107,
+            "activeAbstain": 107,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 15,
+            "ambiguousTarget": 8,
+            "base": 33,
+            "random": 33,
+            "active": 33,
+            "baseAbstain": 74,
+            "randomAbstain": 74,
+            "activeAbstain": 74,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          }
+        },
+        "8": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 183,
+            "random": 183,
+            "active": 184,
+            "baseAbstain": 8,
+            "randomAbstain": 8,
+            "activeAbstain": 8,
+            "gainedVsBase": 1,
+            "lostVsBase": 0,
+            "gainedVsRandom": 1,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 90,
+            "random": 90,
+            "active": 93,
+            "baseAbstain": 150,
+            "randomAbstain": 150,
+            "activeAbstain": 150,
+            "gainedVsBase": 3,
+            "lostVsBase": 0,
+            "gainedVsRandom": 3,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 101,
+            "random": 101,
+            "active": 106,
+            "baseAbstain": 65,
+            "randomAbstain": 65,
+            "activeAbstain": 65,
+            "gainedVsBase": 5,
+            "lostVsBase": 0,
+            "gainedVsRandom": 5,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 15,
+            "ambiguousTarget": 8,
+            "base": 34,
+            "random": 44,
+            "active": 44,
+            "baseAbstain": 78,
+            "randomAbstain": 72,
+            "activeAbstain": 70,
+            "gainedVsBase": 10,
+            "lostVsBase": 0,
+            "gainedVsRandom": 3,
+            "lostVsRandom": 3
+          }
+        },
+        "16": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 183,
+            "random": 183,
+            "active": 184,
+            "baseAbstain": 8,
+            "randomAbstain": 8,
+            "activeAbstain": 8,
+            "gainedVsBase": 1,
+            "lostVsBase": 0,
+            "gainedVsRandom": 1,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 90,
+            "random": 90,
+            "active": 117,
+            "baseAbstain": 150,
+            "randomAbstain": 150,
+            "activeAbstain": 126,
+            "gainedVsBase": 27,
+            "lostVsBase": 0,
+            "gainedVsRandom": 27,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 101,
+            "random": 101,
+            "active": 106,
+            "baseAbstain": 65,
+            "randomAbstain": 65,
+            "activeAbstain": 65,
+            "gainedVsBase": 5,
+            "lostVsBase": 0,
+            "gainedVsRandom": 5,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 15,
+            "ambiguousTarget": 8,
+            "base": 34,
+            "random": 44,
+            "active": 52,
+            "baseAbstain": 78,
+            "randomAbstain": 72,
+            "activeAbstain": 67,
+            "gainedVsBase": 18,
+            "lostVsBase": 0,
+            "gainedVsRandom": 8,
+            "lostVsRandom": 0
+          }
+        }
+      },
+      "examDigest": "8e11d95b8baa1b31c860de6003aee57bc021ec94ca375494b7fb072bd13e00d7"
+    },
+    {
+      "index": 8,
+      "history": 1608849589,
+      "cost": {
+        "coreTries": 2475,
+        "active": {
+          "tried": 2048,
+          "probes": 240,
+          "kept": 6,
+          "validations": 256,
+          "nominated": 8,
+          "skills": 6
+        },
+        "random": {
+          "tried": 2048,
+          "probes": 240,
+          "kept": 3,
+          "validations": 256,
+          "nominated": 13,
+          "skills": 3
+        }
+      },
+      "summary": {
+        "0": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 8,
+            "random": 8,
+            "active": 8,
+            "baseAbstain": 170,
+            "randomAbstain": 170,
+            "activeAbstain": 170,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 95,
+            "random": 95,
+            "active": 95,
+            "baseAbstain": 117,
+            "randomAbstain": 117,
+            "activeAbstain": 117,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 74,
+            "random": 74,
+            "active": 74,
+            "baseAbstain": 111,
+            "randomAbstain": 111,
+            "activeAbstain": 111,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 5,
+            "ambiguousTarget": 4,
+            "base": 35,
+            "random": 35,
+            "active": 35,
+            "baseAbstain": 68,
+            "randomAbstain": 68,
+            "activeAbstain": 68,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          }
+        },
+        "8": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 174,
+            "random": 174,
+            "active": 174,
+            "baseAbstain": 1,
+            "randomAbstain": 1,
+            "activeAbstain": 1,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 113,
+            "random": 113,
+            "active": 113,
+            "baseAbstain": 35,
+            "randomAbstain": 35,
+            "activeAbstain": 35,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 98,
+            "random": 98,
+            "active": 98,
+            "baseAbstain": 37,
+            "randomAbstain": 37,
+            "activeAbstain": 37,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 5,
+            "ambiguousTarget": 4,
+            "base": 47,
+            "random": 47,
+            "active": 55,
+            "baseAbstain": 29,
+            "randomAbstain": 29,
+            "activeAbstain": 27,
+            "gainedVsBase": 8,
+            "lostVsBase": 0,
+            "gainedVsRandom": 8,
+            "lostVsRandom": 0
+          }
+        },
+        "16": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 181,
+            "random": 181,
+            "active": 181,
+            "baseAbstain": 2,
+            "randomAbstain": 2,
+            "activeAbstain": 2,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 98,
+            "random": 98,
+            "active": 98,
+            "baseAbstain": 165,
+            "randomAbstain": 165,
+            "activeAbstain": 165,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 134,
+            "random": 134,
+            "active": 134,
+            "baseAbstain": 52,
+            "randomAbstain": 52,
+            "activeAbstain": 52,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 5,
+            "ambiguousTarget": 4,
+            "base": 38,
+            "random": 45,
+            "active": 49,
+            "baseAbstain": 89,
+            "randomAbstain": 82,
+            "activeAbstain": 79,
+            "gainedVsBase": 11,
+            "lostVsBase": 0,
+            "gainedVsRandom": 8,
+            "lostVsRandom": 4
+          }
+        }
+      },
+      "examDigest": "e596debf37d15e3547f0c09165e003df397f506e181ac93c33cfa1ef839efc69"
+    },
+    {
+      "index": 9,
+      "history": 123580487,
+      "cost": {
+        "coreTries": 2310,
+        "active": {
+          "tried": 2048,
+          "probes": 240,
+          "kept": 7,
+          "validations": 256,
+          "nominated": 10,
+          "skills": 7
+        },
+        "random": {
+          "tried": 2048,
+          "probes": 240,
+          "kept": 3,
+          "validations": 256,
+          "nominated": 10,
+          "skills": 3
+        }
+      },
+      "summary": {
+        "0": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 1,
+            "ambiguousTarget": 0,
+            "base": 10,
+            "random": 10,
+            "active": 10,
+            "baseAbstain": 172,
+            "randomAbstain": 172,
+            "activeAbstain": 172,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 99,
+            "random": 99,
+            "active": 99,
+            "baseAbstain": 121,
+            "randomAbstain": 121,
+            "activeAbstain": 121,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 77,
+            "random": 77,
+            "active": 77,
+            "baseAbstain": 111,
+            "randomAbstain": 111,
+            "activeAbstain": 111,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 9,
+            "ambiguousTarget": 6,
+            "base": 50,
+            "random": 50,
+            "active": 50,
+            "baseAbstain": 59,
+            "randomAbstain": 59,
+            "activeAbstain": 59,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          }
+        },
+        "8": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 1,
+            "ambiguousTarget": 0,
+            "base": 188,
+            "random": 188,
+            "active": 188,
+            "baseAbstain": 3,
+            "randomAbstain": 3,
+            "activeAbstain": 3,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 141,
+            "random": 141,
+            "active": 163,
+            "baseAbstain": 59,
+            "randomAbstain": 59,
+            "activeAbstain": 50,
+            "gainedVsBase": 22,
+            "lostVsBase": 0,
+            "gainedVsRandom": 22,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 125,
+            "random": 125,
+            "active": 123,
+            "baseAbstain": 59,
+            "randomAbstain": 59,
+            "activeAbstain": 59,
+            "gainedVsBase": 0,
+            "lostVsBase": 2,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 2
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 9,
+            "ambiguousTarget": 6,
+            "base": 63,
+            "random": 63,
+            "active": 69,
+            "baseAbstain": 36,
+            "randomAbstain": 36,
+            "activeAbstain": 35,
+            "gainedVsBase": 6,
+            "lostVsBase": 0,
+            "gainedVsRandom": 6,
+            "lostVsRandom": 0
+          }
+        },
+        "16": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 1,
+            "ambiguousTarget": 0,
+            "base": 188,
+            "random": 188,
+            "active": 188,
+            "baseAbstain": 3,
+            "randomAbstain": 3,
+            "activeAbstain": 3,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 141,
+            "random": 144,
+            "active": 163,
+            "baseAbstain": 59,
+            "randomAbstain": 56,
+            "activeAbstain": 50,
+            "gainedVsBase": 22,
+            "lostVsBase": 0,
+            "gainedVsRandom": 19,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 125,
+            "random": 123,
+            "active": 123,
+            "baseAbstain": 59,
+            "randomAbstain": 59,
+            "activeAbstain": 59,
+            "gainedVsBase": 0,
+            "lostVsBase": 2,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 9,
+            "ambiguousTarget": 6,
+            "base": 63,
+            "random": 69,
+            "active": 73,
+            "baseAbstain": 36,
+            "randomAbstain": 35,
+            "activeAbstain": 34,
+            "gainedVsBase": 10,
+            "lostVsBase": 0,
+            "gainedVsRandom": 4,
+            "lostVsRandom": 0
+          }
+        }
+      },
+      "examDigest": "7600d94fbb55e6a74a4919b1fa51932811206ddc777e40694ca85dbca20a878f"
+    },
+    {
+      "index": 10,
+      "history": 1810467733,
+      "cost": {
+        "coreTries": 2475,
+        "active": {
+          "tried": 2048,
+          "probes": 240,
+          "kept": 6,
+          "validations": 256,
+          "nominated": 7,
+          "skills": 6
+        },
+        "random": {
+          "tried": 2048,
+          "probes": 240,
+          "kept": 3,
+          "validations": 256,
+          "nominated": 11,
+          "skills": 3
+        }
+      },
+      "summary": {
+        "0": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 9,
+            "random": 9,
+            "active": 9,
+            "baseAbstain": 172,
+            "randomAbstain": 172,
+            "activeAbstain": 172,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 102,
+            "random": 102,
+            "active": 102,
+            "baseAbstain": 122,
+            "randomAbstain": 122,
+            "activeAbstain": 122,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 79,
+            "random": 79,
+            "active": 79,
+            "baseAbstain": 106,
+            "randomAbstain": 106,
+            "activeAbstain": 106,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 9,
+            "ambiguousTarget": 5,
+            "base": 41,
+            "random": 41,
+            "active": 41,
+            "baseAbstain": 72,
+            "randomAbstain": 72,
+            "activeAbstain": 72,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          }
+        },
+        "8": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 183,
+            "random": 183,
+            "active": 184,
+            "baseAbstain": 8,
+            "randomAbstain": 8,
+            "activeAbstain": 7,
+            "gainedVsBase": 1,
+            "lostVsBase": 0,
+            "gainedVsRandom": 1,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 84,
+            "random": 84,
+            "active": 84,
+            "baseAbstain": 121,
+            "randomAbstain": 121,
+            "activeAbstain": 121,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 132,
+            "random": 132,
+            "active": 132,
+            "baseAbstain": 51,
+            "randomAbstain": 51,
+            "activeAbstain": 51,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 9,
+            "ambiguousTarget": 5,
+            "base": 47,
+            "random": 55,
+            "active": 57,
+            "baseAbstain": 66,
+            "randomAbstain": 59,
+            "activeAbstain": 57,
+            "gainedVsBase": 10,
+            "lostVsBase": 0,
+            "gainedVsRandom": 2,
+            "lostVsRandom": 0
+          }
+        },
+        "16": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 188,
+            "random": 188,
+            "active": 189,
+            "baseAbstain": 3,
+            "randomAbstain": 3,
+            "activeAbstain": 2,
+            "gainedVsBase": 1,
+            "lostVsBase": 0,
+            "gainedVsRandom": 1,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 93,
+            "random": 93,
+            "active": 93,
+            "baseAbstain": 98,
+            "randomAbstain": 98,
+            "activeAbstain": 98,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 110,
+            "random": 110,
+            "active": 110,
+            "baseAbstain": 61,
+            "randomAbstain": 61,
+            "activeAbstain": 61,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 9,
+            "ambiguousTarget": 5,
+            "base": 47,
+            "random": 57,
+            "active": 57,
+            "baseAbstain": 63,
+            "randomAbstain": 58,
+            "activeAbstain": 58,
+            "gainedVsBase": 10,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          }
+        }
+      },
+      "examDigest": "aee6572a9b4435ca15ef54d32dda58ea5890f7b2c5c2a8b1417207fa9a03f45c"
+    },
+    {
+      "index": 11,
+      "history": 2683196833,
+      "cost": {
+        "coreTries": 2310,
+        "active": {
+          "tried": 2048,
+          "probes": 240,
+          "kept": 5,
+          "validations": 256,
+          "nominated": 9,
+          "skills": 5
+        },
+        "random": {
+          "tried": 2048,
+          "probes": 240,
+          "kept": 2,
+          "validations": 256,
+          "nominated": 12,
+          "skills": 2
+        }
+      },
+      "summary": {
+        "0": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 11,
+            "random": 11,
+            "active": 11,
+            "baseAbstain": 172,
+            "randomAbstain": 172,
+            "activeAbstain": 172,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 101,
+            "random": 101,
+            "active": 101,
+            "baseAbstain": 126,
+            "randomAbstain": 126,
+            "activeAbstain": 126,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 76,
+            "random": 76,
+            "active": 76,
+            "baseAbstain": 110,
+            "randomAbstain": 110,
+            "activeAbstain": 110,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 6,
+            "ambiguousTarget": 5,
+            "base": 37,
+            "random": 37,
+            "active": 37,
+            "baseAbstain": 72,
+            "randomAbstain": 72,
+            "activeAbstain": 72,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          }
+        },
+        "8": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 187,
+            "random": 187,
+            "active": 187,
+            "baseAbstain": 4,
+            "randomAbstain": 4,
+            "activeAbstain": 4,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 104,
+            "random": 104,
+            "active": 126,
+            "baseAbstain": 88,
+            "randomAbstain": 88,
+            "activeAbstain": 79,
+            "gainedVsBase": 22,
+            "lostVsBase": 0,
+            "gainedVsRandom": 22,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 83,
+            "random": 83,
+            "active": 83,
+            "baseAbstain": 82,
+            "randomAbstain": 82,
+            "activeAbstain": 82,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 6,
+            "ambiguousTarget": 5,
+            "base": 32,
+            "random": 46,
+            "active": 46,
+            "baseAbstain": 57,
+            "randomAbstain": 53,
+            "activeAbstain": 53,
+            "gainedVsBase": 14,
+            "lostVsBase": 0,
+            "gainedVsRandom": 2,
+            "lostVsRandom": 2
+          }
+        },
+        "16": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 187,
+            "random": 187,
+            "active": 187,
+            "baseAbstain": 4,
+            "randomAbstain": 4,
+            "activeAbstain": 4,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 104,
+            "random": 104,
+            "active": 126,
+            "baseAbstain": 88,
+            "randomAbstain": 88,
+            "activeAbstain": 79,
+            "gainedVsBase": 22,
+            "lostVsBase": 0,
+            "gainedVsRandom": 22,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 83,
+            "random": 83,
+            "active": 83,
+            "baseAbstain": 82,
+            "randomAbstain": 82,
+            "activeAbstain": 82,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 6,
+            "ambiguousTarget": 5,
+            "base": 32,
+            "random": 46,
+            "active": 49,
+            "baseAbstain": 57,
+            "randomAbstain": 53,
+            "activeAbstain": 51,
+            "gainedVsBase": 17,
+            "lostVsBase": 0,
+            "gainedVsRandom": 3,
+            "lostVsRandom": 0
+          }
+        }
+      },
+      "examDigest": "565f76ca317a482ca14f0361453ac59e07bba0308fd99c2bdee8832a0ab806ea"
+    },
+    {
+      "index": 12,
+      "history": 4043424157,
+      "cost": {
+        "coreTries": 2310,
+        "active": {
+          "tried": 2048,
+          "probes": 240,
+          "kept": 11,
+          "validations": 256,
+          "nominated": 13,
+          "skills": 11
+        },
+        "random": {
+          "tried": 2048,
+          "probes": 240,
+          "kept": 6,
+          "validations": 256,
+          "nominated": 11,
+          "skills": 6
+        }
+      },
+      "summary": {
+        "0": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 11,
+            "random": 11,
+            "active": 11,
+            "baseAbstain": 171,
+            "randomAbstain": 171,
+            "activeAbstain": 171,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 98,
+            "random": 98,
+            "active": 98,
+            "baseAbstain": 121,
+            "randomAbstain": 121,
+            "activeAbstain": 121,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 77,
+            "random": 77,
+            "active": 77,
+            "baseAbstain": 105,
+            "randomAbstain": 105,
+            "activeAbstain": 105,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 5,
+            "ambiguousTarget": 4,
+            "base": 48,
+            "random": 48,
+            "active": 48,
+            "baseAbstain": 63,
+            "randomAbstain": 63,
+            "activeAbstain": 63,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          }
+        },
+        "8": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 185,
+            "random": 185,
+            "active": 185,
+            "baseAbstain": 6,
+            "randomAbstain": 6,
+            "activeAbstain": 6,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 61,
+            "random": 85,
+            "active": 85,
+            "baseAbstain": 217,
+            "randomAbstain": 193,
+            "activeAbstain": 193,
+            "gainedVsBase": 24,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 53,
+            "random": 53,
+            "active": 53,
+            "baseAbstain": 135,
+            "randomAbstain": 135,
+            "activeAbstain": 135,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 5,
+            "ambiguousTarget": 4,
+            "base": 27,
+            "random": 30,
+            "active": 42,
+            "baseAbstain": 93,
+            "randomAbstain": 91,
+            "activeAbstain": 79,
+            "gainedVsBase": 15,
+            "lostVsBase": 0,
+            "gainedVsRandom": 13,
+            "lostVsRandom": 1
+          }
+        },
+        "16": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 185,
+            "random": 185,
+            "active": 185,
+            "baseAbstain": 6,
+            "randomAbstain": 6,
+            "activeAbstain": 6,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 61,
+            "random": 85,
+            "active": 85,
+            "baseAbstain": 217,
+            "randomAbstain": 193,
+            "activeAbstain": 193,
+            "gainedVsBase": 24,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 53,
+            "random": 53,
+            "active": 53,
+            "baseAbstain": 135,
+            "randomAbstain": 135,
+            "activeAbstain": 135,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 5,
+            "ambiguousTarget": 4,
+            "base": 27,
+            "random": 30,
+            "active": 51,
+            "baseAbstain": 93,
+            "randomAbstain": 91,
+            "activeAbstain": 74,
+            "gainedVsBase": 24,
+            "lostVsBase": 0,
+            "gainedVsRandom": 21,
+            "lostVsRandom": 0
+          }
+        }
+      },
+      "examDigest": "d16b51086b2012994feb190d0ab2a197b413b947339ad8e71f73d3cc5b434913"
+    },
+    {
+      "index": 13,
+      "history": 3919848245,
+      "cost": {
+        "coreTries": 2475,
+        "active": {
+          "tried": 2048,
+          "probes": 240,
+          "kept": 4,
+          "validations": 256,
+          "nominated": 8,
+          "skills": 4
+        },
+        "random": {
+          "tried": 2048,
+          "probes": 240,
+          "kept": 4,
+          "validations": 256,
+          "nominated": 12,
+          "skills": 4
+        }
+      },
+      "summary": {
+        "0": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 8,
+            "random": 8,
+            "active": 8,
+            "baseAbstain": 174,
+            "randomAbstain": 174,
+            "activeAbstain": 174,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 97,
+            "random": 97,
+            "active": 97,
+            "baseAbstain": 121,
+            "randomAbstain": 121,
+            "activeAbstain": 121,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 77,
+            "random": 77,
+            "active": 77,
+            "baseAbstain": 106,
+            "randomAbstain": 106,
+            "activeAbstain": 106,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 7,
+            "ambiguousTarget": 5,
+            "base": 28,
+            "random": 28,
+            "active": 28,
+            "baseAbstain": 79,
+            "randomAbstain": 79,
+            "activeAbstain": 79,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          }
+        },
+        "8": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 169,
+            "random": 169,
+            "active": 170,
+            "baseAbstain": 22,
+            "randomAbstain": 22,
+            "activeAbstain": 21,
+            "gainedVsBase": 1,
+            "lostVsBase": 0,
+            "gainedVsRandom": 1,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 80,
+            "random": 99,
+            "active": 99,
+            "baseAbstain": 123,
+            "randomAbstain": 114,
+            "activeAbstain": 114,
+            "gainedVsBase": 19,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 68,
+            "random": 68,
+            "active": 68,
+            "baseAbstain": 83,
+            "randomAbstain": 83,
+            "activeAbstain": 83,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 7,
+            "ambiguousTarget": 5,
+            "base": 40,
+            "random": 43,
+            "active": 42,
+            "baseAbstain": 53,
+            "randomAbstain": 53,
+            "activeAbstain": 53,
+            "gainedVsBase": 2,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 1
+          }
+        },
+        "16": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 186,
+            "random": 186,
+            "active": 187,
+            "baseAbstain": 4,
+            "randomAbstain": 4,
+            "activeAbstain": 3,
+            "gainedVsBase": 1,
+            "lostVsBase": 0,
+            "gainedVsRandom": 1,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 99,
+            "random": 118,
+            "active": 118,
+            "baseAbstain": 104,
+            "randomAbstain": 95,
+            "activeAbstain": 95,
+            "gainedVsBase": 19,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 77,
+            "random": 77,
+            "active": 77,
+            "baseAbstain": 70,
+            "randomAbstain": 70,
+            "activeAbstain": 70,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 7,
+            "ambiguousTarget": 5,
+            "base": 44,
+            "random": 49,
+            "active": 46,
+            "baseAbstain": 49,
+            "randomAbstain": 47,
+            "activeAbstain": 49,
+            "gainedVsBase": 2,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 3
+          }
+        }
+      },
+      "examDigest": "59527d78ca09f9c5d854b68ea78f80d83306dd4b82f8c590147bcebb021f92fb"
+    },
+    {
+      "index": 14,
+      "history": 1610884897,
+      "cost": {
+        "coreTries": 2310,
+        "active": {
+          "tried": 2048,
+          "probes": 240,
+          "kept": 5,
+          "validations": 256,
+          "nominated": 6,
+          "skills": 5
+        },
+        "random": {
+          "tried": 2048,
+          "probes": 240,
+          "kept": 3,
+          "validations": 256,
+          "nominated": 13,
+          "skills": 3
+        }
+      },
+      "summary": {
+        "0": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 9,
+            "random": 9,
+            "active": 9,
+            "baseAbstain": 170,
+            "randomAbstain": 170,
+            "activeAbstain": 170,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 99,
+            "random": 99,
+            "active": 99,
+            "baseAbstain": 122,
+            "randomAbstain": 122,
+            "activeAbstain": 122,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 75,
+            "random": 75,
+            "active": 75,
+            "baseAbstain": 110,
+            "randomAbstain": 110,
+            "activeAbstain": 110,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 6,
+            "ambiguousTarget": 3,
+            "base": 41,
+            "random": 41,
+            "active": 41,
+            "baseAbstain": 61,
+            "randomAbstain": 61,
+            "activeAbstain": 61,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          }
+        },
+        "8": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 184,
+            "random": 185,
+            "active": 184,
+            "baseAbstain": 7,
+            "randomAbstain": 7,
+            "activeAbstain": 7,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 1
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 124,
+            "random": 124,
+            "active": 147,
+            "baseAbstain": 90,
+            "randomAbstain": 90,
+            "activeAbstain": 82,
+            "gainedVsBase": 23,
+            "lostVsBase": 0,
+            "gainedVsRandom": 23,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 133,
+            "random": 133,
+            "active": 134,
+            "baseAbstain": 45,
+            "randomAbstain": 45,
+            "activeAbstain": 44,
+            "gainedVsBase": 1,
+            "lostVsBase": 0,
+            "gainedVsRandom": 1,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 6,
+            "ambiguousTarget": 3,
+            "base": 45,
+            "random": 46,
+            "active": 51,
+            "baseAbstain": 49,
+            "randomAbstain": 48,
+            "activeAbstain": 47,
+            "gainedVsBase": 6,
+            "lostVsBase": 0,
+            "gainedVsRandom": 5,
+            "lostVsRandom": 0
+          }
+        },
+        "16": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 184,
+            "random": 185,
+            "active": 184,
+            "baseAbstain": 7,
+            "randomAbstain": 7,
+            "activeAbstain": 7,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 1
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 124,
+            "random": 124,
+            "active": 147,
+            "baseAbstain": 90,
+            "randomAbstain": 90,
+            "activeAbstain": 82,
+            "gainedVsBase": 23,
+            "lostVsBase": 0,
+            "gainedVsRandom": 23,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 133,
+            "random": 134,
+            "active": 134,
+            "baseAbstain": 45,
+            "randomAbstain": 44,
+            "activeAbstain": 44,
+            "gainedVsBase": 1,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 6,
+            "ambiguousTarget": 3,
+            "base": 45,
+            "random": 50,
+            "active": 51,
+            "baseAbstain": 49,
+            "randomAbstain": 48,
+            "activeAbstain": 47,
+            "gainedVsBase": 6,
+            "lostVsBase": 0,
+            "gainedVsRandom": 1,
+            "lostVsRandom": 0
+          }
+        }
+      },
+      "examDigest": "1caff2cbd4fe3020bc3c4d8bbe294bddd1875547faa65c54e1fd479d0cb5a4a7"
+    },
+    {
+      "index": 15,
+      "history": 94014882,
+      "cost": {
+        "coreTries": 1980,
+        "active": {
+          "tried": 2048,
+          "probes": 240,
+          "kept": 10,
+          "validations": 256,
+          "nominated": 11,
+          "skills": 10
+        },
+        "random": {
+          "tried": 2048,
+          "probes": 240,
+          "kept": 4,
+          "validations": 256,
+          "nominated": 8,
+          "skills": 4
+        }
+      },
+      "summary": {
+        "0": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 10,
+            "random": 10,
+            "active": 10,
+            "baseAbstain": 173,
+            "randomAbstain": 173,
+            "activeAbstain": 173,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 102,
+            "random": 102,
+            "active": 102,
+            "baseAbstain": 115,
+            "randomAbstain": 115,
+            "activeAbstain": 115,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 77,
+            "random": 77,
+            "active": 77,
+            "baseAbstain": 111,
+            "randomAbstain": 111,
+            "activeAbstain": 111,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 5,
+            "ambiguousTarget": 4,
+            "base": 36,
+            "random": 36,
+            "active": 36,
+            "baseAbstain": 73,
+            "randomAbstain": 73,
+            "activeAbstain": 73,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          }
+        },
+        "8": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 184,
+            "random": 184,
+            "active": 184,
+            "baseAbstain": 0,
+            "randomAbstain": 0,
+            "activeAbstain": 0,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 108,
+            "random": 108,
+            "active": 131,
+            "baseAbstain": 62,
+            "randomAbstain": 62,
+            "activeAbstain": 49,
+            "gainedVsBase": 23,
+            "lostVsBase": 0,
+            "gainedVsRandom": 23,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 142,
+            "random": 142,
+            "active": 142,
+            "baseAbstain": 45,
+            "randomAbstain": 45,
+            "activeAbstain": 45,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 5,
+            "ambiguousTarget": 4,
+            "base": 40,
+            "random": 49,
+            "active": 54,
+            "baseAbstain": 41,
+            "randomAbstain": 38,
+            "activeAbstain": 38,
+            "gainedVsBase": 14,
+            "lostVsBase": 0,
+            "gainedVsRandom": 5,
+            "lostVsRandom": 0
+          }
+        },
+        "16": {
+          "practice": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 184,
+            "random": 184,
+            "active": 184,
+            "baseAbstain": 0,
+            "randomAbstain": 0,
+            "activeAbstain": 0,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "transfer": {
+            "n": 288,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 108,
+            "random": 108,
+            "active": 131,
+            "baseAbstain": 62,
+            "randomAbstain": 62,
+            "activeAbstain": 49,
+            "gainedVsBase": 23,
+            "lostVsBase": 0,
+            "gainedVsRandom": 23,
+            "lostVsRandom": 0
+          },
+          "blind": {
+            "n": 192,
+            "duplicateChoices": 0,
+            "ambiguousTarget": 0,
+            "base": 142,
+            "random": 142,
+            "active": 142,
+            "baseAbstain": 45,
+            "randomAbstain": 45,
+            "activeAbstain": 45,
+            "gainedVsBase": 0,
+            "lostVsBase": 0,
+            "gainedVsRandom": 0,
+            "lostVsRandom": 0
+          },
+          "near": {
+            "n": 128,
+            "duplicateChoices": 5,
+            "ambiguousTarget": 4,
+            "base": 40,
+            "random": 55,
+            "active": 65,
+            "baseAbstain": 41,
+            "randomAbstain": 38,
+            "activeAbstain": 37,
+            "gainedVsBase": 25,
+            "lostVsBase": 0,
+            "gainedVsRandom": 10,
+            "lostVsRandom": 0
+          }
+        }
+      },
+      "examDigest": "0e213c1185527f0475baa0da5983bb9d116fd5c580a0980795771694231a3001"
+    }
+  ],
+  "sourceSha256": {
+    "pip-field.js": "a18699b6f68ee812de51d1efd94288ac3b8f7570d10d0d3416b5930f0a2c6022",
+    "pip-discovery.js": "63a867489f36cc0e7634725c9d401e93a1a6e1fb4671db37a24a594781ec83ee",
+    "pip-exploration.js": "2c1d9a3b4c02aac6db9f0d4b738c05ba02403bdf7cd5ff1305025df9a71d91a8",
+    "pip-recipe.js": "376e056c5f0bfd0f69087622391fd596478822599a25787f37bfa7705d9ce2e8",
+    "test/field-worlds.cjs": "060d1f6902d0d909ade6d42fa0f45362c0c9bbfea3f757e5b9b1c174b1a9c085",
+    "scripts/measure-exploration.cjs": "c6acbb42fe63936606bf0fec20f50351dc947b1ff19a08cc1f600c996fdf7285"
+  },
+  "runtime": {
+    "node": "v24.16.0",
+    "workers": 4,
+    "elapsedSeconds": 17.44
+  }
+}

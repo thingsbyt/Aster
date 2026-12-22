@@ -1,0 +1,519 @@
+{
+  "score": {
+    "paraphrase previous": {
+      "n": 12,
+      "top1": 0,
+      "top3": 1
+    },
+    "paraphrase lexical": {
+      "n": 12,
+      "top1": 0,
+      "top3": 0
+    },
+    "paraphrase dense": {
+      "n": 12,
+      "top1": 12,
+      "top3": 12
+    },
+    "paraphrase hybrid": {
+      "n": 12,
+      "top1": 12,
+      "top3": 12
+    },
+    "literal previous": {
+      "n": 10,
+      "top1": 10,
+      "top3": 10
+    },
+    "literal lexical": {
+      "n": 10,
+      "top1": 10,
+      "top3": 10
+    },
+    "literal dense": {
+      "n": 10,
+      "top1": 10,
+      "top3": 10
+    },
+    "literal hybrid": {
+      "n": 10,
+      "top1": 10,
+      "top3": 10
+    }
+  },
+  "large": {
+    "whitespaceWords": 400029,
+    "recovery": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "tests": [
+    {
+      "kind": "paraphrase",
+      "query": "When do baby cats receive shots?",
+      "correct": "d0",
+      "previous": {
+        "rank": 0,
+        "ms": 1
+      },
+      "lexical": {
+        "rank": 0,
+        "ms": 1
+      },
+      "dense": {
+        "rank": 1,
+        "ms": 2211
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 0
+      }
+    },
+    {
+      "kind": "paraphrase",
+      "query": "Where does public transportation stop near trains?",
+      "correct": "d1",
+      "previous": {
+        "rank": 0,
+        "ms": 0
+      },
+      "lexical": {
+        "rank": 0,
+        "ms": 0
+      },
+      "dense": {
+        "rank": 1,
+        "ms": 4
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 0
+      }
+    },
+    {
+      "kind": "paraphrase",
+      "query": "How can heat escape through my roof be reduced?",
+      "correct": "d2",
+      "previous": {
+        "rank": 0,
+        "ms": 0
+      },
+      "lexical": {
+        "rank": 0,
+        "ms": 0
+      },
+      "dense": {
+        "rank": 1,
+        "ms": 4
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 0
+      }
+    },
+    {
+      "kind": "paraphrase",
+      "query": "Who fixes flats on a bike?",
+      "correct": "d3",
+      "previous": {
+        "rank": 8,
+        "ms": 0
+      },
+      "lexical": {
+        "rank": 0,
+        "ms": 0
+      },
+      "dense": {
+        "rank": 1,
+        "ms": 3
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 0
+      }
+    },
+    {
+      "kind": "paraphrase",
+      "query": "My tooth hurts. Who should I see?",
+      "correct": "d4",
+      "previous": {
+        "rank": 5,
+        "ms": 0
+      },
+      "lexical": {
+        "rank": 0,
+        "ms": 0
+      },
+      "dense": {
+        "rank": 1,
+        "ms": 4
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 0
+      }
+    },
+    {
+      "kind": "paraphrase",
+      "query": "Which legumes are a good meat substitute?",
+      "correct": "d5",
+      "previous": {
+        "rank": 7,
+        "ms": 0
+      },
+      "lexical": {
+        "rank": 0,
+        "ms": 0
+      },
+      "dense": {
+        "rank": 1,
+        "ms": 3
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 0
+      }
+    },
+    {
+      "kind": "paraphrase",
+      "query": "How can someone check out fiction?",
+      "correct": "d6",
+      "previous": {
+        "rank": 0,
+        "ms": 0
+      },
+      "lexical": {
+        "rank": 0,
+        "ms": 0
+      },
+      "dense": {
+        "rank": 1,
+        "ms": 4
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 0
+      }
+    },
+    {
+      "kind": "paraphrase",
+      "query": "Offshore renewable power generation",
+      "correct": "d7",
+      "previous": {
+        "rank": 0,
+        "ms": 0
+      },
+      "lexical": {
+        "rank": 0,
+        "ms": 0
+      },
+      "dense": {
+        "rank": 1,
+        "ms": 3
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 0
+      }
+    },
+    {
+      "kind": "paraphrase",
+      "query": "Who plays a string instrument at the concert?",
+      "correct": "d8",
+      "previous": {
+        "rank": 0,
+        "ms": 0
+      },
+      "lexical": {
+        "rank": 0,
+        "ms": 0
+      },
+      "dense": {
+        "rank": 1,
+        "ms": 3
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 0
+      }
+    },
+    {
+      "kind": "paraphrase",
+      "query": "When is fresh bread made?",
+      "correct": "d9",
+      "previous": {
+        "rank": 3,
+        "ms": 0
+      },
+      "lexical": {
+        "rank": 0,
+        "ms": 0
+      },
+      "dense": {
+        "rank": 1,
+        "ms": 3
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 0
+      }
+    },
+    {
+      "kind": "paraphrase",
+      "query": "How does snow form?",
+      "correct": "d10",
+      "previous": {
+        "rank": 0,
+        "ms": 0
+      },
+      "lexical": {
+        "rank": 0,
+        "ms": 0
+      },
+      "dense": {
+        "rank": 1,
+        "ms": 3
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 0
+      }
+    },
+    {
+      "kind": "paraphrase",
+      "query": "Who checks a baby for healthy development?",
+      "correct": "d11",
+      "previous": {
+        "rank": 0,
+        "ms": 1
+      },
+      "lexical": {
+        "rank": 0,
+        "ms": 0
+      },
+      "dense": {
+        "rank": 1,
+        "ms": 4
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 0
+      }
+    },
+    {
+      "kind": "literal",
+      "query": "KJ-742",
+      "correct": "d12",
+      "previous": {
+        "rank": 1,
+        "ms": 0
+      },
+      "lexical": {
+        "rank": 1,
+        "ms": 0
+      },
+      "dense": {
+        "rank": 1,
+        "ms": 3
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 0
+      }
+    },
+    {
+      "kind": "literal",
+      "query": "cyan-354",
+      "correct": "d13",
+      "previous": {
+        "rank": 1,
+        "ms": 0
+      },
+      "lexical": {
+        "rank": 1,
+        "ms": 0
+      },
+      "dense": {
+        "rank": 1,
+        "ms": 3
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 0
+      }
+    },
+    {
+      "kind": "literal",
+      "query": "R8Z98Q",
+      "correct": "d14",
+      "previous": {
+        "rank": 1,
+        "ms": 0
+      },
+      "lexical": {
+        "rank": 1,
+        "ms": 0
+      },
+      "dense": {
+        "rank": 1,
+        "ms": 3
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 0
+      }
+    },
+    {
+      "kind": "literal",
+      "query": "Policy D17",
+      "correct": "d15",
+      "previous": {
+        "rank": 1,
+        "ms": 0
+      },
+      "lexical": {
+        "rank": 1,
+        "ms": 0
+      },
+      "dense": {
+        "rank": 1,
+        "ms": 3
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 0
+      }
+    },
+    {
+      "kind": "literal",
+      "query": "bookstore closes early",
+      "correct": "d16",
+      "previous": {
+        "rank": 1,
+        "ms": 0
+      },
+      "lexical": {
+        "rank": 1,
+        "ms": 0
+      },
+      "dense": {
+        "rank": 1,
+        "ms": 3
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 0
+      }
+    },
+    {
+      "kind": "literal",
+      "query": "Junction 52",
+      "correct": "d17",
+      "previous": {
+        "rank": 1,
+        "ms": 0
+      },
+      "lexical": {
+        "rank": 1,
+        "ms": 0
+      },
+      "dense": {
+        "rank": 1,
+        "ms": 3
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 0
+      }
+    },
+    {
+      "kind": "literal",
+      "query": "old stone oven",
+      "correct": "d18",
+      "previous": {
+        "rank": 1,
+        "ms": 0
+      },
+      "lexical": {
+        "rank": 1,
+        "ms": 0
+      },
+      "dense": {
+        "rank": 1,
+        "ms": 3
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 0
+      }
+    },
+    {
+      "kind": "literal",
+      "query": "clinic air filter",
+      "correct": "d19",
+      "previous": {
+        "rank": 1,
+        "ms": 0
+      },
+      "lexical": {
+        "rank": 1,
+        "ms": 0
+      },
+      "dense": {
+        "rank": 1,
+        "ms": 3
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 0
+      }
+    },
+    {
+      "kind": "literal",
+      "query": "commutes to the office",
+      "correct": "d20",
+      "previous": {
+        "rank": 1,
+        "ms": 0
+      },
+      "lexical": {
+        "rank": 1,
+        "ms": 0
+      },
+      "dense": {
+        "rank": 1,
+        "ms": 4
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 0
+      }
+    },
+    {
+      "kind": "literal",
+      "query": "fruit bats",
+      "correct": "d21",
+      "previous": {
+        "rank": 1,
+        "ms": 0
+      },
+      "lexical": {
+        "rank": 1,
+        "ms": 0
+      },
+      "dense": {
+        "rank": 1,
+        "ms": 3
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 0
+      }
+    }
+  ]
+}

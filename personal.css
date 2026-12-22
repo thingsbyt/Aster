@@ -1,0 +1,52 @@
+/* Desktop panels use the same surface in the workspace and at home. */
+#sites-modal .personal-panel{
+ --paper:#111a20;--sheet:#19242b;--border:#314049;--ink:#edf3f3;--dim:#9daeb9;--mint:#9ce7d6;--wash:#213c3d;--alert:#ffb799;
+ color:var(--ink);background:var(--paper);border:1px solid var(--border);border-radius:22px;box-shadow:0 22px 85px #0005;
+ display:flex;flex-direction:column;overflow:hidden;text-align:left;font:14px/1.5 "Segoe UI",sans-serif;
+}
+html[data-theme=light] #sites-modal .personal-panel{
+ --paper:#f6f9fa;--sheet:#fff;--border:#d5dfe2;--ink:#16232b;--dim:#526370;--mint:#005d55;--wash:#daefeb;--alert:#9a3811;
+}
+#sites-modal .reading-room{width:min(1060px,94vw);height:min(750px,91vh)}
+#sites-modal .personal-panel :is(h2,h3,p,small){color:inherit;margin:0;font-family:inherit;line-height:1.4;letter-spacing:normal}
+#sites-modal .personal-panel h2{font-size:23px;font-weight:550;margin-right:auto}
+#sites-modal .personal-panel h3{font-size:18px;font-weight:550}
+#sites-modal .personal-panel :is(p,small,.personal-note,.feed-sub){color:var(--dim)}
+#sites-modal .personal-panel small{font-size:12px;font-weight:400}
+#sites-modal .personal-panel button{font:500 13px/1.4 "Segoe UI",sans-serif;background:transparent;color:var(--ink);border-radius:10px;border:1px solid transparent;box-shadow:none;padding:7px 12px;cursor:pointer;white-space:normal;height:auto;letter-spacing:normal}
+#sites-modal .personal-panel button:hover{background:var(--wash);color:var(--mint)}
+#sites-modal .personal-panel button:focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
+#sites-modal .personal-panel button:disabled{cursor:default;opacity:.56}
+#sites-modal .personal-head{position:static;display:flex;align-items:center;gap:12px;padding:18px 24px;background:var(--paper);border:0;border-bottom:1px solid var(--border);height:auto;min-height:0;flex:none}
+#sites-modal .personal-panel .personal-action{color:#10241e;background:#a4e7d5;border:1px solid #99d6c4;font-weight:600}
+#sites-modal .personal-panel .personal-action:hover{color:#081c16;background:#c0f5e7}
+#sites-modal .personal-panel .personal-close{border-color:var(--border)}
+#sites-modal .personal-panel .feed-search{width:265px;max-width:34vw;font:14px "Segoe UI",sans-serif;padding:9px 13px;border:1px solid var(--border);border-radius:10px;background:var(--sheet);color:var(--ink)}
+#sites-modal .personal-panel .feed-search::placeholder{color:var(--dim)}
+.feed-body{display:grid;grid-template-columns:198px 1fr;flex:1;min-height:0}
+.feed-nav{padding:18px 12px;border-right:1px solid var(--border);overflow:auto}
+#sites-modal .feed-nav .feed-tab{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;margin-bottom:3px;padding:10px 12px}
+#sites-modal .feed-nav .feed-tab[aria-pressed=true]{background:var(--wash);color:var(--mint)}
+.feed-sub{font-size:10px;font-weight:650;letter-spacing:.14em;margin:24px 12px 9px}
+.feed-page{display:flex;flex-direction:column;min-height:0;min-width:0}
+.feed-summary{padding:18px 24px 14px;display:flex;align-items:center;gap:18px}
+.feed-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));align-content:start;gap:12px;padding:0 22px 22px;overflow:auto;scrollbar-gutter:stable}
+.feed-card{display:flex;flex-direction:column;gap:11px;padding:16px;background:var(--sheet);border-radius:14px;border:1px solid var(--border);min-width:0}
+.feed-id,.feed-actions{display:flex;gap:12px;align-items:center}
+.feed-text{display:grid;min-width:0;overflow-wrap:anywhere}
+.feed-text strong{font-size:15px;font-weight:600}
+.feed-mark{width:38px;height:38px;display:grid;place-items:center;flex:none;border-radius:12px;color:var(--mint);background:var(--wash);font-weight:600}
+.feed-actions{margin-top:auto;justify-content:space-between}
+#sites-modal .personal-panel .feed-link{color:var(--mint);padding-left:0}
+#sites-modal .personal-panel .feed-error,#sites-modal .personal-panel .feed-remove:hover{color:var(--alert)}
+#sites-modal .personal-panel .feed-remove{color:var(--dim);border-color:var(--border)}
+#sites-modal .personal-panel .personal-note{font-size:12px;padding:13px 24px;border-top:1px solid var(--border)}
+.feed-list.stories{display:flex;flex-direction:column;gap:0}
+#sites-modal .personal-panel .feed-story{flex:none;text-align:left;display:grid;gap:6px;padding:15px 14px;border-bottom:1px solid var(--border);border-radius:4px;overflow-wrap:anywhere}
+#sites-modal .personal-panel .feed-story strong{font:500 16px/1.4 "Segoe UI",sans-serif;color:inherit}
+.feed-empty{padding:52px 12px;grid-column:1/-1;display:grid;gap:14px;justify-items:center}
+#saved-panel .likes-card form{display:flex;gap:6px;align-items:center}
+#saved-panel .likes-card input{flex:1;min-width:0;width:100%;font-size:13px;padding:8px;border-radius:9px}
+#saved-panel .likes-card small:empty{display:none}
+#saved-panel .likes-card .sites-pack-chip{font-size:14px;font-weight:600}
+#saved-panel .sites-filter-pills{flex-wrap:wrap}

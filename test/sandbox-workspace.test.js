@@ -1,0 +1,2 @@
+const test=require('node:test');const assert=require('node:assert/strict');const {validateFiles}=require('../sandbox-workspace');
+test('sandbox snapshot rejects traversal, duplicate paths and malformed content',()=>{assert.throws(()=>validateFiles([{name:'../secret',data:''}]),/Invalid/);assert.throws(()=>validateFiles([{name:'a',data:''},{name:'A',data:''}]),/Duplicate/);assert.throws(()=>validateFiles([{name:'a',data:'@@@'}]),/Invalid/);assert.deepEqual(validateFiles([{name:'folder/a.txt',data:Buffer.from('hi').toString('base64')}]).map(x=>x.name),['folder/a.txt']);});

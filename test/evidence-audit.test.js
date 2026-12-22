@@ -1,0 +1,5 @@
+const test=require('node:test');const assert=require('node:assert/strict');const {unverifiedLinks}=require('../evidence-audit');
+test('flags URLs not recorded as opened and deduplicates them',()=>{assert.deepEqual(unverifiedLinks('See https://example.com/a and [more](https://example.org/b). Again https://example.org/b.', ['https://example.com/a']),['https://example.org/b']);});
+test('ignores fragments and trailing slashes and rejects non-web links',()=>{assert.deepEqual(unverifiedLinks('https://example.com/a/#section and javascript:alert(1)', ['https://example.com/a']),[]);});
+
+test('shopping comparisons identify recommendations whose product pages were not opened',()=>{const {shoppingUnverifiedLinks}=require('../evidence-audit');const answer='Pick https://shop.test/p1 or https://shop.test/p2';assert.deepEqual(shoppingUnverifiedLinks('Find a leaf blower under $150',answer,['https://shop.test/p1']),['https://shop.test/p2']);assert.deepEqual(shoppingUnverifiedLinks('Find a paper about memory',answer,['https://shop.test/p1']),[]);});

@@ -1,0 +1,3 @@
+const test=require('node:test');const assert=require('node:assert/strict');const {emergencyStop}=require('../emergency-stop');
+test('stops work before requesting Strata stop and reports verified status',async()=>{let order=[];const r=await emergencyStop({stopWork:()=>order.push('work'),stopServer:()=>order.push('server'),probe:()=>{order.push('probe');return 'stopped';}});assert.deepEqual(order,['work','server','probe']);assert.equal(r.workStopped,true);assert.equal(r.serverState,'stopped');});
+test('reports server failures instead of claiming it stopped',async()=>{const r=await emergencyStop({stopWork:()=>{},stopServer:()=>{throw Error('not managed');},probe:()=> 'running'});assert.equal(r.serverState,'running');assert.match(r.serverError,/not managed/);});

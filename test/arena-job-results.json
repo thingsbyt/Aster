@@ -1,0 +1,938 @@
+{
+ "version": "0.19.0",
+ "model": "qwen4-35b-a3b-gsq-rco-iq3_xxs",
+ "train": [
+  {
+   "i": 0,
+   "mode": "practice",
+   "correct": true,
+   "shown": false,
+   "steps": [
+    "sandbox_list",
+    "sandbox_read",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 1,
+   "mode": "practice",
+   "correct": true,
+   "shown": false,
+   "steps": [
+    "sandbox_list",
+    "sandbox_read",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 2,
+   "mode": "practice",
+   "correct": false,
+   "shown": false,
+   "steps": []
+  },
+  {
+   "i": 3,
+   "mode": "practice",
+   "correct": true,
+   "shown": false,
+   "steps": [
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 4,
+   "mode": "practice",
+   "correct": false,
+   "shown": false,
+   "steps": []
+  },
+  {
+   "i": 5,
+   "mode": "practice",
+   "correct": true,
+   "shown": false,
+   "steps": [
+    "sandbox_search",
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 6,
+   "mode": "practice",
+   "correct": false,
+   "shown": false,
+   "steps": []
+  },
+  {
+   "i": 7,
+   "mode": "practice",
+   "correct": true,
+   "shown": false,
+   "steps": [
+    "sandbox_list",
+    "sandbox_read",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 8,
+   "mode": "practice",
+   "correct": true,
+   "shown": false,
+   "steps": [
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 9,
+   "mode": "practice",
+   "correct": true,
+   "shown": false,
+   "steps": [
+    "sandbox_search",
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 10,
+   "mode": "practice",
+   "correct": false,
+   "shown": false,
+   "steps": []
+  },
+  {
+   "i": 11,
+   "mode": "practice",
+   "correct": true,
+   "shown": false,
+   "steps": [
+    "sandbox_search",
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  }
+ ],
+ "before": {
+  "count": 1,
+  "rest": 0,
+  "pairs": 0,
+  "runs": 8,
+  "shown": 0,
+  "path": [
+   "sandbox_list",
+   "sandbox_search"
+  ],
+  "checks": 4
+ },
+ "runs": [
+  {
+   "i": 12,
+   "mode": "control",
+   "correct": true,
+   "shown": false,
+   "steps": [
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 12,
+   "mode": "hint",
+   "correct": true,
+   "shown": true,
+   "steps": [
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 13,
+   "mode": "hint",
+   "correct": true,
+   "shown": true,
+   "steps": [
+    "sandbox_search",
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 13,
+   "mode": "control",
+   "correct": true,
+   "shown": false,
+   "steps": [
+    "sandbox_search",
+    "sandbox_list",
+    "sandbox_read",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 14,
+   "mode": "control",
+   "correct": true,
+   "shown": false,
+   "steps": [
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 14,
+   "mode": "hint",
+   "correct": true,
+   "shown": true,
+   "steps": [
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 15,
+   "mode": "hint",
+   "correct": false,
+   "shown": false,
+   "steps": []
+  },
+  {
+   "i": 15,
+   "mode": "control",
+   "correct": true,
+   "shown": false,
+   "steps": [
+    "sandbox_list",
+    "sandbox_read",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 16,
+   "mode": "control",
+   "correct": true,
+   "shown": false,
+   "steps": [
+    "sandbox_list",
+    "sandbox_read",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 16,
+   "mode": "hint",
+   "correct": true,
+   "shown": true,
+   "steps": [
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 17,
+   "mode": "hint",
+   "correct": true,
+   "shown": true,
+   "steps": [
+    "sandbox_search",
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 17,
+   "mode": "control",
+   "correct": true,
+   "shown": false,
+   "steps": [
+    "sandbox_search",
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 18,
+   "mode": "control",
+   "correct": true,
+   "shown": false,
+   "steps": [
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 18,
+   "mode": "hint",
+   "correct": true,
+   "shown": true,
+   "steps": [
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 19,
+   "mode": "hint",
+   "correct": true,
+   "shown": true,
+   "steps": [
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 19,
+   "mode": "control",
+   "correct": true,
+   "shown": false,
+   "steps": [
+    "sandbox_list",
+    "sandbox_read",
+    "sandbox_search"
+   ]
+  }
+ ],
+ "reloaded": true,
+ "forks": [
+  {
+   "i": 12,
+   "mode": "treated",
+   "correct": true,
+   "shown": true,
+   "steps": [
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 12,
+   "mode": "plain",
+   "correct": true,
+   "shown": false,
+   "steps": [
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 13,
+   "mode": "plain",
+   "correct": true,
+   "shown": false,
+   "steps": [
+    "sandbox_list",
+    "sandbox_read",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 13,
+   "mode": "treated",
+   "correct": true,
+   "shown": true,
+   "steps": [
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 14,
+   "mode": "treated",
+   "correct": true,
+   "shown": true,
+   "steps": [
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 14,
+   "mode": "plain",
+   "correct": true,
+   "shown": false,
+   "steps": [
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 15,
+   "mode": "plain",
+   "correct": true,
+   "shown": false,
+   "steps": [
+    "sandbox_search",
+    "sandbox_list",
+    "sandbox_read",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 15,
+   "mode": "treated",
+   "correct": true,
+   "shown": true,
+   "steps": [
+    "sandbox_search",
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 16,
+   "mode": "treated",
+   "correct": true,
+   "shown": true,
+   "steps": [
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 16,
+   "mode": "plain",
+   "correct": true,
+   "shown": false,
+   "steps": [
+    "sandbox_list",
+    "sandbox_read",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 18,
+   "mode": "treated",
+   "correct": true,
+   "shown": true,
+   "steps": [
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 18,
+   "mode": "plain",
+   "correct": true,
+   "shown": false,
+   "steps": [
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 19,
+   "mode": "plain",
+   "correct": true,
+   "shown": false,
+   "steps": [
+    "sandbox_list",
+    "sandbox_read",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 19,
+   "mode": "treated",
+   "correct": true,
+   "shown": true,
+   "steps": [
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  }
+ ],
+ "missed": [
+  17
+ ],
+ "previousAttempt": [
+  {
+   "i": 12,
+   "mode": "control",
+   "correct": false,
+   "shown": false,
+   "steps": []
+  },
+  {
+   "i": 12,
+   "mode": "hint",
+   "correct": false,
+   "shown": false,
+   "steps": []
+  },
+  {
+   "i": 13,
+   "mode": "hint",
+   "correct": true,
+   "shown": true,
+   "steps": [
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 13,
+   "mode": "control",
+   "correct": true,
+   "shown": false,
+   "steps": [
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 14,
+   "mode": "control",
+   "correct": true,
+   "shown": false,
+   "steps": [
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 14,
+   "mode": "hint",
+   "correct": true,
+   "shown": true,
+   "steps": [
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 15,
+   "mode": "hint",
+   "correct": true,
+   "shown": true,
+   "steps": [
+    "sandbox_search",
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 15,
+   "mode": "control",
+   "correct": true,
+   "shown": false,
+   "steps": [
+    "sandbox_search",
+    "sandbox_list",
+    "sandbox_read",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 16,
+   "mode": "control",
+   "correct": true,
+   "shown": false,
+   "steps": [
+    "sandbox_list",
+    "sandbox_read",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 16,
+   "mode": "hint",
+   "correct": false,
+   "shown": false,
+   "steps": []
+  },
+  {
+   "i": 17,
+   "mode": "hint",
+   "correct": true,
+   "shown": true,
+   "steps": [
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 17,
+   "mode": "control",
+   "correct": true,
+   "shown": false,
+   "steps": [
+    "sandbox_list",
+    "sandbox_read",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 18,
+   "mode": "control",
+   "correct": true,
+   "shown": false,
+   "steps": [
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 18,
+   "mode": "hint",
+   "correct": true,
+   "shown": true,
+   "steps": [
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 19,
+   "mode": "hint",
+   "correct": true,
+   "shown": true,
+   "steps": [
+    "sandbox_list",
+    "sandbox_search"
+   ]
+  },
+  {
+   "i": 19,
+   "mode": "control",
+   "correct": true,
+   "shown": false,
+   "steps": [
+    "sandbox_list",
+    "sandbox_read",
+    "sandbox_search"
+   ]
+  }
+ ],
+ "timings": [
+  {
+   "team": 252,
+   "solo": 401
+  },
+  {
+   "solo": 411,
+   "team": 239
+  },
+  {
+   "team": 231,
+   "solo": 387
+  },
+  {
+   "solo": 381,
+   "team": 268
+  },
+  {
+   "team": 261,
+   "solo": 434
+  }
+ ],
+ "benchmark": {
+  "rows": 6200,
+  "queries": 4,
+  "matched": 5,
+  "clones": 3,
+  "solo": 401,
+  "team": 252,
+  "ratio": 1.59
+ },
+ "topics": [
+  {
+   "source": "Experience",
+   "before": 3,
+   "after": 3,
+   "kept": false,
+   "title": "Build and verify a file"
+  },
+  {
+   "source": "Experience",
+   "before": 2,
+   "after": 2,
+   "kept": false,
+   "title": "Research with sources"
+  },
+  {
+   "source": "Experience",
+   "before": 1,
+   "after": 1,
+   "kept": false,
+   "title": "Set session permissions"
+  },
+  {
+   "source": "Experience",
+   "before": 1,
+   "after": 1,
+   "kept": false,
+   "title": "Watch the Habitat"
+  },
+  {
+   "source": "Exploration",
+   "before": 2,
+   "after": 1,
+   "kept": false,
+   "title": "Guide Defender learning"
+  }
+ ],
+ "lookup": {
+  "base": {
+   "first": 123,
+   "top4": 163
+  },
+  "live": {
+   "first": 137,
+   "top4": 167
+  }
+ },
+ "autonomous": {
+  "model": "qwen4-35b-a3b-gsq-rco-iq3_xxs",
+  "events": [
+   {
+    "seconds": 8.1,
+    "stage": "Reading"
+   },
+   {
+    "seconds": 20.7,
+    "stage": "Combining"
+   },
+   {
+    "seconds": 21,
+    "stage": "Testing"
+   },
+   {
+    "seconds": 21.4,
+    "stage": "Saved 1"
+   },
+   {
+    "seconds": 120.1,
+    "stage": "Designing"
+   },
+   {
+    "seconds": 122.4,
+    "stage": "Reading"
+   },
+   {
+    "seconds": 136.1,
+    "stage": "Combining"
+   },
+   {
+    "seconds": 136.4,
+    "stage": "Testing"
+   },
+   {
+    "seconds": 136.9,
+    "stage": "Challenge"
+   },
+   {
+    "seconds": 136.9,
+    "stage": "Saved 2"
+   }
+  ],
+  "round": 2,
+  "lesson": {
+   "id": "oversight",
+   "source": "Exploration",
+   "before": 2,
+   "after": 2,
+   "kept": false
+  },
+  "reloaded": true,
+  "automatic": true,
+  "spent": 1,
+  "first": 31
+ },
+ "rehearsal": {
+  "pairs": [
+   {
+    "unit": "GBP",
+    "candidate": true,
+    "base": false
+   },
+   {
+    "unit": "USD",
+    "candidate": true,
+    "base": false
+   },
+   {
+    "unit": "kg",
+    "base": false,
+    "candidate": true
+   },
+   {
+    "unit": "EUR",
+    "candidate": true,
+    "base": false
+   },
+   {
+    "unit": "m",
+    "base": false,
+    "candidate": true
+   }
+  ],
+  "before": 0,
+  "after": 5,
+  "kept": true,
+  "sample": {
+   "unit": "km",
+   "values": [
+    534,
+    507.3,
+    516.3
+   ]
+  },
+  "demo": [
+   {
+    "name": "r1",
+    "unit": "km",
+    "expression": "((6)*(31 km)) + ((6)*(58 km))"
+   },
+   {
+    "name": "r2",
+    "unit": "km",
+    "expression": "(r1) - ((0.05)*(r1))"
+   },
+   {
+    "name": "r3",
+    "unit": "km",
+    "expression": "(r2) + (9 km)"
+   }
+  ]
+ },
+ "native": {
+  "demo": [
+   {
+    "name": "r1",
+    "unit": "USD",
+    "expression": "((4) * (33 USD)) + ((5) * (10 USD))"
+   },
+   {
+    "name": "r2",
+    "unit": "USD",
+    "expression": "(r1) - ((12) / (100)) * (r1)"
+   },
+   {
+    "name": "r3",
+    "unit": "USD",
+    "expression": "(r2) + (8 USD)"
+   }
+  ],
+  "sample": {
+   "unit": "USD",
+   "values": [
+    182,
+    160.16,
+    168.16
+   ]
+  },
+  "before": 0,
+  "after": 5,
+  "pairs": [
+   {
+    "unit": "s",
+    "candidate": true,
+    "base": false
+   },
+   {
+    "unit": "kg",
+    "base": false,
+    "candidate": true
+   },
+   {
+    "unit": "J",
+    "base": false,
+    "candidate": true
+   },
+   {
+    "unit": "EUR",
+    "base": false,
+    "candidate": true
+   },
+   {
+    "unit": "km",
+    "base": false,
+    "candidate": true
+   }
+  ],
+  "kept": true
+ },
+ "transfer": {
+  "model": "qwen4-35b-a3b-gsq-rco-iq3_xxs",
+  "base": 6,
+  "example": 5,
+  "results": [
+   {
+    "unit": "GBP",
+    "message": "Take 9 lots of 26 GBP and 5 lots of 51 GBP. Reduce the sum by 3%. Then increase the result by 11%. Finally add 27 GBP.",
+    "expected": [
+     489,
+     474.33,
+     526.5063,
+     553.5063
+    ],
+    "base": true,
+    "example": true
+   },
+   {
+    "unit": "m",
+    "message": "Take 16 lots of 34 m and 5 lots of 59 m. Reduce the sum by 13%. Then increase the result by 12%. Finally add 13 m.",
+    "expected": [
+     839,
+     729.93,
+     817.5216,
+     830.5216
+    ],
+    "example": true,
+    "base": true
+   },
+   {
+    "unit": "CAD",
+    "message": "Take 5 lots of 12 CAD and 5 lots of 27 CAD. Reduce the sum by 11%. Then increase the result by 12%. Finally add 20 CAD.",
+    "expected": [
+     195,
+     173.55,
+     194.376,
+     214.376
+    ],
+    "base": true,
+    "example": true
+   },
+   {
+    "unit": "AUD",
+    "message": "Take 6 lots of 9 AUD and 3 lots of 49 AUD. Reduce the sum by 14%. Then increase the result by 8%. Finally add 12 AUD.",
+    "expected": [
+     201,
+     172.86,
+     186.6888,
+     198.6888
+    ],
+    "base": true,
+    "example": true
+   },
+   {
+    "unit": "JPY",
+    "message": "Take 13 lots of 22 JPY and 11 lots of 36 JPY. Reduce the sum by 10%. Then increase the result by 14%. Finally add 4 JPY.",
+    "expected": [
+     682,
+     613.8,
+     699.732,
+     703.732
+    ],
+    "base": true,
+    "example": false
+   },
+   {
+    "unit": "CHF",
+    "message": "Take 8 lots of 8 CHF and 6 lots of 59 CHF. Reduce the sum by 16%. Then increase the result by 3%. Finally add 6 CHF.",
+    "expected": [
+     418,
+     351.12,
+     361.6536,
+     367.6536
+    ],
+    "example": true,
+    "base": true
+   }
+  ]
+ }
+}

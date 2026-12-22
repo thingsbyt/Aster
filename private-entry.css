@@ -1,0 +1,14 @@
+main{padding:26px 30px}h1{margin:12px 0;font-size:36px}p{margin:7px 0 12px}
+.row,.item{display:flex;align-items:center;gap:12px}.row>div,.name{flex:1;min-width:0}
+label{margin:10px 0 6px}select{padding:11px;background:#131f23;color:inherit;border:1px solid #ffffff29;border-radius:13px;font:inherit;width:100%;height:46px}
+select:focus,button:focus-visible{outline:1px solid #a8efdc}
+button:disabled{opacity:.45;cursor:default}
+h2{font:600 15px "Segoe UI",system-ui,sans-serif;margin:20px 0 9px}
+#items{max-height:162px;overflow:auto;scrollbar-width:thin}#items:empty::after{content:"No private entries saved.";font-size:14px;color:#b5c2ca}
+.item{border-top:1px solid #ffffff18;gap:4px;padding:8px 0}
+.name{overflow-wrap:anywhere;font-weight:550}
+.name small{display:block;color:#b5c2ca;font-weight:400;font-size:12px}
+.item button{padding:8px 12px;color:#a8efdc}.item button:last-child{color:#ffb98e}
+output{display:block;background:#061011;border:1px solid #a8efdc66;border-radius:9px;padding:10px 12px;color:#fff;font:15px/1.6 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;user-select:none;unicode-bidi:isolate}
+output[hidden]{display:none}
+@media(max-width:480px){main{padding:20px}.row{gap:8px}.row>div:first-child{flex:1.25}}

@@ -1,0 +1,3815 @@
+{
+  "runs": 16,
+  "budget": 16,
+  "perFamily": 24,
+  "practice": [
+    "Damaged lettering",
+    "Shorthand",
+    "Joined labels",
+    "Scrambled words",
+    "Drifting readings",
+    "Uneven amplification",
+    "Mirror motion",
+    "Pulse widths"
+  ],
+  "external": [
+    "Meter totals",
+    "Switch bounce",
+    "Race placements",
+    "Striped tape",
+    "Plotter trace",
+    "Seven segment display",
+    "Clock rollover",
+    "Melody fragment",
+    "Vowel omission",
+    "Key displacement",
+    "Rolling captions",
+    "Word endings"
+  ],
+  "design": "Independent paired seeds. Same data generator, proposal cap, eight rehearsal families and round budgets. Actual proposal counts may differ when a program solves all rehearsal items. Each run reuses one separate exam at all checkpoints. Gains and losses compare the two curricula on identical cases. Only seed pairs are replicated units.",
+  "attempts": {
+    "legacy": 34485,
+    "progress": 40260
+  },
+  "total": {
+    "0": {
+      "practice": {
+        "wins": 0,
+        "ties": 16,
+        "defeats": 0,
+        "n": 3072,
+        "legacy": 140,
+        "progress": 140,
+        "gains": 0,
+        "losses": 0
+      },
+      "external": {
+        "wins": 0,
+        "ties": 16,
+        "defeats": 0,
+        "n": 4608,
+        "legacy": 1561,
+        "progress": 1561,
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "2": {
+      "practice": {
+        "wins": 3,
+        "ties": 5,
+        "defeats": 8,
+        "n": 3072,
+        "legacy": 1673,
+        "progress": 1469,
+        "gains": 265,
+        "losses": 469
+      },
+      "external": {
+        "wins": 4,
+        "ties": 4,
+        "defeats": 8,
+        "n": 4608,
+        "legacy": 1737,
+        "progress": 1690,
+        "gains": 186,
+        "losses": 233
+      }
+    },
+    "4": {
+      "practice": {
+        "wins": 6,
+        "ties": 2,
+        "defeats": 8,
+        "n": 3072,
+        "legacy": 2501,
+        "progress": 2388,
+        "gains": 255,
+        "losses": 368
+      },
+      "external": {
+        "wins": 5,
+        "ties": 2,
+        "defeats": 9,
+        "n": 4608,
+        "legacy": 1856,
+        "progress": 1830,
+        "gains": 367,
+        "losses": 393
+      }
+    },
+    "8": {
+      "practice": {
+        "wins": 4,
+        "ties": 5,
+        "defeats": 7,
+        "n": 3072,
+        "legacy": 2998,
+        "progress": 2987,
+        "gains": 18,
+        "losses": 29
+      },
+      "external": {
+        "wins": 6,
+        "ties": 0,
+        "defeats": 10,
+        "n": 4608,
+        "legacy": 1936,
+        "progress": 1821,
+        "gains": 315,
+        "losses": 430
+      }
+    },
+    "12": {
+      "practice": {
+        "wins": 4,
+        "ties": 5,
+        "defeats": 7,
+        "n": 3072,
+        "legacy": 3001,
+        "progress": 2991,
+        "gains": 18,
+        "losses": 28
+      },
+      "external": {
+        "wins": 6,
+        "ties": 0,
+        "defeats": 10,
+        "n": 4608,
+        "legacy": 1941,
+        "progress": 1821,
+        "gains": 313,
+        "losses": 433
+      }
+    },
+    "16": {
+      "practice": {
+        "wins": 4,
+        "ties": 5,
+        "defeats": 7,
+        "n": 3072,
+        "legacy": 3001,
+        "progress": 2991,
+        "gains": 18,
+        "losses": 28
+      },
+      "external": {
+        "wins": 6,
+        "ties": 0,
+        "defeats": 10,
+        "n": 4608,
+        "legacy": 1941,
+        "progress": 1821,
+        "gains": 313,
+        "losses": 433
+      }
+    }
+  },
+  "pairs": [
+    {
+      "run": 0,
+      "trace": {
+        "legacy": [
+          1,
+          7,
+          5,
+          6,
+          0,
+          2,
+          3,
+          4,
+          1,
+          7,
+          5,
+          3,
+          6,
+          2,
+          0,
+          4
+        ],
+        "progress": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          7,
+          6,
+          1,
+          7,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      "attempts": {
+        "legacy": 2145,
+        "progress": 2640
+      },
+      "at": {
+        "0": {
+          "practice": {
+            "n": 192,
+            "legacy": 9,
+            "progress": 9,
+            "gains": 0,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 95,
+            "progress": 95,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "2": {
+          "practice": {
+            "n": 192,
+            "legacy": 131,
+            "progress": 9,
+            "gains": 0,
+            "losses": 122
+          },
+          "external": {
+            "n": 288,
+            "legacy": 111,
+            "progress": 95,
+            "gains": 0,
+            "losses": 16
+          }
+        },
+        "4": {
+          "practice": {
+            "n": 192,
+            "legacy": 150,
+            "progress": 104,
+            "gains": 0,
+            "losses": 46
+          },
+          "external": {
+            "n": 288,
+            "legacy": 103,
+            "progress": 116,
+            "gains": 14,
+            "losses": 1
+          }
+        },
+        "8": {
+          "practice": {
+            "n": 192,
+            "legacy": 185,
+            "progress": 185,
+            "gains": 2,
+            "losses": 2
+          },
+          "external": {
+            "n": 288,
+            "legacy": 133,
+            "progress": 132,
+            "gains": 25,
+            "losses": 26
+          }
+        },
+        "12": {
+          "practice": {
+            "n": 192,
+            "legacy": 188,
+            "progress": 185,
+            "gains": 2,
+            "losses": 5
+          },
+          "external": {
+            "n": 288,
+            "legacy": 138,
+            "progress": 132,
+            "gains": 23,
+            "losses": 29
+          }
+        },
+        "16": {
+          "practice": {
+            "n": 192,
+            "legacy": 188,
+            "progress": 185,
+            "gains": 2,
+            "losses": 5
+          },
+          "external": {
+            "n": 288,
+            "legacy": 138,
+            "progress": 132,
+            "gains": 23,
+            "losses": 29
+          }
+        }
+      }
+    },
+    {
+      "run": 1,
+      "trace": {
+        "legacy": [
+          7,
+          4,
+          5,
+          1,
+          2,
+          6,
+          0,
+          3,
+          7,
+          5,
+          4,
+          1,
+          2,
+          6,
+          3,
+          0
+        ],
+        "progress": [
+          0,
+          4,
+          5,
+          7,
+          6,
+          1,
+          6,
+          7,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          7,
+          2
+        ]
+      },
+      "attempts": {
+        "legacy": 1980,
+        "progress": 2640
+      },
+      "at": {
+        "0": {
+          "practice": {
+            "n": 192,
+            "legacy": 7,
+            "progress": 7,
+            "gains": 0,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 94,
+            "progress": 94,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "2": {
+          "practice": {
+            "n": 192,
+            "legacy": 148,
+            "progress": 104,
+            "gains": 1,
+            "losses": 45
+          },
+          "external": {
+            "n": 288,
+            "legacy": 124,
+            "progress": 97,
+            "gains": 3,
+            "losses": 30
+          }
+        },
+        "4": {
+          "practice": {
+            "n": 192,
+            "legacy": 185,
+            "progress": 152,
+            "gains": 1,
+            "losses": 34
+          },
+          "external": {
+            "n": 288,
+            "legacy": 127,
+            "progress": 126,
+            "gains": 39,
+            "losses": 40
+          }
+        },
+        "8": {
+          "practice": {
+            "n": 192,
+            "legacy": 185,
+            "progress": 185,
+            "gains": 1,
+            "losses": 1
+          },
+          "external": {
+            "n": 288,
+            "legacy": 127,
+            "progress": 123,
+            "gains": 34,
+            "losses": 38
+          }
+        },
+        "12": {
+          "practice": {
+            "n": 192,
+            "legacy": 185,
+            "progress": 185,
+            "gains": 1,
+            "losses": 1
+          },
+          "external": {
+            "n": 288,
+            "legacy": 127,
+            "progress": 123,
+            "gains": 34,
+            "losses": 38
+          }
+        },
+        "16": {
+          "practice": {
+            "n": 192,
+            "legacy": 185,
+            "progress": 185,
+            "gains": 1,
+            "losses": 1
+          },
+          "external": {
+            "n": 288,
+            "legacy": 127,
+            "progress": 123,
+            "gains": 34,
+            "losses": 38
+          }
+        }
+      }
+    },
+    {
+      "run": 2,
+      "trace": {
+        "legacy": [
+          2,
+          4,
+          7,
+          6,
+          1,
+          5,
+          3,
+          0,
+          6,
+          2,
+          4,
+          7,
+          1,
+          0,
+          5,
+          3
+        ],
+        "progress": [
+          0,
+          4,
+          7,
+          6,
+          1,
+          1,
+          1,
+          1,
+          1,
+          7,
+          1,
+          7,
+          1,
+          7,
+          1,
+          2
+        ]
+      },
+      "attempts": {
+        "legacy": 2310,
+        "progress": 2475
+      },
+      "at": {
+        "0": {
+          "practice": {
+            "n": 192,
+            "legacy": 8,
+            "progress": 8,
+            "gains": 0,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 98,
+            "progress": 98,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "2": {
+          "practice": {
+            "n": 192,
+            "legacy": 130,
+            "progress": 130,
+            "gains": 0,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 123,
+            "progress": 122,
+            "gains": 0,
+            "losses": 1
+          }
+        },
+        "4": {
+          "practice": {
+            "n": 192,
+            "legacy": 174,
+            "progress": 174,
+            "gains": 0,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 101,
+            "progress": 99,
+            "gains": 0,
+            "losses": 2
+          }
+        },
+        "8": {
+          "practice": {
+            "n": 192,
+            "legacy": 189,
+            "progress": 189,
+            "gains": 0,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 100,
+            "progress": 98,
+            "gains": 0,
+            "losses": 2
+          }
+        },
+        "12": {
+          "practice": {
+            "n": 192,
+            "legacy": 189,
+            "progress": 189,
+            "gains": 0,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 100,
+            "progress": 98,
+            "gains": 0,
+            "losses": 2
+          }
+        },
+        "16": {
+          "practice": {
+            "n": 192,
+            "legacy": 189,
+            "progress": 189,
+            "gains": 0,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 100,
+            "progress": 98,
+            "gains": 0,
+            "losses": 2
+          }
+        }
+      }
+    },
+    {
+      "run": 3,
+      "trace": {
+        "legacy": [
+          5,
+          4,
+          7,
+          1,
+          6,
+          0,
+          3,
+          2,
+          1,
+          7,
+          4,
+          5,
+          0,
+          6,
+          1,
+          3
+        ],
+        "progress": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          6,
+          1,
+          7,
+          1,
+          1,
+          1,
+          1,
+          5,
+          4,
+          5,
+          3
+        ]
+      },
+      "attempts": {
+        "legacy": 2310,
+        "progress": 2640
+      },
+      "at": {
+        "0": {
+          "practice": {
+            "n": 192,
+            "legacy": 9,
+            "progress": 9,
+            "gains": 0,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 92,
+            "progress": 92,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "2": {
+          "practice": {
+            "n": 192,
+            "legacy": 90,
+            "progress": 85,
+            "gains": 23,
+            "losses": 28
+          },
+          "external": {
+            "n": 288,
+            "legacy": 92,
+            "progress": 90,
+            "gains": 14,
+            "losses": 16
+          }
+        },
+        "4": {
+          "practice": {
+            "n": 192,
+            "legacy": 118,
+            "progress": 131,
+            "gains": 50,
+            "losses": 37
+          },
+          "external": {
+            "n": 288,
+            "legacy": 86,
+            "progress": 120,
+            "gains": 52,
+            "losses": 18
+          }
+        },
+        "8": {
+          "practice": {
+            "n": 192,
+            "legacy": 188,
+            "progress": 186,
+            "gains": 1,
+            "losses": 3
+          },
+          "external": {
+            "n": 288,
+            "legacy": 133,
+            "progress": 110,
+            "gains": 16,
+            "losses": 39
+          }
+        },
+        "12": {
+          "practice": {
+            "n": 192,
+            "legacy": 188,
+            "progress": 186,
+            "gains": 1,
+            "losses": 3
+          },
+          "external": {
+            "n": 288,
+            "legacy": 133,
+            "progress": 110,
+            "gains": 16,
+            "losses": 39
+          }
+        },
+        "16": {
+          "practice": {
+            "n": 192,
+            "legacy": 188,
+            "progress": 186,
+            "gains": 1,
+            "losses": 3
+          },
+          "external": {
+            "n": 288,
+            "legacy": 133,
+            "progress": 110,
+            "gains": 16,
+            "losses": 39
+          }
+        }
+      }
+    },
+    {
+      "run": 4,
+      "trace": {
+        "legacy": [
+          4,
+          3,
+          7,
+          2,
+          5,
+          1,
+          6,
+          0,
+          7,
+          4,
+          3,
+          1,
+          2,
+          0,
+          5,
+          6
+        ],
+        "progress": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          1,
+          7,
+          7,
+          7,
+          1,
+          1,
+          6,
+          1,
+          6
+        ]
+      },
+      "attempts": {
+        "legacy": 2640,
+        "progress": 2640
+      },
+      "at": {
+        "0": {
+          "practice": {
+            "n": 192,
+            "legacy": 13,
+            "progress": 13,
+            "gains": 0,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 94,
+            "progress": 94,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "2": {
+          "practice": {
+            "n": 192,
+            "legacy": 13,
+            "progress": 13,
+            "gains": 0,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 94,
+            "progress": 94,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "4": {
+          "practice": {
+            "n": 192,
+            "legacy": 109,
+            "progress": 109,
+            "gains": 0,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 104,
+            "progress": 104,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "8": {
+          "practice": {
+            "n": 192,
+            "legacy": 187,
+            "progress": 186,
+            "gains": 2,
+            "losses": 3
+          },
+          "external": {
+            "n": 288,
+            "legacy": 114,
+            "progress": 132,
+            "gains": 27,
+            "losses": 9
+          }
+        },
+        "12": {
+          "practice": {
+            "n": 192,
+            "legacy": 187,
+            "progress": 186,
+            "gains": 2,
+            "losses": 3
+          },
+          "external": {
+            "n": 288,
+            "legacy": 114,
+            "progress": 132,
+            "gains": 27,
+            "losses": 9
+          }
+        },
+        "16": {
+          "practice": {
+            "n": 192,
+            "legacy": 187,
+            "progress": 186,
+            "gains": 2,
+            "losses": 3
+          },
+          "external": {
+            "n": 288,
+            "legacy": 114,
+            "progress": 132,
+            "gains": 27,
+            "losses": 9
+          }
+        }
+      }
+    },
+    {
+      "run": 5,
+      "trace": {
+        "legacy": [
+          0,
+          4,
+          6,
+          1,
+          7,
+          5,
+          2,
+          3,
+          4,
+          0,
+          1,
+          6,
+          7,
+          5,
+          3,
+          2
+        ],
+        "progress": [
+          0,
+          4,
+          5,
+          7,
+          1,
+          6,
+          7,
+          1,
+          1,
+          2,
+          1,
+          7,
+          1,
+          1,
+          7,
+          3
+        ]
+      },
+      "attempts": {
+        "legacy": 2145,
+        "progress": 2475
+      },
+      "at": {
+        "0": {
+          "practice": {
+            "n": 192,
+            "legacy": 6,
+            "progress": 6,
+            "gains": 0,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 97,
+            "progress": 97,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "2": {
+          "practice": {
+            "n": 192,
+            "legacy": 106,
+            "progress": 106,
+            "gains": 0,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 98,
+            "progress": 98,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "4": {
+          "practice": {
+            "n": 192,
+            "legacy": 139,
+            "progress": 158,
+            "gains": 35,
+            "losses": 16
+          },
+          "external": {
+            "n": 288,
+            "legacy": 134,
+            "progress": 123,
+            "gains": 12,
+            "losses": 23
+          }
+        },
+        "8": {
+          "practice": {
+            "n": 192,
+            "legacy": 185,
+            "progress": 184,
+            "gains": 2,
+            "losses": 3
+          },
+          "external": {
+            "n": 288,
+            "legacy": 96,
+            "progress": 118,
+            "gains": 28,
+            "losses": 6
+          }
+        },
+        "12": {
+          "practice": {
+            "n": 192,
+            "legacy": 185,
+            "progress": 184,
+            "gains": 2,
+            "losses": 3
+          },
+          "external": {
+            "n": 288,
+            "legacy": 96,
+            "progress": 118,
+            "gains": 28,
+            "losses": 6
+          }
+        },
+        "16": {
+          "practice": {
+            "n": 192,
+            "legacy": 185,
+            "progress": 184,
+            "gains": 2,
+            "losses": 3
+          },
+          "external": {
+            "n": 288,
+            "legacy": 96,
+            "progress": 118,
+            "gains": 28,
+            "losses": 6
+          }
+        }
+      }
+    },
+    {
+      "run": 6,
+      "trace": {
+        "legacy": [
+          3,
+          5,
+          7,
+          1,
+          6,
+          2,
+          0,
+          4,
+          3,
+          1,
+          5,
+          6,
+          2,
+          4,
+          7,
+          1
+        ],
+        "progress": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          7,
+          6,
+          1,
+          7,
+          7,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": {
+        "legacy": 1980,
+        "progress": 2640
+      },
+      "at": {
+        "0": {
+          "practice": {
+            "n": 192,
+            "legacy": 9,
+            "progress": 9,
+            "gains": 0,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 94,
+            "progress": 94,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "2": {
+          "practice": {
+            "n": 192,
+            "legacy": 122,
+            "progress": 9,
+            "gains": 0,
+            "losses": 113
+          },
+          "external": {
+            "n": 288,
+            "legacy": 114,
+            "progress": 94,
+            "gains": 25,
+            "losses": 45
+          }
+        },
+        "4": {
+          "practice": {
+            "n": 192,
+            "legacy": 159,
+            "progress": 106,
+            "gains": 15,
+            "losses": 68
+          },
+          "external": {
+            "n": 288,
+            "legacy": 112,
+            "progress": 89,
+            "gains": 23,
+            "losses": 46
+          }
+        },
+        "8": {
+          "practice": {
+            "n": 192,
+            "legacy": 190,
+            "progress": 188,
+            "gains": 0,
+            "losses": 2
+          },
+          "external": {
+            "n": 288,
+            "legacy": 112,
+            "progress": 98,
+            "gains": 15,
+            "losses": 29
+          }
+        },
+        "12": {
+          "practice": {
+            "n": 192,
+            "legacy": 190,
+            "progress": 188,
+            "gains": 0,
+            "losses": 2
+          },
+          "external": {
+            "n": 288,
+            "legacy": 112,
+            "progress": 98,
+            "gains": 15,
+            "losses": 29
+          }
+        },
+        "16": {
+          "practice": {
+            "n": 192,
+            "legacy": 190,
+            "progress": 188,
+            "gains": 0,
+            "losses": 2
+          },
+          "external": {
+            "n": 288,
+            "legacy": 112,
+            "progress": 98,
+            "gains": 15,
+            "losses": 29
+          }
+        }
+      }
+    },
+    {
+      "run": 7,
+      "trace": {
+        "legacy": [
+          0,
+          4,
+          6,
+          7,
+          1,
+          5,
+          3,
+          2,
+          1,
+          0,
+          6,
+          4,
+          5,
+          7,
+          2,
+          3
+        ],
+        "progress": [
+          0,
+          4,
+          7,
+          6,
+          1,
+          7,
+          7,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          2
+        ]
+      },
+      "attempts": {
+        "legacy": 2310,
+        "progress": 2640
+      },
+      "at": {
+        "0": {
+          "practice": {
+            "n": 192,
+            "legacy": 7,
+            "progress": 7,
+            "gains": 0,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 107,
+            "progress": 107,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "2": {
+          "practice": {
+            "n": 192,
+            "legacy": 127,
+            "progress": 127,
+            "gains": 0,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 118,
+            "progress": 118,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "4": {
+          "practice": {
+            "n": 192,
+            "legacy": 151,
+            "progress": 173,
+            "gains": 24,
+            "losses": 2
+          },
+          "external": {
+            "n": 288,
+            "legacy": 118,
+            "progress": 106,
+            "gains": 10,
+            "losses": 22
+          }
+        },
+        "8": {
+          "practice": {
+            "n": 192,
+            "legacy": 188,
+            "progress": 188,
+            "gains": 0,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 104,
+            "progress": 95,
+            "gains": 5,
+            "losses": 14
+          }
+        },
+        "12": {
+          "practice": {
+            "n": 192,
+            "legacy": 188,
+            "progress": 188,
+            "gains": 0,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 104,
+            "progress": 95,
+            "gains": 5,
+            "losses": 14
+          }
+        },
+        "16": {
+          "practice": {
+            "n": 192,
+            "legacy": 188,
+            "progress": 188,
+            "gains": 0,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 104,
+            "progress": 95,
+            "gains": 5,
+            "losses": 14
+          }
+        }
+      }
+    },
+    {
+      "run": 8,
+      "trace": {
+        "legacy": [
+          3,
+          5,
+          6,
+          1,
+          7,
+          0,
+          4,
+          2,
+          1,
+          3,
+          7,
+          0,
+          4,
+          5,
+          6,
+          2
+        ],
+        "progress": [
+          0,
+          7,
+          6,
+          5,
+          1,
+          3,
+          1,
+          1,
+          1,
+          2,
+          1,
+          7,
+          1,
+          7,
+          1,
+          4
+        ]
+      },
+      "attempts": {
+        "legacy": 2145,
+        "progress": 2310
+      },
+      "at": {
+        "0": {
+          "practice": {
+            "n": 192,
+            "legacy": 9,
+            "progress": 9,
+            "gains": 0,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 103,
+            "progress": 103,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "2": {
+          "practice": {
+            "n": 192,
+            "legacy": 131,
+            "progress": 115,
+            "gains": 28,
+            "losses": 44
+          },
+          "external": {
+            "n": 288,
+            "legacy": 98,
+            "progress": 103,
+            "gains": 45,
+            "losses": 40
+          }
+        },
+        "4": {
+          "practice": {
+            "n": 192,
+            "legacy": 167,
+            "progress": 162,
+            "gains": 23,
+            "losses": 28
+          },
+          "external": {
+            "n": 288,
+            "legacy": 105,
+            "progress": 131,
+            "gains": 45,
+            "losses": 19
+          }
+        },
+        "8": {
+          "practice": {
+            "n": 192,
+            "legacy": 190,
+            "progress": 190,
+            "gains": 1,
+            "losses": 1
+          },
+          "external": {
+            "n": 288,
+            "legacy": 114,
+            "progress": 129,
+            "gains": 32,
+            "losses": 17
+          }
+        },
+        "12": {
+          "practice": {
+            "n": 192,
+            "legacy": 190,
+            "progress": 190,
+            "gains": 1,
+            "losses": 1
+          },
+          "external": {
+            "n": 288,
+            "legacy": 114,
+            "progress": 129,
+            "gains": 32,
+            "losses": 17
+          }
+        },
+        "16": {
+          "practice": {
+            "n": 192,
+            "legacy": 190,
+            "progress": 190,
+            "gains": 1,
+            "losses": 1
+          },
+          "external": {
+            "n": 288,
+            "legacy": 114,
+            "progress": 129,
+            "gains": 32,
+            "losses": 17
+          }
+        }
+      }
+    },
+    {
+      "run": 9,
+      "trace": {
+        "legacy": [
+          6,
+          5,
+          2,
+          7,
+          1,
+          4,
+          0,
+          3,
+          1,
+          6,
+          2,
+          5,
+          4,
+          0,
+          7,
+          3
+        ],
+        "progress": [
+          0,
+          4,
+          7,
+          6,
+          1,
+          4,
+          1,
+          6,
+          1,
+          0,
+          1,
+          0,
+          1,
+          5,
+          1,
+          2
+        ]
+      },
+      "attempts": {
+        "legacy": 1980,
+        "progress": 2310
+      },
+      "at": {
+        "0": {
+          "practice": {
+            "n": 192,
+            "legacy": 11,
+            "progress": 11,
+            "gains": 0,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 104,
+            "progress": 104,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "2": {
+          "practice": {
+            "n": 192,
+            "legacy": 86,
+            "progress": 138,
+            "gains": 69,
+            "losses": 17
+          },
+          "external": {
+            "n": 288,
+            "legacy": 72,
+            "progress": 124,
+            "gains": 61,
+            "losses": 9
+          }
+        },
+        "4": {
+          "practice": {
+            "n": 192,
+            "legacy": 168,
+            "progress": 167,
+            "gains": 11,
+            "losses": 12
+          },
+          "external": {
+            "n": 288,
+            "legacy": 118,
+            "progress": 82,
+            "gains": 36,
+            "losses": 72
+          }
+        },
+        "8": {
+          "practice": {
+            "n": 192,
+            "legacy": 191,
+            "progress": 188,
+            "gains": 0,
+            "losses": 3
+          },
+          "external": {
+            "n": 288,
+            "legacy": 137,
+            "progress": 87,
+            "gains": 14,
+            "losses": 64
+          }
+        },
+        "12": {
+          "practice": {
+            "n": 192,
+            "legacy": 191,
+            "progress": 188,
+            "gains": 0,
+            "losses": 3
+          },
+          "external": {
+            "n": 288,
+            "legacy": 137,
+            "progress": 87,
+            "gains": 14,
+            "losses": 64
+          }
+        },
+        "16": {
+          "practice": {
+            "n": 192,
+            "legacy": 191,
+            "progress": 188,
+            "gains": 0,
+            "losses": 3
+          },
+          "external": {
+            "n": 288,
+            "legacy": 137,
+            "progress": 87,
+            "gains": 14,
+            "losses": 64
+          }
+        }
+      }
+    },
+    {
+      "run": 10,
+      "trace": {
+        "legacy": [
+          6,
+          7,
+          5,
+          1,
+          2,
+          0,
+          4,
+          3,
+          5,
+          1,
+          7,
+          2,
+          0,
+          1,
+          4,
+          6
+        ],
+        "progress": [
+          0,
+          4,
+          5,
+          7,
+          6,
+          1,
+          6,
+          1,
+          6,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2
+        ]
+      },
+      "attempts": {
+        "legacy": 2145,
+        "progress": 2640
+      },
+      "at": {
+        "0": {
+          "practice": {
+            "n": 192,
+            "legacy": 10,
+            "progress": 10,
+            "gains": 0,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 104,
+            "progress": 104,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "2": {
+          "practice": {
+            "n": 192,
+            "legacy": 152,
+            "progress": 106,
+            "gains": 0,
+            "losses": 46
+          },
+          "external": {
+            "n": 288,
+            "legacy": 122,
+            "progress": 90,
+            "gains": 1,
+            "losses": 33
+          }
+        },
+        "4": {
+          "practice": {
+            "n": 192,
+            "legacy": 186,
+            "progress": 156,
+            "gains": 2,
+            "losses": 32
+          },
+          "external": {
+            "n": 288,
+            "legacy": 137,
+            "progress": 121,
+            "gains": 24,
+            "losses": 40
+          }
+        },
+        "8": {
+          "practice": {
+            "n": 192,
+            "legacy": 186,
+            "progress": 182,
+            "gains": 2,
+            "losses": 6
+          },
+          "external": {
+            "n": 288,
+            "legacy": 137,
+            "progress": 104,
+            "gains": 17,
+            "losses": 50
+          }
+        },
+        "12": {
+          "practice": {
+            "n": 192,
+            "legacy": 186,
+            "progress": 186,
+            "gains": 2,
+            "losses": 2
+          },
+          "external": {
+            "n": 288,
+            "legacy": 137,
+            "progress": 104,
+            "gains": 17,
+            "losses": 50
+          }
+        },
+        "16": {
+          "practice": {
+            "n": 192,
+            "legacy": 186,
+            "progress": 186,
+            "gains": 2,
+            "losses": 2
+          },
+          "external": {
+            "n": 288,
+            "legacy": 137,
+            "progress": 104,
+            "gains": 17,
+            "losses": 50
+          }
+        }
+      }
+    },
+    {
+      "run": 11,
+      "trace": {
+        "legacy": [
+          3,
+          5,
+          6,
+          7,
+          1,
+          0,
+          4,
+          2,
+          1,
+          3,
+          5,
+          7,
+          6,
+          0,
+          2,
+          4
+        ],
+        "progress": [
+          0,
+          5,
+          7,
+          1,
+          7,
+          1,
+          7,
+          1,
+          1,
+          7,
+          1,
+          7,
+          1,
+          1,
+          7,
+          2
+        ]
+      },
+      "attempts": {
+        "legacy": 2145,
+        "progress": 2475
+      },
+      "at": {
+        "0": {
+          "practice": {
+            "n": 192,
+            "legacy": 8,
+            "progress": 8,
+            "gains": 0,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 93,
+            "progress": 93,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "2": {
+          "practice": {
+            "n": 192,
+            "legacy": 133,
+            "progress": 152,
+            "gains": 22,
+            "losses": 3
+          },
+          "external": {
+            "n": 288,
+            "legacy": 127,
+            "progress": 129,
+            "gains": 6,
+            "losses": 4
+          }
+        },
+        "4": {
+          "practice": {
+            "n": 192,
+            "legacy": 173,
+            "progress": 190,
+            "gains": 17,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 126,
+            "progress": 126,
+            "gains": 6,
+            "losses": 6
+          }
+        },
+        "8": {
+          "practice": {
+            "n": 192,
+            "legacy": 189,
+            "progress": 190,
+            "gains": 1,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 125,
+            "progress": 126,
+            "gains": 6,
+            "losses": 5
+          }
+        },
+        "12": {
+          "practice": {
+            "n": 192,
+            "legacy": 189,
+            "progress": 190,
+            "gains": 1,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 125,
+            "progress": 126,
+            "gains": 6,
+            "losses": 5
+          }
+        },
+        "16": {
+          "practice": {
+            "n": 192,
+            "legacy": 189,
+            "progress": 190,
+            "gains": 1,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 125,
+            "progress": 126,
+            "gains": 6,
+            "losses": 5
+          }
+        }
+      }
+    },
+    {
+      "run": 12,
+      "trace": {
+        "legacy": [
+          2,
+          7,
+          6,
+          5,
+          1,
+          3,
+          4,
+          0,
+          2,
+          1,
+          7,
+          5,
+          3,
+          6,
+          2,
+          0
+        ],
+        "progress": [
+          0,
+          4,
+          5,
+          6,
+          1,
+          7,
+          6,
+          1,
+          1,
+          7,
+          1,
+          7,
+          1,
+          1,
+          7,
+          2
+        ]
+      },
+      "attempts": {
+        "legacy": 2145,
+        "progress": 2475
+      },
+      "at": {
+        "0": {
+          "practice": {
+            "n": 192,
+            "legacy": 8,
+            "progress": 8,
+            "gains": 0,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 102,
+            "progress": 102,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "2": {
+          "practice": {
+            "n": 192,
+            "legacy": 126,
+            "progress": 107,
+            "gains": 3,
+            "losses": 22
+          },
+          "external": {
+            "n": 288,
+            "legacy": 116,
+            "progress": 100,
+            "gains": 3,
+            "losses": 19
+          }
+        },
+        "4": {
+          "practice": {
+            "n": 192,
+            "legacy": 167,
+            "progress": 127,
+            "gains": 3,
+            "losses": 43
+          },
+          "external": {
+            "n": 288,
+            "legacy": 139,
+            "progress": 108,
+            "gains": 18,
+            "losses": 49
+          }
+        },
+        "8": {
+          "practice": {
+            "n": 192,
+            "legacy": 183,
+            "progress": 185,
+            "gains": 2,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 126,
+            "progress": 102,
+            "gains": 21,
+            "losses": 45
+          }
+        },
+        "12": {
+          "practice": {
+            "n": 192,
+            "legacy": 183,
+            "progress": 185,
+            "gains": 2,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 126,
+            "progress": 102,
+            "gains": 21,
+            "losses": 45
+          }
+        },
+        "16": {
+          "practice": {
+            "n": 192,
+            "legacy": 183,
+            "progress": 185,
+            "gains": 2,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 126,
+            "progress": 102,
+            "gains": 21,
+            "losses": 45
+          }
+        }
+      }
+    },
+    {
+      "run": 13,
+      "trace": {
+        "legacy": [
+          1,
+          3,
+          5,
+          6,
+          7,
+          2,
+          4,
+          0,
+          3,
+          1,
+          6,
+          5,
+          7,
+          0,
+          4,
+          1
+        ],
+        "progress": [
+          0,
+          4,
+          7,
+          6,
+          1,
+          5,
+          1,
+          1,
+          1,
+          5,
+          5,
+          1,
+          2,
+          1,
+          1,
+          3
+        ]
+      },
+      "attempts": {
+        "legacy": 2310,
+        "progress": 2310
+      },
+      "at": {
+        "0": {
+          "practice": {
+            "n": 192,
+            "legacy": 13,
+            "progress": 13,
+            "gains": 0,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 99,
+            "progress": 99,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "2": {
+          "practice": {
+            "n": 192,
+            "legacy": 21,
+            "progress": 130,
+            "gains": 117,
+            "losses": 8
+          },
+          "external": {
+            "n": 288,
+            "legacy": 94,
+            "progress": 108,
+            "gains": 15,
+            "losses": 1
+          }
+        },
+        "4": {
+          "practice": {
+            "n": 192,
+            "legacy": 146,
+            "progress": 173,
+            "gains": 43,
+            "losses": 16
+          },
+          "external": {
+            "n": 288,
+            "legacy": 121,
+            "progress": 108,
+            "gains": 28,
+            "losses": 41
+          }
+        },
+        "8": {
+          "practice": {
+            "n": 192,
+            "legacy": 187,
+            "progress": 188,
+            "gains": 2,
+            "losses": 1
+          },
+          "external": {
+            "n": 288,
+            "legacy": 122,
+            "progress": 127,
+            "gains": 31,
+            "losses": 26
+          }
+        },
+        "12": {
+          "practice": {
+            "n": 192,
+            "legacy": 187,
+            "progress": 188,
+            "gains": 2,
+            "losses": 1
+          },
+          "external": {
+            "n": 288,
+            "legacy": 122,
+            "progress": 127,
+            "gains": 31,
+            "losses": 26
+          }
+        },
+        "16": {
+          "practice": {
+            "n": 192,
+            "legacy": 187,
+            "progress": 188,
+            "gains": 2,
+            "losses": 1
+          },
+          "external": {
+            "n": 288,
+            "legacy": 122,
+            "progress": 127,
+            "gains": 31,
+            "losses": 26
+          }
+        }
+      }
+    },
+    {
+      "run": 14,
+      "trace": {
+        "legacy": [
+          4,
+          5,
+          1,
+          7,
+          2,
+          0,
+          3,
+          6,
+          5,
+          1,
+          4,
+          2,
+          6,
+          7,
+          1,
+          0
+        ],
+        "progress": [
+          0,
+          5,
+          7,
+          6,
+          1,
+          7,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          7,
+          1,
+          2
+        ]
+      },
+      "attempts": {
+        "legacy": 1815,
+        "progress": 2640
+      },
+      "at": {
+        "0": {
+          "practice": {
+            "n": 192,
+            "legacy": 8,
+            "progress": 8,
+            "gains": 0,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 92,
+            "progress": 92,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "2": {
+          "practice": {
+            "n": 192,
+            "legacy": 152,
+            "progress": 133,
+            "gains": 2,
+            "losses": 21
+          },
+          "external": {
+            "n": 288,
+            "legacy": 141,
+            "progress": 135,
+            "gains": 13,
+            "losses": 19
+          }
+        },
+        "4": {
+          "practice": {
+            "n": 192,
+            "legacy": 185,
+            "progress": 175,
+            "gains": 2,
+            "losses": 12
+          },
+          "external": {
+            "n": 288,
+            "legacy": 127,
+            "progress": 144,
+            "gains": 22,
+            "losses": 5
+          }
+        },
+        "8": {
+          "practice": {
+            "n": 192,
+            "legacy": 185,
+            "progress": 187,
+            "gains": 2,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 127,
+            "progress": 141,
+            "gains": 18,
+            "losses": 4
+          }
+        },
+        "12": {
+          "practice": {
+            "n": 192,
+            "legacy": 185,
+            "progress": 187,
+            "gains": 2,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 127,
+            "progress": 141,
+            "gains": 18,
+            "losses": 4
+          }
+        },
+        "16": {
+          "practice": {
+            "n": 192,
+            "legacy": 185,
+            "progress": 187,
+            "gains": 2,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 127,
+            "progress": 141,
+            "gains": 18,
+            "losses": 4
+          }
+        }
+      }
+    },
+    {
+      "run": 15,
+      "trace": {
+        "legacy": [
+          0,
+          3,
+          2,
+          7,
+          6,
+          5,
+          1,
+          4,
+          3,
+          0,
+          7,
+          2,
+          6,
+          1,
+          4,
+          5
+        ],
+        "progress": [
+          0,
+          2,
+          3,
+          5,
+          7,
+          6,
+          1,
+          6,
+          1,
+          0,
+          6,
+          6,
+          1,
+          7,
+          1,
+          4
+        ]
+      },
+      "attempts": {
+        "legacy": 1980,
+        "progress": 2310
+      },
+      "at": {
+        "0": {
+          "practice": {
+            "n": 192,
+            "legacy": 5,
+            "progress": 5,
+            "gains": 0,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 93,
+            "progress": 93,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "2": {
+          "practice": {
+            "n": 192,
+            "legacy": 5,
+            "progress": 5,
+            "gains": 0,
+            "losses": 0
+          },
+          "external": {
+            "n": 288,
+            "legacy": 93,
+            "progress": 93,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "4": {
+          "practice": {
+            "n": 192,
+            "legacy": 124,
+            "progress": 131,
+            "gains": 29,
+            "losses": 22
+          },
+          "external": {
+            "n": 288,
+            "legacy": 98,
+            "progress": 127,
+            "gains": 38,
+            "losses": 9
+          }
+        },
+        "8": {
+          "practice": {
+            "n": 192,
+            "legacy": 190,
+            "progress": 186,
+            "gains": 0,
+            "losses": 4
+          },
+          "external": {
+            "n": 288,
+            "legacy": 129,
+            "progress": 99,
+            "gains": 26,
+            "losses": 56
+          }
+        },
+        "12": {
+          "practice": {
+            "n": 192,
+            "legacy": 190,
+            "progress": 186,
+            "gains": 0,
+            "losses": 4
+          },
+          "external": {
+            "n": 288,
+            "legacy": 129,
+            "progress": 99,
+            "gains": 26,
+            "losses": 56
+          }
+        },
+        "16": {
+          "practice": {
+            "n": 192,
+            "legacy": 190,
+            "progress": 186,
+            "gains": 0,
+            "losses": 4
+          },
+          "external": {
+            "n": 288,
+            "legacy": 129,
+            "progress": 99,
+            "gains": 26,
+            "losses": 56
+          }
+        }
+      }
+    }
+  ],
+  "guarded": {
+    "runs": 8,
+    "budget": 16,
+    "perFamily": 24,
+    "practice": [
+      "Damaged lettering",
+      "Shorthand",
+      "Joined labels",
+      "Scrambled words",
+      "Drifting readings",
+      "Uneven amplification",
+      "Mirror motion",
+      "Pulse widths"
+    ],
+    "external": [
+      "Meter totals",
+      "Switch bounce",
+      "Race placements",
+      "Striped tape",
+      "Plotter trace",
+      "Seven segment display",
+      "Clock rollover",
+      "Melody fragment",
+      "Vowel omission",
+      "Key displacement",
+      "Rolling captions",
+      "Word endings"
+    ],
+    "variant": "The progress column uses the established selector except where paired evidence for the highest priority family outweighs its exploration bonus. Intervention rounds may choose the same focus as the established selector. Evaluated on new paired seeds after examining the initial benchmark.",
+    "design": "Independent paired seeds. Same data generator, proposal cap, eight rehearsal families and round budgets. Actual proposal counts may differ when a program solves all rehearsal items. Each run reuses one separate exam at all checkpoints. Gains and losses compare the two curricula on identical cases. Only seed pairs are replicated units.",
+    "attempts": {
+      "legacy": 17655,
+      "progress": 18150
+    },
+    "total": {
+      "0": {
+        "practice": {
+          "wins": 0,
+          "ties": 8,
+          "defeats": 0,
+          "n": 1536,
+          "legacy": 72,
+          "progress": 72,
+          "gains": 0,
+          "losses": 0
+        },
+        "external": {
+          "wins": 0,
+          "ties": 8,
+          "defeats": 0,
+          "n": 2304,
+          "legacy": 791,
+          "progress": 791,
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "2": {
+        "practice": {
+          "wins": 0,
+          "ties": 8,
+          "defeats": 0,
+          "n": 1536,
+          "legacy": 669,
+          "progress": 669,
+          "gains": 0,
+          "losses": 0
+        },
+        "external": {
+          "wins": 0,
+          "ties": 8,
+          "defeats": 0,
+          "n": 2304,
+          "legacy": 789,
+          "progress": 789,
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "4": {
+        "practice": {
+          "wins": 0,
+          "ties": 8,
+          "defeats": 0,
+          "n": 1536,
+          "legacy": 1216,
+          "progress": 1216,
+          "gains": 0,
+          "losses": 0
+        },
+        "external": {
+          "wins": 0,
+          "ties": 8,
+          "defeats": 0,
+          "n": 2304,
+          "legacy": 906,
+          "progress": 906,
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "8": {
+        "practice": {
+          "wins": 0,
+          "ties": 8,
+          "defeats": 0,
+          "n": 1536,
+          "legacy": 1502,
+          "progress": 1502,
+          "gains": 0,
+          "losses": 0
+        },
+        "external": {
+          "wins": 0,
+          "ties": 8,
+          "defeats": 0,
+          "n": 2304,
+          "legacy": 898,
+          "progress": 898,
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "12": {
+        "practice": {
+          "wins": 0,
+          "ties": 8,
+          "defeats": 0,
+          "n": 1536,
+          "legacy": 1502,
+          "progress": 1502,
+          "gains": 0,
+          "losses": 0
+        },
+        "external": {
+          "wins": 0,
+          "ties": 8,
+          "defeats": 0,
+          "n": 2304,
+          "legacy": 898,
+          "progress": 898,
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "16": {
+        "practice": {
+          "wins": 0,
+          "ties": 8,
+          "defeats": 0,
+          "n": 1536,
+          "legacy": 1502,
+          "progress": 1502,
+          "gains": 0,
+          "losses": 0
+        },
+        "external": {
+          "wins": 0,
+          "ties": 8,
+          "defeats": 0,
+          "n": 2304,
+          "legacy": 898,
+          "progress": 898,
+          "gains": 0,
+          "losses": 0
+        }
+      }
+    },
+    "pairs": [
+      {
+        "run": 16,
+        "trace": {
+          "legacy": [
+            0,
+            3,
+            2,
+            5,
+            7,
+            1,
+            6,
+            4,
+            0,
+            5,
+            7,
+            1,
+            2,
+            3,
+            6,
+            4
+          ],
+          "progress": [
+            0,
+            3,
+            2,
+            5,
+            7,
+            1,
+            6,
+            7,
+            7,
+            1,
+            4,
+            0,
+            5,
+            3,
+            2,
+            1
+          ]
+        },
+        "attempts": {
+          "legacy": 2475,
+          "progress": 2475
+        },
+        "at": {
+          "0": {
+            "practice": {
+              "n": 192,
+              "legacy": 8,
+              "progress": 8,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 97,
+              "progress": 97,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "2": {
+            "practice": {
+              "n": 192,
+              "legacy": 8,
+              "progress": 8,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 97,
+              "progress": 97,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "4": {
+            "practice": {
+              "n": 192,
+              "legacy": 135,
+              "progress": 135,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 132,
+              "progress": 132,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "8": {
+            "practice": {
+              "n": 192,
+              "legacy": 189,
+              "progress": 189,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 123,
+              "progress": 123,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "12": {
+            "practice": {
+              "n": 192,
+              "legacy": 189,
+              "progress": 189,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 123,
+              "progress": 123,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "16": {
+            "practice": {
+              "n": 192,
+              "legacy": 189,
+              "progress": 189,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 123,
+              "progress": 123,
+              "gains": 0,
+              "losses": 0
+            }
+          }
+        },
+        "interventions": [
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "run": 17,
+        "trace": {
+          "legacy": [
+            0,
+            7,
+            4,
+            6,
+            1,
+            5,
+            2,
+            3,
+            1,
+            0,
+            7,
+            6,
+            4,
+            1,
+            5,
+            2
+          ],
+          "progress": [
+            0,
+            7,
+            4,
+            6,
+            1,
+            5,
+            1,
+            1,
+            1,
+            2,
+            3,
+            6,
+            7,
+            1,
+            5,
+            0
+          ]
+        },
+        "attempts": {
+          "legacy": 1980,
+          "progress": 2145
+        },
+        "at": {
+          "0": {
+            "practice": {
+              "n": 192,
+              "legacy": 12,
+              "progress": 12,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 97,
+              "progress": 97,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "2": {
+            "practice": {
+              "n": 192,
+              "legacy": 108,
+              "progress": 108,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 88,
+              "progress": 88,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "4": {
+            "practice": {
+              "n": 192,
+              "legacy": 155,
+              "progress": 155,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 82,
+              "progress": 82,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "8": {
+            "practice": {
+              "n": 192,
+              "legacy": 189,
+              "progress": 189,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 77,
+              "progress": 77,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "12": {
+            "practice": {
+              "n": 192,
+              "legacy": 189,
+              "progress": 189,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 77,
+              "progress": 77,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "16": {
+            "practice": {
+              "n": 192,
+              "legacy": 189,
+              "progress": 189,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 77,
+              "progress": 77,
+              "gains": 0,
+              "losses": 0
+            }
+          }
+        },
+        "interventions": [
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "run": 18,
+        "trace": {
+          "legacy": [
+            5,
+            6,
+            0,
+            7,
+            1,
+            2,
+            3,
+            4,
+            5,
+            1,
+            2,
+            6,
+            7,
+            3,
+            0,
+            1
+          ],
+          "progress": [
+            5,
+            6,
+            0,
+            7,
+            1,
+            2,
+            3,
+            5,
+            5,
+            5,
+            5,
+            4,
+            1,
+            7,
+            0,
+            3
+          ]
+        },
+        "attempts": {
+          "legacy": 2310,
+          "progress": 2475
+        },
+        "at": {
+          "0": {
+            "practice": {
+              "n": 192,
+              "legacy": 10,
+              "progress": 10,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 95,
+              "progress": 95,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "2": {
+            "practice": {
+              "n": 192,
+              "legacy": 52,
+              "progress": 52,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 70,
+              "progress": 70,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "4": {
+            "practice": {
+              "n": 192,
+              "legacy": 129,
+              "progress": 129,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 98,
+              "progress": 98,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "8": {
+            "practice": {
+              "n": 192,
+              "legacy": 186,
+              "progress": 186,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 107,
+              "progress": 107,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "12": {
+            "practice": {
+              "n": 192,
+              "legacy": 186,
+              "progress": 186,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 107,
+              "progress": 107,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "16": {
+            "practice": {
+              "n": 192,
+              "legacy": 186,
+              "progress": 186,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 107,
+              "progress": 107,
+              "gains": 0,
+              "losses": 0
+            }
+          }
+        },
+        "interventions": [
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "run": 19,
+        "trace": {
+          "legacy": [
+            2,
+            0,
+            6,
+            7,
+            5,
+            1,
+            4,
+            3,
+            6,
+            2,
+            1,
+            5,
+            7,
+            0,
+            4,
+            3
+          ],
+          "progress": [
+            2,
+            0,
+            6,
+            7,
+            5,
+            1,
+            7,
+            7,
+            1,
+            1,
+            4,
+            3,
+            0,
+            2,
+            6,
+            4
+          ]
+        },
+        "attempts": {
+          "legacy": 2145,
+          "progress": 1980
+        },
+        "at": {
+          "0": {
+            "practice": {
+              "n": 192,
+              "legacy": 9,
+              "progress": 9,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 108,
+              "progress": 108,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "2": {
+            "practice": {
+              "n": 192,
+              "legacy": 105,
+              "progress": 105,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 123,
+              "progress": 123,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "4": {
+            "practice": {
+              "n": 192,
+              "legacy": 150,
+              "progress": 150,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 114,
+              "progress": 114,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "8": {
+            "practice": {
+              "n": 192,
+              "legacy": 189,
+              "progress": 189,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 136,
+              "progress": 136,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "12": {
+            "practice": {
+              "n": 192,
+              "legacy": 189,
+              "progress": 189,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 136,
+              "progress": 136,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "16": {
+            "practice": {
+              "n": 192,
+              "legacy": 189,
+              "progress": 189,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 136,
+              "progress": 136,
+              "gains": 0,
+              "losses": 0
+            }
+          }
+        },
+        "interventions": [
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "run": 20,
+        "trace": {
+          "legacy": [
+            1,
+            7,
+            6,
+            5,
+            3,
+            0,
+            4,
+            2,
+            1,
+            7,
+            5,
+            6,
+            1,
+            0,
+            2,
+            3
+          ],
+          "progress": [
+            1,
+            7,
+            6,
+            5,
+            3,
+            0,
+            4,
+            4,
+            2,
+            7,
+            1,
+            6,
+            5,
+            0,
+            2,
+            3
+          ]
+        },
+        "attempts": {
+          "legacy": 2475,
+          "progress": 2310
+        },
+        "at": {
+          "0": {
+            "practice": {
+              "n": 192,
+              "legacy": 7,
+              "progress": 7,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 90,
+              "progress": 90,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "2": {
+            "practice": {
+              "n": 192,
+              "legacy": 55,
+              "progress": 55,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 71,
+              "progress": 71,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "4": {
+            "practice": {
+              "n": 192,
+              "legacy": 155,
+              "progress": 155,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 126,
+              "progress": 126,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "8": {
+            "practice": {
+              "n": 192,
+              "legacy": 185,
+              "progress": 185,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 114,
+              "progress": 114,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "12": {
+            "practice": {
+              "n": 192,
+              "legacy": 185,
+              "progress": 185,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 114,
+              "progress": 114,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "16": {
+            "practice": {
+              "n": 192,
+              "legacy": 185,
+              "progress": 185,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 114,
+              "progress": 114,
+              "gains": 0,
+              "losses": 0
+            }
+          }
+        },
+        "interventions": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "run": 21,
+        "trace": {
+          "legacy": [
+            2,
+            7,
+            5,
+            1,
+            6,
+            3,
+            0,
+            4,
+            2,
+            1,
+            7,
+            5,
+            3,
+            0,
+            4,
+            2
+          ],
+          "progress": [
+            2,
+            7,
+            5,
+            1,
+            6,
+            1,
+            1,
+            1,
+            3,
+            0,
+            4,
+            5,
+            7,
+            2,
+            6,
+            3
+          ]
+        },
+        "attempts": {
+          "legacy": 1980,
+          "progress": 2310
+        },
+        "at": {
+          "0": {
+            "practice": {
+              "n": 192,
+              "legacy": 12,
+              "progress": 12,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 105,
+              "progress": 105,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "2": {
+            "practice": {
+              "n": 192,
+              "legacy": 105,
+              "progress": 105,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 81,
+              "progress": 81,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "4": {
+            "practice": {
+              "n": 192,
+              "legacy": 170,
+              "progress": 170,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 75,
+              "progress": 75,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "8": {
+            "practice": {
+              "n": 192,
+              "legacy": 186,
+              "progress": 186,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 75,
+              "progress": 75,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "12": {
+            "practice": {
+              "n": 192,
+              "legacy": 186,
+              "progress": 186,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 75,
+              "progress": 75,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "16": {
+            "practice": {
+              "n": 192,
+              "legacy": 186,
+              "progress": 186,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 75,
+              "progress": 75,
+              "gains": 0,
+              "losses": 0
+            }
+          }
+        },
+        "interventions": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "run": 22,
+        "trace": {
+          "legacy": [
+            3,
+            5,
+            7,
+            1,
+            6,
+            0,
+            2,
+            4,
+            5,
+            7,
+            1,
+            6,
+            0,
+            3,
+            2,
+            4
+          ],
+          "progress": [
+            3,
+            5,
+            7,
+            1,
+            6,
+            7,
+            7,
+            2,
+            0,
+            4,
+            1,
+            6,
+            5,
+            3,
+            7,
+            4
+          ]
+        },
+        "attempts": {
+          "legacy": 1980,
+          "progress": 1980
+        },
+        "at": {
+          "0": {
+            "practice": {
+              "n": 192,
+              "legacy": 10,
+              "progress": 10,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 99,
+              "progress": 99,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "2": {
+            "practice": {
+              "n": 192,
+              "legacy": 137,
+              "progress": 137,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 143,
+              "progress": 143,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "4": {
+            "practice": {
+              "n": 192,
+              "legacy": 172,
+              "progress": 172,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 131,
+              "progress": 131,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "8": {
+            "practice": {
+              "n": 192,
+              "legacy": 189,
+              "progress": 189,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 131,
+              "progress": 131,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "12": {
+            "practice": {
+              "n": 192,
+              "legacy": 189,
+              "progress": 189,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 131,
+              "progress": 131,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "16": {
+            "practice": {
+              "n": 192,
+              "legacy": 189,
+              "progress": 189,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 131,
+              "progress": 131,
+              "gains": 0,
+              "losses": 0
+            }
+          }
+        },
+        "interventions": [
+          6,
+          7
+        ]
+      },
+      {
+        "run": 23,
+        "trace": {
+          "legacy": [
+            0,
+            4,
+            5,
+            6,
+            7,
+            1,
+            3,
+            2,
+            0,
+            5,
+            4,
+            7,
+            6,
+            1,
+            5,
+            0
+          ],
+          "progress": [
+            0,
+            4,
+            5,
+            6,
+            7,
+            1,
+            7,
+            7,
+            7,
+            1,
+            3,
+            2,
+            0,
+            6,
+            5,
+            4
+          ]
+        },
+        "attempts": {
+          "legacy": 2310,
+          "progress": 2475
+        },
+        "at": {
+          "0": {
+            "practice": {
+              "n": 192,
+              "legacy": 4,
+              "progress": 4,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 100,
+              "progress": 100,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "2": {
+            "practice": {
+              "n": 192,
+              "legacy": 99,
+              "progress": 99,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 116,
+              "progress": 116,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "4": {
+            "practice": {
+              "n": 192,
+              "legacy": 150,
+              "progress": 150,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 148,
+              "progress": 148,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "8": {
+            "practice": {
+              "n": 192,
+              "legacy": 189,
+              "progress": 189,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 135,
+              "progress": 135,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "12": {
+            "practice": {
+              "n": 192,
+              "legacy": 189,
+              "progress": 189,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 135,
+              "progress": 135,
+              "gains": 0,
+              "losses": 0
+            }
+          },
+          "16": {
+            "practice": {
+              "n": 192,
+              "legacy": 189,
+              "progress": 189,
+              "gains": 0,
+              "losses": 0
+            },
+            "external": {
+              "n": 288,
+              "legacy": 135,
+              "progress": 135,
+              "gains": 0,
+              "losses": 0
+            }
+          }
+        },
+        "interventions": [
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,337 @@
+{
+  "scope": "Synthetic controller replay with randomized capability ordering, fresh identifiers, an unseen operation on held-out tasks and scripted outcomes. No live model.",
+  "director": {
+    "shadowOnly": false,
+    "recommendations": 7,
+    "distinctApplied": 1,
+    "measuredContrast": true
+  },
+  "trials": [
+    {
+      "seed": 80415,
+      "events": [
+        {
+          "exposed": 2,
+          "attempts": 40,
+          "depth": 1,
+          "formed": 1
+        },
+        {
+          "exposed": 3,
+          "attempts": 130,
+          "depth": 2,
+          "formed": 2
+        },
+        {
+          "exposed": 4,
+          "attempts": 290,
+          "depth": 3,
+          "formed": 3
+        }
+      ],
+      "trained": {
+        "arms": {
+          "baseline": {
+            "n": 0,
+            "passes": 0
+          },
+          "guided": {
+            "n": 0,
+            "passes": 0
+          },
+          "offspring": {
+            "n": 0,
+            "passes": 0
+          }
+        },
+        "depth": 3,
+        "population": 3,
+        "pending": 0,
+        "formed": 3,
+        "retired": 0,
+        "compared": 42,
+        "tested": 834,
+        "reviews": 3,
+        "observations": 290,
+        "used": 0,
+        "gains": 0
+      },
+      "held": {
+        "n": 80,
+        "selected": 80,
+        "fixed": 20,
+        "prior": 60
+      },
+      "reloaded": true,
+      "afterLosses": 2,
+      "cleared": true
+    },
+    {
+      "seed": 15001,
+      "events": [
+        {
+          "exposed": 2,
+          "attempts": 40,
+          "depth": 1,
+          "formed": 1
+        },
+        {
+          "exposed": 3,
+          "attempts": 130,
+          "depth": 2,
+          "formed": 2
+        },
+        {
+          "exposed": 4,
+          "attempts": 290,
+          "depth": 3,
+          "formed": 3
+        }
+      ],
+      "trained": {
+        "arms": {
+          "baseline": {
+            "n": 0,
+            "passes": 0
+          },
+          "guided": {
+            "n": 0,
+            "passes": 0
+          },
+          "offspring": {
+            "n": 0,
+            "passes": 0
+          }
+        },
+        "depth": 3,
+        "population": 3,
+        "pending": 0,
+        "formed": 3,
+        "retired": 0,
+        "compared": 44,
+        "tested": 832,
+        "reviews": 3,
+        "observations": 290,
+        "used": 0,
+        "gains": 0
+      },
+      "held": {
+        "n": 80,
+        "selected": 80,
+        "fixed": 20,
+        "prior": 60
+      },
+      "reloaded": true,
+      "afterLosses": 2,
+      "cleared": true
+    },
+    {
+      "seed": 20261215,
+      "events": [
+        {
+          "exposed": 2,
+          "attempts": 40,
+          "depth": 1,
+          "formed": 1
+        },
+        {
+          "exposed": 3,
+          "attempts": 130,
+          "depth": 2,
+          "formed": 2
+        },
+        {
+          "exposed": 4,
+          "attempts": 290,
+          "depth": 3,
+          "formed": 3
+        }
+      ],
+      "trained": {
+        "arms": {
+          "baseline": {
+            "n": 0,
+            "passes": 0
+          },
+          "guided": {
+            "n": 0,
+            "passes": 0
+          },
+          "offspring": {
+            "n": 0,
+            "passes": 0
+          }
+        },
+        "depth": 3,
+        "population": 3,
+        "pending": 0,
+        "formed": 3,
+        "retired": 0,
+        "compared": 45,
+        "tested": 840,
+        "reviews": 3,
+        "observations": 290,
+        "used": 0,
+        "gains": 0
+      },
+      "held": {
+        "n": 80,
+        "selected": 80,
+        "fixed": 20,
+        "prior": 60
+      },
+      "reloaded": true,
+      "afterLosses": 2,
+      "cleared": true
+    },
+    {
+      "seed": 482991,
+      "events": [
+        {
+          "exposed": 2,
+          "attempts": 40,
+          "depth": 1,
+          "formed": 1
+        },
+        {
+          "exposed": 3,
+          "attempts": 130,
+          "depth": 2,
+          "formed": 2
+        },
+        {
+          "exposed": 4,
+          "attempts": 290,
+          "depth": 3,
+          "formed": 3
+        }
+      ],
+      "trained": {
+        "arms": {
+          "baseline": {
+            "n": 0,
+            "passes": 0
+          },
+          "guided": {
+            "n": 0,
+            "passes": 0
+          },
+          "offspring": {
+            "n": 0,
+            "passes": 0
+          }
+        },
+        "depth": 3,
+        "population": 3,
+        "pending": 0,
+        "formed": 3,
+        "retired": 0,
+        "compared": 47,
+        "tested": 756,
+        "reviews": 3,
+        "observations": 290,
+        "used": 0,
+        "gains": 0
+      },
+      "held": {
+        "n": 80,
+        "selected": 80,
+        "fixed": 20,
+        "prior": 60
+      },
+      "reloaded": true,
+      "afterLosses": 2,
+      "cleared": true
+    }
+  ],
+  "stress": [
+    {
+      "noise": 0,
+      "runs": 30,
+      "start": 1,
+      "observationsPerRun": 400,
+      "everFormed": 30,
+      "depths": {
+        "3": 30
+      },
+      "held": {
+        "matchedHiddenChoice": 120,
+        "fixed": 30,
+        "n": 120
+      }
+    },
+    {
+      "noise": 0.05,
+      "runs": 30,
+      "start": 1,
+      "observationsPerRun": 400,
+      "everFormed": 30,
+      "depths": {
+        "3": 30
+      },
+      "held": {
+        "matchedHiddenChoice": 120,
+        "fixed": 30,
+        "n": 120
+      }
+    },
+    {
+      "noise": 0.1,
+      "runs": 30,
+      "start": 1,
+      "observationsPerRun": 400,
+      "everFormed": 27,
+      "depths": {
+        "0": 3,
+        "1": 5,
+        "2": 4,
+        "3": 18
+      },
+      "held": {
+        "matchedHiddenChoice": 97,
+        "fixed": 30,
+        "n": 120
+      }
+    },
+    {
+      "noise": 0.2,
+      "runs": 30,
+      "start": 1,
+      "observationsPerRun": 400,
+      "everFormed": 13,
+      "depths": {
+        "0": 17,
+        "1": 9,
+        "2": 4
+      },
+      "held": {
+        "matchedHiddenChoice": 47,
+        "fixed": 30,
+        "n": 120
+      }
+    },
+    {
+      "noise": 0.5,
+      "runs": 30,
+      "start": 1,
+      "observationsPerRun": 400,
+      "everFormed": 0,
+      "depths": {
+        "0": 30
+      },
+      "held": null
+    }
+  ],
+  "independentNull": {
+    "noise": 0.5,
+    "runs": 500,
+    "start": 10001,
+    "observationsPerRun": 400,
+    "everFormed": 2,
+    "depths": {
+      "0": 498,
+      "1": 2
+    },
+    "held": null
+  }
+}

@@ -1,0 +1,24 @@
+const path=require('node:path');
+const {runPython,PYTHON_LIMIT_DESCRIPTION}=require('./coding-sandbox');
+const MAX_FILES=40,MAX_BYTES=8*1024*1024;
+function validateFiles(files){if(!Array.isArray(files)||files.length>MAX_FILES)throw new Error('Sandbox has too many files.');let total=0;const seen=new Set();return files.map(f=>{if(!f||typeof f.name!=='string'||f.name.length>200||f.name.includes('\\')||f.name.startsWith('/')||f.name.split('/').some(p=>!p||p==='.'||p==='..')||typeof f.data!=='string'||!/^[A-Za-z0-9+/]*={0,2}$/.test(f.data))throw new Error('Invalid sandbox file.');const key=f.name.toLowerCase();if(seen.has(key))throw new Error('Duplicate sandbox file.');seen.add(key);const data=Buffer.from(f.data,'base64');if(data.toString('base64')!==f.data)throw new Error('Invalid sandbox file encoding.');total+=data.length;if(total>MAX_BYTES)throw new Error(`Sandbox files exceed the size limit (${Math.round(total/1024)} KB > ${Math.round(MAX_BYTES/(1024*1024))} MB). Use sandbox(action="delete", path=...) to remove unused sandbox files.`);return {name:f.name,data:f.data};});}
+function formatSandboxFailure(exitCode,stderr){
+ const tail=String(stderr||'').trim().slice(0,1000);
+ if(exitCode===137){
+  return `Sandbox failed (137 - SIGKILL). A CPU limit, memory pressure or forced termination can cause this. Limits per run include ${PYTHON_LIMIT_DESCRIPTION}. Try smaller batches.${tail?` Stderr: ${tail}`:''}`;
+ }
+ if(exitCode===124||exitCode===143){
+  return `Sandbox failed (${exitCode} - terminated/timed out). Limits per run include ${PYTHON_LIMIT_DESCRIPTION}. Split the work into smaller batches or optimize inner loops and retry.${tail?` Stderr: ${tail}`:''}`;
+ }
+ return `Sandbox failed (${exitCode}): ${tail}`;
+}
+function buildWorkspaceWrapper(code,safeFiles){
+ const codeB64=Buffer.from(code,'utf8').toString('base64');
+ const fileEntries=safeFiles.map(f=>`[${JSON.stringify(Buffer.from(f.name,'utf8').toString('base64'))},${JSON.stringify(f.data)}]`).join(',');
+ return `import os,sys,json,base64,io,contextlib,traceback\n_code=base64.b64decode(${JSON.stringify(codeB64)}).decode('utf-8')\n_files=[${fileEntries}]\nos.makedirs('/tmp/_pytmp',exist_ok=True)\nos.environ['TMPDIR']=os.environ['TEMP']=os.environ['TMP']='/tmp/_pytmp'\nos.mkdir('/tmp/work')\nos.chdir('/tmp/work')\nfor _nb,_db in _files:\n n=base64.b64decode(_nb).decode('utf-8'); parent=os.path.dirname(n)\n if parent: os.makedirs(parent,exist_ok=True)\n with open(n,'wb') as handle: handle.write(base64.b64decode(_db))\n_tmp_before=set(os.listdir('/tmp'))\nout=io.StringIO(); err=io.StringIO(); status=0\ntry:\n with contextlib.redirect_stdout(out),contextlib.redirect_stderr(err): exec(compile(_code,'<sandbox>','exec'),{'__name__':'__main__'})\nexcept BaseException:\n status=1; traceback.print_exc(file=err)\n_stray_tmp=sorted(x for x in (set(os.listdir('/tmp'))-_tmp_before) if not x.startswith('.') and os.path.isfile(os.path.join('/tmp',x)))\nif _stray_tmp:\n err.write('\\n[Sandbox note] File(s) written to /tmp ('+', '.join(_stray_tmp[:6])+') are outside the chat sandbox working directory and will not be saved. Write to relative paths (e.g. \"'+_stray_tmp[0]+'\") instead of \"/tmp/'+_stray_tmp[0]+'\".\\n')\nfiles=[]; total=0\nfor root,dirs,names in os.walk('/tmp/work',followlinks=False):\n dirs[:]=[d for d in dirs if not os.path.islink(os.path.join(root,d))]\n for n in names:\n  full=os.path.join(root,n)\n  if os.path.islink(full) or not os.path.isfile(full): continue\n  total+=os.path.getsize(full)\n  if total>${MAX_BYTES} or len(files)>=${MAX_FILES}: raise RuntimeError('Sandbox output exceeds file limits')\n  with open(full,'rb') as h: data=base64.b64encode(h.read()).decode('ascii')\n  files.append({'name':os.path.relpath(full,'/tmp/work'),'data':data})\nprint('FIELDWORK_RESULT:'+json.dumps({'status':status,'stdout':out.getvalue()[:32000],'stderr':err.getvalue()[:16000],'files':files}))`;
+}
+async function runWorkspace(code,files,{signal}={}){
+ if(typeof code!=='string'||!code.trim()||code.length>12000)throw new Error('Provide Python code under 12,000 characters.');const safe=validateFiles(files||[]);const wrapper=buildWorkspaceWrapper(code,safe);
+ const result=await runPython(wrapper,{signal,extended:true});if(result.exitCode!==0)throw new Error(formatSandboxFailure(result.exitCode,result.stderr));const line=result.stdout.split('\n').findLast(x=>x.startsWith('FIELDWORK_RESULT:'));if(!line)throw new Error('The sandbox did not return a valid result.');let value;try{value=JSON.parse(line.slice('FIELDWORK_RESULT:'.length));}catch{throw new Error('The sandbox returned an invalid result.');}return {exitCode:value.status===0?0:1,stdout:String(value.stdout||'').slice(0,32000),stderr:String(value.stderr||'').slice(0,16000),files:validateFiles(value.files)};
+}
+module.exports={runWorkspace,validateFiles,formatSandboxFailure,buildWorkspaceWrapper,MAX_FILES,MAX_BYTES};

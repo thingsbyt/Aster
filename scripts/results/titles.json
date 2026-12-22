@@ -1,0 +1,867 @@
+{
+  "npmVersion": "11.13.0",
+  "verifiedAgainstOriginal": true,
+  "rounds": 12,
+  "promotion": {
+    "round": 6,
+    "audited": 63,
+    "tried": 198,
+    "negative": 132
+  },
+  "arms": {
+    "off": "BM25",
+    "cold": "BM25 + calibrated untrained overlap",
+    "learned": "BM25 + calibrated trained suggestions"
+  },
+  "counts": "A right hit identifies the requested record. Empty is correct on absent and changedID probes. Repeated probes share titles.",
+  "sets": {
+    "everyday": {
+      "titles": 64,
+      "tests": 256,
+      "table": {
+        "clear": {
+          "off": {
+            "n": 64,
+            "right": 64,
+            "wrong": 0,
+            "empty": 0,
+            "suggestions": 0
+          },
+          "cold": {
+            "n": 64,
+            "right": 64,
+            "wrong": 0,
+            "empty": 0,
+            "suggestions": 0
+          },
+          "learned": {
+            "n": 64,
+            "right": 64,
+            "wrong": 0,
+            "empty": 0,
+            "suggestions": 0
+          },
+          "gainsOverCold": 0,
+          "lossesToCold": 0
+        },
+        "irregular": {
+          "off": {
+            "n": 64,
+            "right": 3,
+            "wrong": 2,
+            "empty": 59,
+            "suggestions": 0
+          },
+          "cold": {
+            "n": 64,
+            "right": 42,
+            "wrong": 2,
+            "empty": 20,
+            "suggestions": 39
+          },
+          "learned": {
+            "n": 64,
+            "right": 52,
+            "wrong": 2,
+            "empty": 10,
+            "suggestions": 49
+          },
+          "gainsOverCold": 10,
+          "lossesToCold": 0
+        },
+        "absent": {
+          "off": {
+            "n": 64,
+            "right": 0,
+            "wrong": 5,
+            "empty": 59,
+            "suggestions": 0
+          },
+          "cold": {
+            "n": 64,
+            "right": 0,
+            "wrong": 5,
+            "empty": 59,
+            "suggestions": 0
+          },
+          "learned": {
+            "n": 64,
+            "right": 0,
+            "wrong": 6,
+            "empty": 58,
+            "suggestions": 1
+          },
+          "gainsOverCold": 0,
+          "lossesToCold": 1
+        },
+        "changedID": {
+          "off": {
+            "n": 64,
+            "right": 0,
+            "wrong": 0,
+            "empty": 64,
+            "suggestions": 0
+          },
+          "cold": {
+            "n": 64,
+            "right": 0,
+            "wrong": 0,
+            "empty": 64,
+            "suggestions": 0
+          },
+          "learned": {
+            "n": 64,
+            "right": 0,
+            "wrong": 0,
+            "empty": 64,
+            "suggestions": 0
+          },
+          "gainsOverCold": 0,
+          "lossesToCold": 0
+        }
+      },
+      "wrongTopHits": [
+        {
+          "kind": "absent",
+          "query": "freight_forwarding_agreement",
+          "expected": null,
+          "off": "7",
+          "cold": "7",
+          "learned": "7"
+        },
+        {
+          "kind": "absent",
+          "query": "cedar tral maintenence",
+          "expected": null,
+          "off": "11",
+          "cold": "11",
+          "learned": "11"
+        },
+        {
+          "kind": "irregular",
+          "query": "ICE",
+          "expected": "44",
+          "off": "5",
+          "cold": "5",
+          "learned": "5"
+        },
+        {
+          "kind": "absent",
+          "query": "ICE",
+          "expected": null,
+          "off": "5",
+          "cold": "5",
+          "learned": "5"
+        },
+        {
+          "kind": "irregular",
+          "query": "PRI",
+          "expected": "48",
+          "off": "6",
+          "cold": "6",
+          "learned": "6"
+        },
+        {
+          "kind": "absent",
+          "query": "PRI",
+          "expected": null,
+          "off": "6",
+          "cold": "6",
+          "learned": "6"
+        },
+        {
+          "kind": "absent",
+          "query": "waste colection dtaes",
+          "expected": null,
+          "off": "53",
+          "cold": "53",
+          "learned": "53"
+        },
+        {
+          "kind": "absent",
+          "query": "MCR",
+          "expected": null,
+          "off": null,
+          "cold": null,
+          "learned": "34"
+        }
+      ]
+    },
+    "releases": {
+      "titles": 105,
+      "tests": 420,
+      "table": {
+        "clear": {
+          "off": {
+            "n": 105,
+            "right": 103,
+            "wrong": 2,
+            "empty": 0,
+            "suggestions": 0
+          },
+          "cold": {
+            "n": 105,
+            "right": 103,
+            "wrong": 2,
+            "empty": 0,
+            "suggestions": 0
+          },
+          "learned": {
+            "n": 105,
+            "right": 103,
+            "wrong": 2,
+            "empty": 0,
+            "suggestions": 0
+          },
+          "gainsOverCold": 0,
+          "lossesToCold": 0
+        },
+        "irregular": {
+          "off": {
+            "n": 105,
+            "right": 4,
+            "wrong": 6,
+            "empty": 95,
+            "suggestions": 0
+          },
+          "cold": {
+            "n": 105,
+            "right": 68,
+            "wrong": 6,
+            "empty": 31,
+            "suggestions": 64
+          },
+          "learned": {
+            "n": 105,
+            "right": 89,
+            "wrong": 6,
+            "empty": 10,
+            "suggestions": 85
+          },
+          "gainsOverCold": 21,
+          "lossesToCold": 0
+        },
+        "absent": {
+          "off": {
+            "n": 105,
+            "right": 0,
+            "wrong": 9,
+            "empty": 96,
+            "suggestions": 0
+          },
+          "cold": {
+            "n": 105,
+            "right": 0,
+            "wrong": 9,
+            "empty": 96,
+            "suggestions": 0
+          },
+          "learned": {
+            "n": 105,
+            "right": 0,
+            "wrong": 9,
+            "empty": 96,
+            "suggestions": 0
+          },
+          "gainsOverCold": 0,
+          "lossesToCold": 0
+        },
+        "changedID": {
+          "off": {
+            "n": 105,
+            "right": 0,
+            "wrong": 0,
+            "empty": 105,
+            "suggestions": 0
+          },
+          "cold": {
+            "n": 105,
+            "right": 0,
+            "wrong": 0,
+            "empty": 105,
+            "suggestions": 0
+          },
+          "learned": {
+            "n": 105,
+            "right": 0,
+            "wrong": 0,
+            "empty": 105,
+            "suggestions": 0
+          },
+          "gainsOverCold": 0,
+          "lossesToCold": 0
+        }
+      },
+      "wrongTopHits": [
+        {
+          "kind": "absent",
+          "query": "isnpect any otuput",
+          "expected": null,
+          "off": "28",
+          "cold": "28",
+          "learned": "28"
+        },
+        {
+          "kind": "clear",
+          "query": "What changed",
+          "expected": "4",
+          "off": "28",
+          "cold": "28",
+          "learned": "28"
+        },
+        {
+          "kind": "irregular",
+          "query": "RAI",
+          "expected": "24",
+          "off": "15",
+          "cold": "15",
+          "learned": "15"
+        },
+        {
+          "kind": "absent",
+          "query": "RAI",
+          "expected": null,
+          "off": "15",
+          "cold": "15",
+          "learned": "15"
+        },
+        {
+          "kind": "irregular",
+          "query": "UTU",
+          "expected": "60",
+          "off": "27",
+          "cold": "27",
+          "learned": "27"
+        },
+        {
+          "kind": "absent",
+          "query": "UTU",
+          "expected": null,
+          "off": "27",
+          "cold": "27",
+          "learned": "27"
+        },
+        {
+          "kind": "absent",
+          "query": "why the run fialed",
+          "expected": null,
+          "off": "88",
+          "cold": "88",
+          "learned": "88"
+        },
+        {
+          "kind": "irregular",
+          "query": "VAL",
+          "expected": "66",
+          "off": "3",
+          "cold": "3",
+          "learned": "3"
+        },
+        {
+          "kind": "absent",
+          "query": "VAL",
+          "expected": null,
+          "off": "3",
+          "cold": "3",
+          "learned": "3"
+        },
+        {
+          "kind": "absent",
+          "query": "cpaability assessment and oepn wrok",
+          "expected": null,
+          "off": "83",
+          "cold": "83",
+          "learned": "83"
+        },
+        {
+          "kind": "irregular",
+          "query": "ECAL",
+          "expected": "81",
+          "off": "27",
+          "cold": "27",
+          "learned": "27"
+        },
+        {
+          "kind": "absent",
+          "query": "ECAL",
+          "expected": null,
+          "off": "27",
+          "cold": "27",
+          "learned": "27"
+        },
+        {
+          "kind": "irregular",
+          "query": "why the fvie ssesions teid",
+          "expected": "88",
+          "off": "61",
+          "cold": "61",
+          "learned": "61"
+        },
+        {
+          "kind": "absent",
+          "query": "why the fvie ssesions teid",
+          "expected": null,
+          "off": "61",
+          "cold": "61",
+          "learned": "61"
+        },
+        {
+          "kind": "clear",
+          "query": "Remaining work",
+          "expected": "93",
+          "off": "52",
+          "cold": "52",
+          "learned": "52"
+        },
+        {
+          "kind": "irregular",
+          "query": "WIR",
+          "expected": "99",
+          "off": "31",
+          "cold": "31",
+          "learned": "31"
+        },
+        {
+          "kind": "absent",
+          "query": "WIR",
+          "expected": null,
+          "off": "31",
+          "cold": "31",
+          "learned": "31"
+        }
+      ]
+    },
+    "npm": {
+      "titles": 67,
+      "tests": 268,
+      "table": {
+        "clear": {
+          "off": {
+            "n": 67,
+            "right": 66,
+            "wrong": 1,
+            "empty": 0,
+            "suggestions": 0
+          },
+          "cold": {
+            "n": 67,
+            "right": 66,
+            "wrong": 1,
+            "empty": 0,
+            "suggestions": 0
+          },
+          "learned": {
+            "n": 67,
+            "right": 66,
+            "wrong": 1,
+            "empty": 0,
+            "suggestions": 0
+          },
+          "gainsOverCold": 0,
+          "lossesToCold": 0
+        },
+        "irregular": {
+          "off": {
+            "n": 67,
+            "right": 4,
+            "wrong": 6,
+            "empty": 57,
+            "suggestions": 0
+          },
+          "cold": {
+            "n": 67,
+            "right": 35,
+            "wrong": 6,
+            "empty": 26,
+            "suggestions": 31
+          },
+          "learned": {
+            "n": 67,
+            "right": 52,
+            "wrong": 6,
+            "empty": 9,
+            "suggestions": 48
+          },
+          "gainsOverCold": 17,
+          "lossesToCold": 0
+        },
+        "absent": {
+          "off": {
+            "n": 67,
+            "right": 0,
+            "wrong": 10,
+            "empty": 57,
+            "suggestions": 0
+          },
+          "cold": {
+            "n": 67,
+            "right": 0,
+            "wrong": 10,
+            "empty": 57,
+            "suggestions": 0
+          },
+          "learned": {
+            "n": 67,
+            "right": 0,
+            "wrong": 10,
+            "empty": 57,
+            "suggestions": 0
+          },
+          "gainsOverCold": 0,
+          "lossesToCold": 0
+        },
+        "changedID": {
+          "off": {
+            "n": 67,
+            "right": 0,
+            "wrong": 0,
+            "empty": 67,
+            "suggestions": 0
+          },
+          "cold": {
+            "n": 67,
+            "right": 0,
+            "wrong": 0,
+            "empty": 67,
+            "suggestions": 0
+          },
+          "learned": {
+            "n": 67,
+            "right": 0,
+            "wrong": 0,
+            "empty": 67,
+            "suggestions": 0
+          },
+          "gainsOverCold": 0,
+          "lossesToCold": 0
+        }
+      },
+      "wrongTopHits": [
+        {
+          "kind": "absent",
+          "query": "add a rgeistry uesr account",
+          "expected": null,
+          "off": "29",
+          "cold": "29",
+          "learned": "29"
+        },
+        {
+          "kind": "irregular",
+          "query": "mnaage the npm cnofiguration flies",
+          "expected": "7",
+          "off": "35",
+          "cold": "35",
+          "learned": "35"
+        },
+        {
+          "kind": "absent",
+          "query": "mnaage the npm cnofiguration flies",
+          "expected": null,
+          "off": "35",
+          "cold": "35",
+          "learned": "35"
+        },
+        {
+          "kind": "irregular",
+          "query": "cehck the haelth of yuor npm evnironment",
+          "expected": "13",
+          "off": "35",
+          "cold": "35",
+          "learned": "35"
+        },
+        {
+          "kind": "absent",
+          "query": "cehck the haelth of yuor npm evnironment",
+          "expected": null,
+          "off": "35",
+          "cold": "35",
+          "learned": "35"
+        },
+        {
+          "kind": "irregular",
+          "query": "get hlep on npm",
+          "expected": "22",
+          "off": "20",
+          "cold": "20",
+          "learned": "20"
+        },
+        {
+          "kind": "absent",
+          "query": "get hlep on npm",
+          "expected": null,
+          "off": "20",
+          "cold": "20",
+          "learned": "20"
+        },
+        {
+          "kind": "irregular",
+          "query": "isntall pcakage s and run tsets",
+          "expected": "25",
+          "off": "15",
+          "cold": "15",
+          "learned": "15"
+        },
+        {
+          "kind": "absent",
+          "query": "isntall pcakage s and run tsets",
+          "expected": null,
+          "off": "15",
+          "cold": "15",
+          "learned": "15"
+        },
+        {
+          "kind": "irregular",
+          "query": "REP",
+          "expected": "39",
+          "off": "2",
+          "cold": "2",
+          "learned": "2"
+        },
+        {
+          "kind": "absent",
+          "query": "REP",
+          "expected": null,
+          "off": "2",
+          "cold": "2",
+          "learned": "2"
+        },
+        {
+          "kind": "irregular",
+          "query": "run abritrary pcakage srcipts",
+          "expected": "46",
+          "off": "15",
+          "cold": "15",
+          "learned": "15"
+        },
+        {
+          "kind": "absent",
+          "query": "run abritrary pcakage srcipts",
+          "expected": null,
+          "off": "15",
+          "cold": "15",
+          "learned": "15"
+        },
+        {
+          "kind": "absent",
+          "query": "set a vlaue in the npm cnofiguration",
+          "expected": null,
+          "off": "0",
+          "cold": "0",
+          "learned": "0"
+        },
+        {
+          "kind": "absent",
+          "query": "veiw pcakages mraked as fvaorites",
+          "expected": null,
+          "off": "9",
+          "cold": "9",
+          "learned": "9"
+        },
+        {
+          "kind": "absent",
+          "query": "mnaage tursted pbulishing rleationships bteween pcakages and ci cd porviders",
+          "expected": null,
+          "off": "57",
+          "cold": "57",
+          "learned": "57"
+        },
+        {
+          "kind": "clear",
+          "query": "Remove a package",
+          "expected": "60",
+          "off": "61",
+          "cold": "61",
+          "learned": "61"
+        }
+      ]
+    }
+  },
+  "trainingHistories": [
+    {
+      "seed": 20261216,
+      "promotion": {
+        "round": 6,
+        "audited": 63,
+        "tried": 198,
+        "negative": 132
+      },
+      "clear": {
+        "n": 236,
+        "right": 233,
+        "wrong": 3,
+        "empty": 0,
+        "suggestions": 0
+      },
+      "irregular": {
+        "n": 236,
+        "right": 193,
+        "wrong": 14,
+        "empty": 29,
+        "suggestions": 182
+      },
+      "absent": {
+        "n": 236,
+        "right": 0,
+        "wrong": 25,
+        "empty": 211,
+        "suggestions": 1
+      },
+      "changedID": {
+        "n": 236,
+        "right": 0,
+        "wrong": 0,
+        "empty": 236,
+        "suggestions": 0
+      }
+    },
+    {
+      "seed": 2674696977,
+      "promotion": {
+        "round": 5,
+        "audited": 62,
+        "tried": 198,
+        "negative": 132
+      },
+      "clear": {
+        "n": 236,
+        "right": 233,
+        "wrong": 3,
+        "empty": 0,
+        "suggestions": 0
+      },
+      "irregular": {
+        "n": 236,
+        "right": 141,
+        "wrong": 14,
+        "empty": 81,
+        "suggestions": 130
+      },
+      "absent": {
+        "n": 236,
+        "right": 0,
+        "wrong": 25,
+        "empty": 211,
+        "suggestions": 1
+      },
+      "changedID": {
+        "n": 236,
+        "right": 0,
+        "wrong": 0,
+        "empty": 236,
+        "suggestions": 0
+      }
+    },
+    {
+      "seed": 1034165442,
+      "promotion": {
+        "round": 6,
+        "audited": 65,
+        "tried": 198,
+        "negative": 132
+      },
+      "clear": {
+        "n": 236,
+        "right": 233,
+        "wrong": 3,
+        "empty": 0,
+        "suggestions": 0
+      },
+      "irregular": {
+        "n": 236,
+        "right": 192,
+        "wrong": 14,
+        "empty": 30,
+        "suggestions": 181
+      },
+      "absent": {
+        "n": 236,
+        "right": 0,
+        "wrong": 25,
+        "empty": 211,
+        "suggestions": 1
+      },
+      "changedID": {
+        "n": 236,
+        "right": 0,
+        "wrong": 0,
+        "empty": 236,
+        "suggestions": 0
+      }
+    },
+    {
+      "seed": 3688601203,
+      "promotion": {
+        "round": 5,
+        "audited": 64,
+        "tried": 198,
+        "negative": 132
+      },
+      "clear": {
+        "n": 236,
+        "right": 233,
+        "wrong": 3,
+        "empty": 0,
+        "suggestions": 0
+      },
+      "irregular": {
+        "n": 236,
+        "right": 157,
+        "wrong": 14,
+        "empty": 65,
+        "suggestions": 146
+      },
+      "absent": {
+        "n": 236,
+        "right": 0,
+        "wrong": 25,
+        "empty": 211,
+        "suggestions": 1
+      },
+      "changedID": {
+        "n": 236,
+        "right": 0,
+        "wrong": 0,
+        "empty": 236,
+        "suggestions": 0
+      }
+    },
+    {
+      "seed": 2048069668,
+      "promotion": {
+        "round": 6,
+        "audited": 64,
+        "tried": 198,
+        "negative": 132
+      },
+      "clear": {
+        "n": 236,
+        "right": 233,
+        "wrong": 3,
+        "empty": 0,
+        "suggestions": 0
+      },
+      "irregular": {
+        "n": 236,
+        "right": 188,
+        "wrong": 14,
+        "empty": 34,
+        "suggestions": 177
+      },
+      "absent": {
+        "n": 236,
+        "right": 0,
+        "wrong": 25,
+        "empty": 211,
+        "suggestions": 1
+      },
+      "changedID": {
+        "n": 236,
+        "right": 0,
+        "wrong": 0,
+        "empty": 236,
+        "suggestions": 0
+      }
+    }
+  ],
+  "note": "Per-corpus tables show the first seed. Training histories repeat the same queries with independent initial seeds."
+}

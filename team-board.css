@@ -1,0 +1,46 @@
+/* Keep a single, quiet summary in the conversation until opened. */
+aside#sidebar:has(> #team-board:not([hidden])){overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+aside#sidebar:has(> #team-board:not([hidden]))>.messages-stage{min-height:80px}
+#sidebar #team-board{flex:none;margin-top:8px;min-width:0;max-width:100%;overflow:hidden;border:1px solid var(--line);border-radius:11px;background:var(--deep);color:var(--ink);font:12px/1.45 'Segoe UI Variable Text','Segoe UI',sans-serif}
+#team-board [hidden],#team-board[hidden]{display:none!important}
+#team-board summary{cursor:pointer;list-style:none;padding:0;user-select:none;overflow-wrap:anywhere}
+#team-board summary::-webkit-details-marker{display:none}
+#team-board summary:focus-visible{outline:2px solid var(--mint);outline-offset:-2px;border-radius:7px}
+#team-board .tb-header{display:flex;align-items:center;gap:10px;padding:8px 10px;background:linear-gradient(110deg,var(--wash),var(--raised));color:var(--ink)}
+#team-board .tb-title{font-weight:650;color:var(--mint);white-space:nowrap}
+#team-board .tb-phase{color:var(--ink);white-space:nowrap}
+#team-board[data-phase=failed] .tb-phase{color:var(--neg)}
+#team-board[data-phase=verified] .tb-phase{color:var(--mint)}
+#team-board .tb-track{margin-left:auto;display:flex;align-items:center;justify-content:flex-end;gap:3px;min-width:0;max-width:22%;flex:1;overflow:hidden}
+#team-board .tb-track i{flex:0 1 16px;height:5px;border-radius:8px;background:var(--tone,var(--muted))}
+#team-board [data-state=working]{--tone:var(--mint)}
+#team-board [data-state=waiting]{--tone:var(--muted)}
+#team-board [data-state=revising]{--tone:var(--speck)}
+#team-board [data-state=submitted]{--tone:var(--accent)}
+#team-board [data-state=accepted]{--tone:var(--mint)}
+#team-board [data-state=blocked],#team-board [data-state=failed]{--tone:var(--neg)}
+#team-board .tb-track i[data-state=waiting]{opacity:.42}
+#team-board .tb-tally,#team-board .tb-attempt{font:11px/1.35 var(--mono);white-space:nowrap;color:var(--muted)}
+#team-board .tb-header:after,#team-board .tb-brief>summary:before,#team-board .tb-line:before{content:"";width:5px;height:5px;border:solid currentColor;border-width:0 1.3px 1.3px 0;transform:rotate(-45deg);flex:none}
+#team-board[open] .tb-header:after,#team-board details[open]>summary:before,#team-board .tb-role[open] .tb-line:before{transform:rotate(45deg)}
+#team-board .tb-body{max-height:clamp(125px,100vh - 580px,375px);overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;padding:10px;overflow-wrap:anywhere;display:grid;gap:9px}
+#team-board .tb-note{color:var(--muted)}
+#team-board .tb-brief>summary{color:var(--accent);display:flex;gap:8px;align-items:center;font-weight:600}
+#team-board .tb-brief .tb-copy{margin:6px 0 4px;padding:2px 10px;border-left:2px solid var(--accent)}
+#team-board .tb-copy{user-select:text;white-space:pre-wrap}
+#team-board .tb-list{display:grid;gap:5px}
+#team-board .tb-role{background:var(--surface);border:1px solid var(--line);border-radius:8px;min-width:0}
+#team-board .tb-role>summary{padding:8px 10px;display:block}
+#team-board .tb-role>summary:hover{background:var(--raised);border-radius:8px}
+#team-board .tb-line{display:flex;align-items:center;gap:8px;color:var(--muted)}
+#team-board .tb-line b{color:var(--ink);min-width:0;margin-right:auto;font-weight:600}
+#team-board .tb-state{color:var(--tone);display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600}
+#team-board .tb-state:before{content:"";display:inline-block;height:6px;width:6px;border-radius:100%;background:currentColor}
+#team-board [data-state=working] .tb-state:before{box-shadow:0 0 0 3px color-mix(in srgb,currentColor 14%,transparent)}
+#team-board .tb-needs{display:block;padding-left:14px;font-size:11px;color:var(--muted);margin-top:1px}
+#team-board .tb-field{margin:0 12px 10px 24px}
+#team-board .tb-label{font:10px/1.5 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+#team-board .tb-learn{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 9px;color:var(--ink);padding:8px 10px;background:var(--wash);border-radius:8px}
+#team-board .tb-learn b{color:var(--mint)}
+#team-board .tb-learn span{grid-column:2}
+#team-board .tb-memory{color:var(--muted);font-size:11px}

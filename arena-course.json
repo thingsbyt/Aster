@@ -1,0 +1,618 @@
+[
+ {
+  "id": "start",
+  "examples": [
+   "I just downloaded this thing and I have no idea where to begin-what should my very first step be?",
+   "onboarding basics beginner walkthrough orientation tutorial first run",
+   "My chat gives text answers but never uses any tools-what should I check first?"
+  ],
+  "questions": [
+   "I opened the app for the first time and everything looks unfamiliar. Where do I even start typing or clicking?",
+   "What is the recommended way to get familiar with the interface before doing anything else?",
+   "Hey, what's a quick way to test if my model is actually working?",
+   "I want to confirm Aster can verify its own math without needing internet access."
+  ]
+ },
+ {
+  "id": "personal",
+  "examples": [
+   "I want to change the little description that shows up under my name-where do I edit that?",
+   "personalization bio blurb private profile nickname initials",
+   "I accidentally typed my password into the profile note-how do I erase it safely?"
+  ],
+  "questions": [
+   "My account got locked and I can't see my personal info anymore. Something about a key store or sign-in issue.",
+   "Where is the section that stores my own identifying details, and what happens if it can't save them?",
+   "Where do I put my display name so the app greets me properly?",
+   "Is there a spot where I can leave myself a reminder that won't leak into conversations?"
+  ]
+ },
+ {
+  "id": "skill-progress",
+  "examples": [
+   "After finishing some tasks I want to see how well I did-where are those results shown?",
+   "skills evidence outcomes metrics progress trials promoted recovery comparison",
+   "My skill counts look wrong after restarting-I thought they refresh automatically when does that happen?"
+  ],
+  "questions": [
+   "I completed a task but the results panel is completely empty. Is something broken or do I need to wait?",
+   "What dashboard shows whether my performance data was actually recorded, and when does it populate?",
+   "How do I see which tactics have been proven to work in my sessions?",
+   "I want to compare how often a promoted strategy actually gets used versus retired ones."
+  ]
+ },
+ {
+  "id": "copy-run",
+  "examples": [
+   "I need to send someone everything that happened in this conversation as text-how do I grab all of it at once?",
+   "transcript clipboard export copy share log decision thinking checks",
+   "I switched chats before copying-did I lose the agent reports and verification results?"
+  ],
+  "questions": [
+   "When I tried to copy the session I got a message saying 'partial' and I don't understand why some things were left out.",
+   "What does the button that saves the conversation exclude, and are there situations where it refuses to copy anything?",
+   "Can I grab everything from this conversation including tool outputs and decisions?",
+   "My colleague needs the full timeline with draft code and evidence-what's the best way to export it?"
+  ]
+ },
+ {
+  "id": "setup",
+  "examples": [
+   "I have the zip file but I'm not sure what to double-click or run to get the app going on my PC.",
+   "setup install launch npm ci node electron runtime windows bat lnk dependency",
+   "I extracted the ZIP but npm start fails-do I need to install dependencies first somehow?"
+  ],
+  "questions": [
+   "The launcher keeps asking me to run npm ci and nothing opens. I think I might be in the wrong folder.",
+   "What does the startup file actually need from my system, and what should I check if it fails to open?",
+   "What's the quickest path to get Aster running on a fresh machine?",
+   "My inference server is inside WSL on port 8081-how do I point Aster at it correctly?"
+  ]
+ },
+ {
+  "id": "oversight",
+  "examples": [
+   "I noticed two names checking my work automatically-what exactly are they doing during a task?",
+   "director defender supervision verification checklist false claims correction coverage quality review",
+   "A visual route stalled during my task-does Defender actually try a different approach automatically?"
+  ],
+  "questions": [
+   "I'm not sure whether the automatic checks actually caught an error or just passed everything through. How do I see what was reviewed?",
+   "What is the role of the two reviewing agents, and can their findings influence future tasks in the same conversation?",
+   "What's the difference between Observed and Open in those little check rows?",
+   "I want to modify what Aster is working on mid-task without losing the original scope."
+  ]
+ },
+ {
+  "id": "studio",
+  "examples": [
+   "How do I get more options when adjusting my workspace layout?",
+   "advanced controls preferences display",
+   "I used to model in Blender inside Aster but the option vanished-how do I create geometry now?"
+  ],
+  "questions": [
+   "I can't find the toggle to reveal extra settings in my environment panel-where is it hidden?",
+   "What's the way to unlock deeper customization for the working view?",
+   "Can I still spin up a quick 3D scene here or is that gone?",
+   "My old workflow had me rotating meshes in a viewport; what replaced that kind of interactive visual work?"
+  ]
+ },
+ {
+  "id": "passports3d",
+  "examples": [
+   "Where can I look back at what I originally designed and track its assets?",
+   "passport asset record original design",
+   "I need to recover an earlier design iteration but the old asset panel is missing-how do I find it?"
+  ],
+  "questions": [
+   "I need to review the history of a design I submitted earlier but lost the reference-how do I pull it up?",
+   "What feature lets me revisit and manage my own creative submissions?",
+   "Where did my previous asset files go after the editor update?",
+   "My team's original sketches and mockups were stored somewhere; what's the new way to track those records?"
+  ]
+ },
+ {
+  "id": "models",
+  "examples": [
+   "How do I switch which AI model is powering my conversation right now?",
+   "connect model endpoint ollama localhost",
+   "I switched models last week but the name above chat didn't update-what step am I forgetting?"
+  ],
+  "questions": [
+   "My local server isn't showing any available models in the dropdown-what's the workaround to link one manually?",
+   "What steps let me point the app at a different backend for generating responses?",
+   "How do I point Aster at my local Ollama instance running on port 8081?",
+   "My colleague says discovery alone isn't enough to actually switch; what else needs clicking?"
+  ]
+ },
+ {
+  "id": "session",
+  "examples": [
+   "How can I change what this conversation is allowed to access on my computer?",
+   "session permissions sandbox mount folder approval",
+   "I approved Python runs yesterday but today they're asking again-is that expected behavior?"
+  ],
+  "questions": [
+   "A file keeps getting denied when I ask it to read from my project directory-how do I grant the right access level?",
+   "What setting controls whether the assistant can touch specific paths without asking each time?",
+   "Will my file permissions carry over if I close and reopen Aster tomorrow?",
+   "I want the sandbox to auto-save drafts without granting host write access-can those be separate?"
+  ]
+ },
+ {
+  "id": "research",
+  "examples": [
+   "I want to look something up online and keep track of where the info came from.",
+   "research cite evidence browse sources",
+   "The answer looked right but I can't tell which source supported each claim-where do I audit that?"
+  ],
+  "questions": [
+   "A webpage loaded but the key fact I needed wasn't there-how do I log what was missing and try again?",
+   "What tool helps me gather verified information from the web with proper attribution?",
+   "How do I get Aster to cite exact passages when it summarizes a page?",
+   "I need a comparison backed by original text, not just links; what prompt structure works?"
+  ]
+ },
+ {
+  "id": "build",
+  "examples": [
+   "I made something interactive but it's not working-how can I see what's wrong and fix it?",
+   "preview build HTML console test failed",
+   "My counter HTML stopped working after the last edit-how do I test and revert to the working version?"
+  ],
+  "questions": [
+   "My edit didn't seem to take effect in the running version-what should I check before trying again?",
+   "How do I inspect a live output and make targeted corrections to code that's already been drafted?",
+   "What's the difference between a draft preview and an exported file in Aster?",
+   "I want to keep the final revision but also have a copy on my desktop; what's the right sequence?"
+  ]
+ },
+ {
+  "id": "steer",
+  "examples": [
+   "How do I interrupt a task that keeps going when it shouldn't?",
+   "stop cancel pause abort running task",
+   "My task keeps looping on a broken step; how do I halt it without killing my inference server?"
+  ],
+  "questions": [
+   "My agent keeps looping on a direction and won't let me give the next instruction-how do I halt it?",
+   "What control lets you freeze an ongoing process mid-stream?",
+   "Aster is heading the wrong way mid-run - can I redirect it?",
+   "I noticed Aster made some changes I didn't ask for while it was working. Can I pull the emergency brake?"
+  ]
+ },
+ {
+  "id": "export",
+  "examples": [
+   "Where can I get all my finished project outputs into a single downloadable bundle?",
+   "export zip files folder download workspace",
+   "Aster says the task is done, but I'm not sure the deliverable actually works - how do I inspect what was saved?"
+  ],
+  "questions": [
+   "I saved something inside the sandbox but can't find it on my computer-how do I pull it out?",
+   "What feature packages up everything from a chat session so you can keep a copy?",
+   "Where do I grab the files Aster produced so I can share them?",
+   "I want to archive everything from this session on my own drive. What's the cleanest way to pull it out?"
+  ]
+ },
+ {
+  "id": "memory",
+  "examples": [
+   "How do I stop the assistant from always acting in a way I no longer want?",
+   "memory skills working style forget preference dismiss",
+   "Aster keeps suggesting preferences I didn't realize were being saved - where can I see and approve or reject those?"
+  ],
+  "questions": [
+   "Aster keeps applying an old habit even after I changed my mind-where is that stored and how do I remove it?",
+   "What setting governs what the system remembers about me between conversations?",
+   "How do I make Aster remember that I always prefer bullet-point summaries?",
+   "I want to clear something from Aster's working context but keep the original document on disk. Is that possible?"
+  ]
+ },
+ {
+  "id": "wiki",
+  "examples": [
+   "How can I look things up across all the documents and pages I've linked?",
+   "library wiki knowledge base semantic search citations sources",
+   "I added a book but some wiki pages still show gaps - how do I find which sources need more coverage?"
+  ],
+  "questions": [
+   "I linked several pages but searching for a term returns nothing-what's wrong with my retrieval setup?",
+   "What tool indexes everything I've collected so I can find related passages?",
+   "Can I turn one of my books into linked reference pages automatically?",
+   "I'd like Aster to cross-reference what it already knows from different books. Where do I check for conflicts?"
+  ]
+ },
+ {
+  "id": "feeds",
+  "examples": [
+   "How do I keep up with new posts from sites I follow without visiting each one manually?",
+   "rss atom feeds subscriptions refresh publishers",
+   "Aster keeps picking random publishers when I ask for today's headlines - can I set up specific feeds instead?"
+  ],
+  "questions": [
+   "A publisher stopped showing updates-where do I check if their feed is still active?",
+   "What mechanism pulls in fresh content from external sources on a schedule?",
+   "How do I subscribe to a news feed about AI research?",
+   "I want Aster to pull stories from a particular blog each morning. Is there a way to hook that up?"
+  ]
+ },
+ {
+  "id": "voice",
+  "examples": [
+   "Can I speak instead of typing when I want to write something long?",
+   "voice microphone dictation transcription offline",
+   "I tried the voice feature but nothing transcribed - what do I need to install first and how big is it?"
+  ],
+  "questions": [
+   "I press the mic button but nothing records-what system permission might be blocking me?",
+   "What input method converts spoken words into text without me touching a keyboard?",
+   "Can I talk instead of type on my Windows machine?",
+   "I'd rather just speak my thoughts and have them appear as a draft. Does that work without sending anything automatically?"
+  ]
+ },
+ {
+  "id": "context",
+  "examples": [
+   "Why does my conversation keep cutting off before the reply is finished?",
+   "output limit reasoning budget tokens context window latency",
+   "The server says it supports more tokens than I'm seeing - how do I fix that?"
+  ],
+  "questions": [
+   "I'm in a long chat and responses are getting truncated mid-sentence and replies feel sluggish. How do I fix both issues?",
+   "How can I control how much room the assistant uses for its internal processing and visible output?",
+   "Why does my context window keep capping out mid-conversation?",
+   "I want to see how much space my current chat is actually using somewhere."
+  ]
+ },
+ {
+  "id": "interrupt",
+  "examples": [
+   "Can I ask Defender something while it's still running without breaking what it's doing?",
+   "side question interruption continue resume skill test",
+   "My build is running and I need to check status - will asking pause everything?"
+  ],
+  "questions": [
+   "I want to check on a build mid-run but I'm worried that jumping in will cause the task to end early or corrupt the output. Is there a safe way to interject?",
+   "Is there a way to get an answer from Defender without disrupting an ongoing automated task?",
+   "Can I ask Defender a quick question without killing the build in progress?",
+   "Is there a way to test whether interrupting with a question works before going live?"
+  ]
+ },
+ {
+  "id": "self-study",
+  "examples": [
+   "How does Defender decide what to study on its own and how many things can it look at in a day?",
+   "curiosity shelve auto-study self education pause learn observe",
+   "I noticed Defender started comparing approaches on its own - is that normal and can I stop it?"
+  ],
+  "questions": [
+   "I noticed Defender seems to be exploring new comparisons, but when I started another task some of that exploration was lost. Also, sometimes the server doesn't tell me when it's available. What's going on?",
+   "What controls whether Defender teaches itself new things automatically, and what are the limits?",
+   "How does Defender decide what to study on its own without me shelving anything?",
+   "Where do I look to see why Defender picked a certain subject for practice?"
+  ]
+ },
+ {
+  "id": "genesis",
+  "examples": [
+   "How do I set up a structured experiment in Genesis to compare different model outputs side by side?",
+   "genesis pilot holdout speed witness checkpoints trials pair experiment",
+   "I'm trying to resume a previous build in the same chat - does it keep its plan?"
+  ],
+  "questions": [
+   "I ran a Genesis trial but got a flat preview and no timing data for one of the models. I also noticed that when I reset Defender's learning, my Genesis journal disappeared. What happened?",
+   "What is the process for running controlled comparisons between different model versions or configurations?",
+   "What's the minimum number of experiment pairs I need before a pilot can run?",
+   "How do I run the full trial course and save the report before closing?"
+  ]
+ },
+ {
+  "id": "companion",
+  "examples": [
+   "How do I talk to Defender, give it a nickname, and clear its memory without losing everything else?",
+   "talk journal nickname practice pair evidence reminders adaptive",
+   "I want to give Defender a nickname and focus area but I'm not sure where that goes."
+  ],
+  "questions": [
+   "I want to reset what Defender remembers about our conversations but keep the name I gave it. I also need to turn off some automatic behavior so I can guide it manually. Where do I do this?",
+   "What options exist for managing the ongoing dialogue history and personalization settings between me and Defender?",
+   "What data actually gets sent when I use Ask while Defender is idle?",
+   "Where can I check whether one reminder style is winning after enough clean results?"
+  ]
+ },
+ {
+  "id": "lab",
+  "examples": [
+   "Why isn't my strategy trial getting scored even though I had a conversation during the test period?",
+   "strategy lab trials adaptive self improvement promote freeze baseline holdout regression",
+   "I froze my winners but now I want to bypass the trial layer entirely - how?"
+  ],
+  "questions": [
+   "I ran a live trial but it shows no score. I also changed the model and adapter partway through, and now I'm not sure which results belong to which group. How does scoring work?",
+   "What conditions cause a strategy evaluation to be skipped or produce separate result sets?",
+   "What are the exact thresholds needed for a strategy to get promoted?",
+   "Can a thumbs-up alone force a strategy to pass without meeting the stats?"
+  ]
+ },
+ {
+  "id": "arena",
+  "examples": [
+   "How do I keep the results from my last training session with the agent so I can review them later without re-running?",
+   "aster arena offline html recorded trials partner history",
+   "My Habitat replay isn't highlighting the right moment - can I retrain it?"
+  ],
+  "questions": [
+   "I cleared my practice history and now the standalone arena page won't load any past runs - how do I restore or replay them?",
+   "Where can I find the saved episodes from a blind-test session that doesn't update the model itself?",
+   "How do I get Aster to rank events for me in Arena?",
+   "Is there a way to make that flying figure actually do something useful instead of just floating around?"
+  ]
+ },
+ {
+  "id": "habitat",
+  "examples": [
+   "What does it mean when the colors on the live monitoring screen change during a simulation?",
+   "habitat defender observatory energy clarity surprise prediction error pulses",
+   "I dragged the timeline but the scene froze - how do I unfreeze and see recent events again?"
+  ],
+  "questions": [
+   "I'm watching the real-time view and I see unexpected spikes in one of the colored indicators - can someone explain what each value actually represents?",
+   "How do I interpret the animated readouts that show whether the agent is confused or confident right now?",
+   "What do the colored symbols in Habitat mean during playback?",
+   "Can I tell whether a tool result actually meant the task finished or just came back?"
+  ]
+ },
+ {
+  "id": "defender",
+  "examples": [
+   "My defender's progress seems stuck at a certain point - what condition might be blocking it from advancing?",
+   "defender run history stage graduation quarantine passport manual mode",
+   "I opened Defender but the portrait looks weird - is that showing me something useful about sensor weights?"
+  ],
+  "questions": [
+   "A profile that previously completed its growth cycle isn't moving forward again - do I need to override something manually?",
+   "Where can I check why a newborn agent's sensor updates have stopped and whether an ID review is holding it back?",
+   "Where can I see what Defender's different stages actually involve?",
+   "Is there any way to save a snapshot of Defender's history so I can review it later offline?"
+  ]
+ },
+ {
+  "id": "ecology",
+  "examples": [
+   "I see several agents working in parallel on the ecology screen but nothing seems to be happening - is that expected?",
+   "ecology specialists supervisor passports process credential browser learning",
+   "I paused my specialists but now nothing is updating - how do I resume them without losing everything?"
+  ],
+  "questions": [
+   "Each specialist disappears after a short time or finishes its task - how do I rehearse safe examples separately from the main view?",
+   "What happens when multiple attention-recall roles run at once and one of them goes quiet before ninety seconds?",
+   "How do those short-lived specialists in Ecology actually trigger and work?",
+   "Can one of these helper roles give me extra time when a service keeps failing repeatedly?"
+  ]
+ },
+ {
+  "id": "recovery",
+  "examples": [
+   "After several failed attempts, the agent seems to have memorized wrong routes - how do I undo what it learned?",
+   "recovery swarm recall clear learned routes fork controller turchin",
+   "A suggested check didn't fix my problem - does Explore try a different approach after that?"
+  ],
+  "questions": [
+   "The system keeps repeating errors from a previous challenge and won't try a fresh approach - can I reset just the adaptive paths without losing my chat reports?",
+   "Where is the option to erase replication attempts so unfamiliar problems get a clean start?",
+   "What happens when Defender tries to learn from a failed check twice?",
+   "If two buttons on the page look identical, can Aster figure out which one to click without me specifying?"
+  ]
+ },
+ {
+  "id": "inquiry",
+  "examples": [
+   "I'm getting empty results when I try to score a new agent's performance - what conditions must be met first?",
+   "guided inquiry curiosity forecast reversal adaptation baseline effort adoption withdraw",
+   "I'm seeing grey and colored bars in my batch view - what's the difference between them?"
+  ],
+  "questions": [
+   "My scoring keeps returning nothing even after several actions - does the model need a specific mode and a clean host verdict before it will evaluate?",
+   "How many consistent actions of the same task type are required before evolution signals can be measured?",
+   "How does Defender decide whether action three will succeed before I try it?",
+   "Is there a way for learning to kick in earlier when a task is really stubborn?"
+  ]
+ },
+ {
+  "id": "director",
+  "examples": [
+   "How do I see what decisions the automated supervisor made during a recent mission?",
+   "director checks supervision holdouts cooldown observatory decision log export csv",
+   "Our verified result rate dropped after enabling adaptive guidance - where can I pull logs to investigate?"
+  ],
+  "questions": [
+   "I need to audit whether my trap radar actually triggered any alerts, but the security log export only shows raw data-where can I review the director's recorded decisions and their reasoning?",
+   "Where do I find a record of oversight judgments that were deferred or queued during an active session?",
+   "How do I verify whether the Director's optional guidance actually improved outcomes?",
+   "I want to audit what Defender decided about those optional recommendations across recent runs."
+  ]
+ },
+ {
+  "id": "cartridges",
+  "examples": [
+   "Can I move my current work profile to another machine without losing settings?",
+   "cartridges partridge portability transfer",
+   "I reinstalled the app on a new server and lost all my training - is there a way to transfer?"
+  ],
+  "questions": [
+   "I switched to a new laptop and everything reset-how do I carry over my existing setup instead of starting from scratch?",
+   "What option lets me relocate my personal configuration bundle to different hardware?",
+   "Can I move my learned strategies to another machine somehow?",
+   "Is there any exchange mechanism for packaging up what the system has figured out so far?"
+  ]
+ },
+ {
+  "id": "adapters",
+  "examples": [
+   "Is there a way to switch between different fine-tuned model variants mid-session?",
+   "lora routing adapters edition",
+   "I expected per-task adapter switching but everything hits one model - did that feature change?"
+  ],
+  "questions": [
+   "I loaded a custom adapter but the assistant keeps responding with the base model's voice-how do I tell it which variant to use right now?",
+   "Where can I toggle between specialized sub-models that were trained separately?",
+   "Does this version still route different LoRA adapters per task automatically?",
+   "I'm trying to use separate fine-tuned adapters for different jobs on the same port."
+  ]
+ },
+ {
+  "id": "benchmark",
+  "examples": [
+   "How do I see how well the assistant is performing on standard test suites?",
+   "benchmark evaluation scores",
+   "Benchmark results look great but my real task performance is worse - why don't they match?"
+  ],
+  "questions": [
+   "I want to track whether recent changes improved or degraded quality, but I don't know where the performance metrics are displayed.",
+   "Where can I review quantitative results from standardized challenge sets?",
+   "What's the difference between the benchmark scores and what I see on my actual tasks?",
+   "I'm confused because the evaluation dashboard numbers don't reflect what happens in practice."
+  ]
+ },
+ {
+  "id": "practice",
+  "examples": [
+   "What's a way to verify the assistant actually completed a booking task correctly rather than just appearing to?",
+   "test aster real tasks practice exams ticketmaster seats compare sites regression",
+   "I want to run repeatable challenges against different model settings but keep it isolated from production."
+  ],
+  "questions": [
+   "The filtered result showed fewer tickets but I'm not sure if it found available seats or just hid everything-I need to cross-check against the original listings to confirm success.",
+   "How do I validate that a multi-step web interaction produced the right outcome instead of a false positive?",
+   "How do I safely test the system without affecting my live browsing session?",
+   "Where can I try out tasks in a sandboxed way before trusting results on real sites?"
+  ]
+ },
+ {
+  "id": "sites",
+  "examples": [
+   "I want to restrict which websites the assistant is permitted to interact with-how do I set that up?",
+   "sites approvals permissions domains bulk import allow read-only",
+   "I added a domain but Aster still can't fill forms - what mode do I need and how do I change it?"
+  ],
+  "questions": [
+   "A site I added still refuses to fill in forms even though it's saved-do I need to grant additional interaction rights beyond just listing the domain?",
+   "Where do I control whether a webpage can only be viewed or also actively manipulated by the tool?",
+   "What's the right permission level for letting Aster interact with a specific site?",
+   "I want to restrict what one particular host is allowed to do during automated tasks."
+  ]
+ },
+ {
+  "id": "tools",
+  "examples": [
+   "I can see the page load fine but clicking buttons on it does nothing - what should I look at?",
+   "tool calls disabled permissions browse blocked read-only",
+   "I get a text response from the model yet every tool invocation errors out - what's misconfigured?"
+  ],
+  "questions": [
+   "My model responds to messages but refuses every time I ask it to fetch or interact with a website, and I suspect the browsing permission is turned off.",
+   "What do I need to enable so the assistant can actually take actions on external sites instead of just reading text?",
+   "My chat replies fine but tool calls keep failing, why?",
+   "The bot talks to me perfectly but refuses to actually run any of its tools."
+  ]
+ },
+ {
+  "id": "shortcuts",
+  "examples": [
+   "How do I get help without using my mouse when the browser page is capturing all my keystrokes?",
+   "F1 shortcuts keyboard focus sidebar escape tooltips offline",
+   "I'm on a Mac and need to jump straight to Strategy lab without using my mouse."
+  ],
+  "questions": [
+   "I'm trying to use a keyboard shortcut but the web page inside the panel swallows every key press, so I can't even open the help menu.",
+   "What's the quickest way to bring up tips and command reference when nothing I type seems to reach the app itself?",
+   "What keyboard shortcut opens the Models panel quickly?",
+   "How do I read up on privacy settings without accidentally sending a chat message?"
+  ]
+ },
+ {
+  "id": "privacy",
+  "examples": [
+   "How can I stop websites from tracking my activity while I browse?",
+   "browser privacy protection settings",
+   "A third-party widget stopped loading after I updated my privacy settings. Where do I check what was filtered?"
+  ],
+  "questions": [
+   "I noticed a site loading third-party scripts without asking me first and want to block that behavior.",
+   "What options exist for controlling how much data the web client exposes to remote pages?",
+   "How can I see which trackers got blocked on this page?",
+   "I want to audit the cookies a particular site is trying to plant right now."
+  ]
+ },
+ {
+  "id": "secret-protection",
+  "examples": [
+   "Can I see the step-by-step reasoning when the security layer approves or blocks something?",
+   "defender decision log credential watch",
+   "My last message seemed to get silently held after I pasted something with an API key. Why did that happen?"
+  ],
+  "questions": [
+   "I want to observe in real time what happens behind the scenes when my saved login details are being evaluated for safety.",
+   "Is there a way to visualize the internal checks that run before sensitive information is accepted?",
+   "Can you explain how the credential watcher catches sensitive data before it leaves?",
+   "I'm worried about accidentally sharing a password in chat-what safety net exists behind the scenes?"
+  ]
+ },
+ {
+  "id": "mcp",
+  "examples": [
+   "Where do I add or configure third-party plugins that extend what the assistant can do?",
+   "external tools MCP server management",
+   "My remote tool keeps getting data even though I only enabled the local language model."
+  ],
+  "questions": [
+   "I installed a new integration but it isn't showing up in my available actions list-how do I register it properly?",
+   "How can I connect outside services so the chat can call them during a session?",
+   "Can Aster talk to outside tools or is it stuck with just the local model?",
+   "I'm wondering if turning on a faraway helper lets my nearby AI share secrets with it."
+  ]
+ },
+ {
+  "id": "connection",
+  "examples": [
+   "What should I check when my AI model keeps disconnecting mid-conversation?",
+   "active model connection troubleshooting",
+   "Aster keeps failing but I can't tell which part is responsible; any debugging tips?"
+  ],
+  "questions": [
+   "Every time I send a long message the response fails with a timeout and I have to reload the page.",
+   "Is there a diagnostic view that shows whether the language backend is currently reachable and stable?",
+   "Not sure where mine broke - is it discovery, generation, or the actual tool call?",
+   "Something in my setup silently misbehaves and I'm guessing maybe the wrong layer is to blame."
+  ]
+ },
+ {
+  "id": "defender-trace",
+  "examples": [
+   "How do I review what the safety filter did during a specific conversation?",
+   "chat defender inspection run",
+   "My scene export passed once but now shows a new problem. Where can I check what changed in the run?"
+  ],
+  "questions": [
+   "I want to audit whether any of my recent messages were flagged or modified by the moderation layer.",
+   "Can I replay or examine the security evaluations that occurred within a past session?",
+   "How do I see what Defender flagged on my current task?",
+   "Is there somewhere I can peek at whether the checks actually verified how my character moves?"
+  ]
+ },
+ {
+  "id": "verification",
+  "examples": [
+   "Why does a website keep asking me to prove I'm not a robot during a chat session?",
+   "browser chat verification prompt",
+   "The site keeps blocking the verification frame even after I reload. How long can I keep it allowed?"
+  ],
+  "questions": [
+   "A site embedded in my conversation is showing a CAPTCHA and blocking my interaction with it.",
+   "What triggers the human-check challenge when content from an external page appears inside the assistant?",
+   "A captcha popped up mid-task and everything froze. What do I do next?",
+   "I hit a human check page while browsing and don't want to lose my session cookies. How does the unit handle that?"
+  ]
+ }
+]

@@ -1,0 +1,344 @@
+{
+  "npmVersion": "11.13.0",
+  "description": "16 rounds per independent history. Identical title probes repeat across histories. No personal files. Before removes only newly transferred rule suggestions.",
+  "total": {
+    "clear": {
+      "n": 1888,
+      "before": 1864,
+      "after": 1864,
+      "gains": 0,
+      "losses": 0,
+      "extraWrong": 0
+    },
+    "irregular": {
+      "n": 1888,
+      "before": 1473,
+      "after": 1510,
+      "gains": 37,
+      "losses": 0,
+      "extraWrong": 0
+    },
+    "absent": {
+      "n": 1888,
+      "before": 1688,
+      "after": 1688,
+      "gains": 0,
+      "losses": 0,
+      "extraWrong": 0
+    },
+    "changedID": {
+      "n": 1888,
+      "before": 1888,
+      "after": 1888,
+      "gains": 0,
+      "losses": 0,
+      "extraWrong": 0
+    }
+  },
+  "perSeed": [
+    {
+      "seed": 314159,
+      "certified": 1,
+      "counts": {
+        "clear": {
+          "n": 236,
+          "before": 233,
+          "after": 233,
+          "gains": 0,
+          "losses": 0,
+          "extraWrong": 0
+        },
+        "irregular": {
+          "n": 236,
+          "before": 188,
+          "after": 189,
+          "gains": 1,
+          "losses": 0,
+          "extraWrong": 0
+        },
+        "absent": {
+          "n": 236,
+          "before": 211,
+          "after": 211,
+          "gains": 0,
+          "losses": 0,
+          "extraWrong": 0
+        },
+        "changedID": {
+          "n": 236,
+          "before": 236,
+          "after": 236,
+          "gains": 0,
+          "losses": 0,
+          "extraWrong": 0
+        }
+      }
+    },
+    {
+      "seed": 265358,
+      "certified": 1,
+      "counts": {
+        "clear": {
+          "n": 236,
+          "before": 233,
+          "after": 233,
+          "gains": 0,
+          "losses": 0,
+          "extraWrong": 0
+        },
+        "irregular": {
+          "n": 236,
+          "before": 190,
+          "after": 190,
+          "gains": 0,
+          "losses": 0,
+          "extraWrong": 0
+        },
+        "absent": {
+          "n": 236,
+          "before": 211,
+          "after": 211,
+          "gains": 0,
+          "losses": 0,
+          "extraWrong": 0
+        },
+        "changedID": {
+          "n": 236,
+          "before": 236,
+          "after": 236,
+          "gains": 0,
+          "losses": 0,
+          "extraWrong": 0
+        }
+      }
+    },
+    {
+      "seed": 979323,
+      "certified": 0,
+      "counts": {
+        "clear": {
+          "n": 236,
+          "before": 233,
+          "after": 233,
+          "gains": 0,
+          "losses": 0,
+          "extraWrong": 0
+        },
+        "irregular": {
+          "n": 236,
+          "before": 191,
+          "after": 191,
+          "gains": 0,
+          "losses": 0,
+          "extraWrong": 0
+        },
+        "absent": {
+          "n": 236,
+          "before": 211,
+          "after": 211,
+          "gains": 0,
+          "losses": 0,
+          "extraWrong": 0
+        },
+        "changedID": {
+          "n": 236,
+          "before": 236,
+          "after": 236,
+          "gains": 0,
+          "losses": 0,
+          "extraWrong": 0
+        }
+      }
+    },
+    {
+      "seed": 846264,
+      "certified": 1,
+      "counts": {
+        "clear": {
+          "n": 236,
+          "before": 233,
+          "after": 233,
+          "gains": 0,
+          "losses": 0,
+          "extraWrong": 0
+        },
+        "irregular": {
+          "n": 236,
+          "before": 187,
+          "after": 189,
+          "gains": 2,
+          "losses": 0,
+          "extraWrong": 0
+        },
+        "absent": {
+          "n": 236,
+          "before": 211,
+          "after": 211,
+          "gains": 0,
+          "losses": 0,
+          "extraWrong": 0
+        },
+        "changedID": {
+          "n": 236,
+          "before": 236,
+          "after": 236,
+          "gains": 0,
+          "losses": 0,
+          "extraWrong": 0
+        }
+      }
+    },
+    {
+      "seed": 338327,
+      "certified": 0,
+      "counts": {
+        "clear": {
+          "n": 236,
+          "before": 233,
+          "after": 233,
+          "gains": 0,
+          "losses": 0,
+          "extraWrong": 0
+        },
+        "irregular": {
+          "n": 236,
+          "before": 159,
+          "after": 159,
+          "gains": 0,
+          "losses": 0,
+          "extraWrong": 0
+        },
+        "absent": {
+          "n": 236,
+          "before": 211,
+          "after": 211,
+          "gains": 0,
+          "losses": 0,
+          "extraWrong": 0
+        },
+        "changedID": {
+          "n": 236,
+          "before": 236,
+          "after": 236,
+          "gains": 0,
+          "losses": 0,
+          "extraWrong": 0
+        }
+      }
+    },
+    {
+      "seed": 950288,
+      "certified": 1,
+      "counts": {
+        "clear": {
+          "n": 236,
+          "before": 233,
+          "after": 233,
+          "gains": 0,
+          "losses": 0,
+          "extraWrong": 0
+        },
+        "irregular": {
+          "n": 236,
+          "before": 188,
+          "after": 189,
+          "gains": 1,
+          "losses": 0,
+          "extraWrong": 0
+        },
+        "absent": {
+          "n": 236,
+          "before": 211,
+          "after": 211,
+          "gains": 0,
+          "losses": 0,
+          "extraWrong": 0
+        },
+        "changedID": {
+          "n": 236,
+          "before": 236,
+          "after": 236,
+          "gains": 0,
+          "losses": 0,
+          "extraWrong": 0
+        }
+      }
+    },
+    {
+      "seed": 419716,
+      "certified": 2,
+      "counts": {
+        "clear": {
+          "n": 236,
+          "before": 233,
+          "after": 233,
+          "gains": 0,
+          "losses": 0,
+          "extraWrong": 0
+        },
+        "irregular": {
+          "n": 236,
+          "before": 196,
+          "after": 198,
+          "gains": 2,
+          "losses": 0,
+          "extraWrong": 0
+        },
+        "absent": {
+          "n": 236,
+          "before": 211,
+          "after": 211,
+          "gains": 0,
+          "losses": 0,
+          "extraWrong": 0
+        },
+        "changedID": {
+          "n": 236,
+          "before": 236,
+          "after": 236,
+          "gains": 0,
+          "losses": 0,
+          "extraWrong": 0
+        }
+      }
+    },
+    {
+      "seed": 939937,
+      "certified": 1,
+      "counts": {
+        "clear": {
+          "n": 236,
+          "before": 233,
+          "after": 233,
+          "gains": 0,
+          "losses": 0,
+          "extraWrong": 0
+        },
+        "irregular": {
+          "n": 236,
+          "before": 174,
+          "after": 205,
+          "gains": 31,
+          "losses": 0,
+          "extraWrong": 0
+        },
+        "absent": {
+          "n": 236,
+          "before": 211,
+          "after": 211,
+          "gains": 0,
+          "losses": 0,
+          "extraWrong": 0
+        },
+        "changedID": {
+          "n": 236,
+          "before": 236,
+          "after": 236,
+          "gains": 0,
+          "losses": 0,
+          "extraWrong": 0
+        }
+      }
+    }
+  ]
+}

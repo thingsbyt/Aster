@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="OFFLINE_POLICY">
+<title>Pip Observatory | Predictive control</title>
+<style>
+:root{
+ color-scheme:dark;--bg:#070e16;--bg2:#0d1925;--panel:#0c1722;--border:#233444;--line:#2e4254;
+ --text:#f0f6fb;--muted:#a2b7c9;--dim:#8ba1b6;--pip:#6af4d9;--one:#ffb36a;--predict:#b5a7ff;
+ --mono:"Cascadia Code","SFMono-Regular",Consolas,monospace;
+ font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-size:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 24% 5%,#0c202b80,transparent 59%),var(--bg);color:var(--text)}
+button,select,input{color:inherit;font:inherit;min-width:0}
+button,select{border:1px solid var(--line);background:#122230;border-radius:8px;cursor:pointer;min-height:36px;padding:0 13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:560;white-space:nowrap}
+select{padding:0 6px}
+button:hover,select:hover{background:#1c3444;border-color:#608196}
+button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--pip);outline-offset:4px}
+button.primary{background:var(--pip);border-color:var(--pip);color:#042622;font-weight:700}
+button.primary:hover{background:#a2ffec}
+button.icon{width:36px;padding:0;flex-shrink:0}
+svg{display:block;flex:none}
+.ic{width:17px;height:17px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+p,h1,h2,h3,small{margin:0} h2{font-size:17px;line-height:1.3;font-weight:650;letter-spacing:-.03em}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.01em}.muted,small{color:var(--muted)}small{font-size:12px}
+.tiny{font:600 11px var(--mono);color:var(--muted);letter-spacing:.09em;text-transform:uppercase}
+.aqua{color:var(--pip)}.orange{color:var(--one)}.lav{color:var(--predict)}
+.flex{display:flex;align-items:center;gap:10px}.spread{justify-content:space-between}.wrap{flex-wrap:wrap}
+main{width:min(1430px,95%);margin:0 auto;padding:24px 0 14px}
+header{margin-bottom:20px;gap:16px}
+.brand{gap:13px}
+.brand-mark{width:50px;height:50px}
+h1{font-size:clamp(24px,2.35vw,33px);letter-spacing:-.05em;line-height:1.1;font-weight:640}
+.kicker{color:var(--muted);font-size:13px;margin-top:4px}
+.seed{display:flex;align-items:center;border:1px solid var(--line);background:#0a151f;border-radius:8px;padding-left:11px;gap:6px}
+.seed:focus-within{border-color:var(--pip)}
+.seed input{font:14px var(--mono);background:transparent;border:0;padding:6px 0;width:10ch;outline:none}
+.seed input:focus-visible{outline:0;color:var(--pip)}
+.seed button{min-height:34px;border-radius:0 7px 7px 0;border:0;border-left:1px solid var(--line);width:34px}
+.body{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(352px,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:17px;min-width:0;box-shadow:0 12px 28px #0001}
+.replay{display:flex;flex-direction:column;overflow:hidden}
+.topbar{padding:14px 18px;border-bottom:1px solid var(--border);gap:12px}
+#trial{font-size:18px;white-space:nowrap}
+#trialTotal{color:var(--muted);font-size:14px;font-weight:400}
+.pager{gap:6px}.pager button{width:31px;min-height:31px}
+.key{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border:2px solid currentColor;background:currentColor;border-radius:50%;flex-shrink:0}
+.diamond{border-radius:1px;transform:rotate(45deg);background:none;width:9px;height:9px}
+.dash{width:18px;border-bottom:2px dashed currentColor}
+#field{flex:1;position:relative;min-height:clamp(320px,45vh,570px);background:#07131e}
+#field canvas,.chart canvas{position:absolute;width:100%;height:100%;left:0;top:0}
+.badge{border:1px solid var(--border);border-radius:20px;padding:6px 11px;font:12px var(--mono);white-space:nowrap;background:#0a1621e6}
+#distanceTip{position:absolute;bottom:13px;left:16px;right:16px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}
+.transport{padding:14px 18px;border-top:1px solid var(--border);gap:13px}
+#toggle{width:98px;flex:none}
+#time{min-width:56px;text-align:center;color:#c3d7e8}
+#scrub{width:100%;flex:1;min-height:32px;cursor:pointer;accent-color:var(--pip);margin:0}
+#scrub::-webkit-slider-runnable-track{background:#233b4e;height:6px;border-radius:6px}
+#scrub::-webkit-slider-thumb{margin-top:-5px}
+aside{display:flex;flex-direction:column;justify-content:space-between}
+.readout{padding:19px 21px 17px}
+.readout+.readout{border-top:1px solid var(--border)}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:11px 0 4px}
+.big{font:600 27px/1.25 var(--mono);letter-spacing:-.055em}
+.chart{position:relative;display:block;min-height:86px;width:100%}
+#dist{height:clamp(87px,12vh,148px)}
+#sensor{height:clamp(88px,13vh,148px);margin:13px 0 9px}
+.mini{font-size:12px;line-height:1.55;color:var(--muted)}
+#action{font-size:12px;line-height:1.3;color:var(--pip);border:1px solid #265352;background:#112c32;padding:4px 8px;border-radius:6px}
+#representation{margin-top:7px}
+#score{margin-top:16px;padding:17px 20px}
+#score h2{font-size:16px}
+#score p{font-size:13px}
+#matrix{margin:11px 0 0;display:grid;grid-template-columns:155px minmax(0,1fr) 66px;align-items:center;gap:8px}
+.names,.totals,.trialpick{display:grid;grid-template-rows:19px 19px 19px;row-gap:5px;align-items:center}
+.totals{text-align:right;font:600 15px var(--mono)}
+#cells{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px}
+.trialpick{border:1px solid transparent;background:none;padding:4px 3px;font:12px var(--mono);color:var(--muted);border-radius:7px;justify-items:stretch;grid-template-columns:1fr}
+.trialpick span{display:flex;align-items:center;justify-content:center}
+.trialpick[aria-current=true]{background:#1a3441;border-color:#82a2b6;color:#fff}
+.cell{height:19px;border:1px solid;border-radius:4px}
+.winA{background:#44e5bf;color:#0b2c28;border-color:#5de9c5}
+.winB{background:#ffb36a;color:#412910;border-color:#ffb36a}
+.loss{background:repeating-linear-gradient(135deg,#182737,#182737 3px,#1b3040 3px,#1b3040 5px);border-color:#314655;color:#9eb1c4}
+.cell .ic{width:13px;height:13px;stroke-width:2.7}
+footer{margin-top:15px;line-height:1.55}
+footer button{font-size:12px;min-height:30px;background:transparent}
+dialog{width:min(92vw,570px);max-height:85vh;border:1px solid #3b5263;background:#0c1a27;padding:25px;color:var(--text);border-radius:18px}
+dialog::backdrop{background:#030c15ce;backdrop-filter:blur(5px)}
+dialog h2{font-size:24px}dialog h3{font-size:15px;margin:17px 0 5px}
+dialog p{color:#bdd0df;font-size:14px;line-height:1.55}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[hidden]{display:none!important}
+@media(min-width:961px) and (max-height:820px){
+ main{padding-top:15px}header{margin-bottom:13px}.topbar,.transport{padding:10px 16px}
+ .readout{padding:13px 19px}#score{margin-top:12px;padding:12px 17px}
+ #field{min-height:295px}#sensor{height:95px}#dist{height:89px}#matrix{margin-top:5px}footer{margin-top:11px}
+}
+@media(max-width:1080px){
+ header .flex{gap:7px}.body{grid-template-columns:minmax(0,1.65fr) minmax(332px,1fr);gap:12px}
+ .topbar .key{font-size:12px}.topbar,.transport,.readout{padding:14px}.transport{gap:8px}
+}
+@media(max-width:960px){
+ main{max-width:830px;padding-top:16px}header{flex-wrap:wrap;gap:12px!important}
+ .body{display:flex;flex-direction:column}aside{display:grid;grid-template-columns:1fr 1fr}
+ .readout+.readout{border-top:none;border-left:1px solid var(--border)}
+ #field{min-height:clamp(315px,49vw,410px)}
+ #matrix{grid-template-columns:105px minmax(0,1fr) 58px;gap:4px}
+ #cells{gap:0}.trialpick{padding:4px 2px}.names .key{font-size:12px}
+ .totals{font-size:13px}.readout{padding:16px}
+}
+@media(max-width:690px){
+ main{width:94%}.brand-mark{width:41px;height:41px}.kicker{font-size:12px}
+ .seed{padding-left:7px;gap:4px}.seed input{font-size:12px}
+ .settings{width:100%;justify-content:space-between;gap:6px!important}
+ .settings button{font-size:12px;padding:0 9px}
+ .settings .seed button{width:30px;}
+ .settings .tiny{font-size:10px}.settings>.flex{gap:5px}
+ .topbar{flex-wrap:wrap;gap:8px}
+ .topbar .key{font-size:12px}.topbar .flex{gap:7px}
+ #trial{font-size:16px}
+ aside{display:block}.readout+.readout{border-top:1px solid var(--border);border-left:none}
+ .transport{flex-wrap:wrap}#toggle{width:87px}#scrub{order:-1;flex:0 0 100%}.transport{justify-content:space-between;padding-top:4px}
+ #distanceTip{left:9px;right:9px}.badge{font-size:11px}
+ #score{padding:15px 12px}#score .flex{gap:5px}
+ #matrix{grid-template-columns:82px minmax(0,1fr) 44px;gap:2px}
+ #cells{overflow-x:auto;grid-auto-columns:minmax(33px,1fr);scrollbar-width:thin;scrollbar-color:#43617a transparent}
+ .names,.totals{padding-bottom:6px}.names .key{gap:5px;font-size:11px}.names .dot{width:8px;height:8px}.totals{font-size:12px}
+ footer small{font-size:11px}
+}
+@media(max-width:420px){
+ #trialTotal{font-size:12px}.settings .ic{display:none}.settings .seed .ic{display:block}
+ .settings button{padding:0 6px}.settings .seed{flex:1}.settings input{flex:1;width:7ch}
+ .topbar .legends{flex:0 0 100%;gap:16px}.pager button{width:34px}
+ .transport{gap:6px}.transport button.icon{width:31px}
+}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="sr" xmlns="http://www.w3.org/2000/svg">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h3c4 0 6 12 11 12h4m-3-3 3 3-3 3M3 18h3c2 0 3-2 4-4m4-5c1-2 2-3 4-3h3m-3-3 3 3-3 3"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></symbol>
+<symbol id="playmark" viewBox="0 0 24 24"><path d="M6 4 19 12 6 20Z" fill="currentColor"/></symbol>
+<symbol id="pausemark" viewBox="0 0 24 24"><path d="M7 5v14m10-14v14" stroke-width="4"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="forth" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="replay" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+<symbol id="yes" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="no" viewBox="0 0 24 24"><path d="M7 12h10"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+</svg>
+<main>
+<header class="flex spread">
+ <div class="flex brand">
+  <svg class="brand-mark" viewBox="0 0 54 54" fill="none" aria-hidden="true">
+   <circle cx="27" cy="27" r="22" fill="#15303b"/>
+   <ellipse cx="27" cy="27" rx="27" ry="12" transform="rotate(-39 27 27)" stroke="#51ccbc" stroke-width="1.7"/>
+   <path d="M27 7C30 22 32 24 47 27C32 30 30 32 27 47C24 32 22 30 7 27C22 24 24 22 27 7" fill="#7df7db"/>
+   <circle cx="43" cy="12" r="3" fill="#ffb36a"/>
+  </svg>
+  <div><h1>Pip Observatory</h1><p class="kicker">Predictive control in a simulated world</p></div>
+ </div>
+ <div class="flex settings">
+  <div class="seed"><label class="tiny" for="seed">Seed</label><input id="seed" value="100" type="text" maxlength="10" inputmode="numeric" pattern="[0-9]{1,10}" required>
+  <button class="icon" id="load" aria-label="Run seed" title="Run this seed"><svg class="ic"><use href="#arrow"/></svg></button></div>
+  <button id="new"><svg class="ic"><use href="#shuffle"/></svg>New world</button>
+  <button id="method"><svg class="ic"><use href="#help"/></svg>Method</button>
+ </div>
+</header>
+<div class="body">
+ <section class="card replay" aria-label="Trajectory replay">
+  <div class="topbar flex spread">
+   <div class="flex">
+    <div class="pager flex">
+     <button class="icon" id="prev" title="Previous trial" aria-label="Previous trial"><svg class="ic"><use href="#back"/></svg></button>
+     <button class="icon" id="next" title="Next trial" aria-label="Next trial"><svg class="ic"><use href="#forth"/></svg></button>
+    </div>
+    <h2><span id="trial">Trial 01</span><span id="trialTotal"></span></h2>
+   </div>
+   <div class="flex legends"><span class="key aqua"><i class="dot"></i><span id="planName">Pip</span></span><span class="key orange"><i class="dot diamond"></i>One step</span></div>
+  </div>
+  <div id="field">
+   <canvas id="scene" role="img" aria-label="Trajectory replay"></canvas>
+   <div id="distanceTip"><span id="planResult" class="badge aqua"></span><span id="baseResult" class="badge orange"></span></div>
+  </div>
+  <div class="transport flex">
+   <button id="toggle" class="primary"><svg class="ic"><use id="modeIcon" href="#playmark"/></svg><span id="playLabel">Play</span></button>
+   <button id="reset" class="icon" title="Replay from start" aria-label="Replay from start"><svg class="ic"><use href="#replay"/></svg></button>
+   <input type="range" id="scrub" min="0" max="14" value="0" step="1" aria-label="Move number">
+   <output id="time" class="mono" for="scrub">0 / 14</output>
+   <select id="rate" aria-label="Playback speed"><option value=".5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option><option value="4">4x</option></select>
+  </div>
+ </section>
+ <aside class="card" aria-label="Pip's internal measurements">
+  <section class="readout">
+   <div class="flex spread"><h2>Distance to goal</h2><span class="mono" id="action"></span></div>
+   <div class="metrics">
+    <div><span class="key aqua"><i class="dot"></i>Observed</span><div class="big" id="observed"></div></div>
+    <div><span class="key lav"><i class="dash"></i>Predicted</span><div class="big" id="predicted"></div></div>
+   </div>
+   <div class="chart" id="dist"><canvas id="graph" role="img" aria-label="Observed and predicted distance after each move"></canvas></div>
+   <p class="mini">Measured in Pip's learned coordinates. Lower is closer.</p>
+  </section>
+  <section class="readout">
+   <div class="flex spread"><h2>Sensor stream</h2><div class="key"><span class="aqua">+</span><span class="muted">/</span><span class="lav">-</span></div></div>
+   <div class="chart" id="sensor"><canvas id="matrixMap" role="img" aria-label="Raw sensor readings by channel and move"></canvas></div>
+   <p class="mini" id="representation"></p>
+  </section>
+ </aside>
+</div>
+<section class="card" id="score" aria-label="Paired trial results">
+ <div class="flex spread wrap">
+  <h2 id="headline">Paired trials</h2>
+  <p class="muted" id="scoreline"></p>
+ </div>
+ <div id="matrix">
+  <div class="names"><span class="tiny">Trial</span><span class="key aqua"><i class="dot"></i>Pip</span><span class="key orange"><i class="dot diamond"></i>One step</span></div>
+  <div id="cells"></div>
+  <div class="totals"><span class="tiny">Hits</span><span id="wins" class="aqua"></span><span id="winsBase" class="orange"></span></div>
+ </div>
+</section>
+<footer class="flex spread wrap">
+ <small>Choose a trial to replay. Each pair starts together and has 14 moves to reach the goal and slow down.</small>
+ <button id="save"><svg class="ic"><use href="#download"/></svg>Save results</button>
+</footer>
+<p id="announcement" class="sr" aria-live="polite"></p>
+</main>
+<dialog id="info">
+ <div class="flex spread"><h2>How the test works</h2><button id="close">Close</button></div>
+ <h3>Start with unfamiliar sensors</h3>
+ <p id="description"></p>
+ <h3>Compare two decisions</h3>
+ <p id="horizon"></p>
+ <h3>Read the instruments</h3>
+ <p>The map shows the simulator's hidden positions. Pip only gets sensor readings. A hit requires distance and speed to both fall to 0.65 or less within 14 moves. Faint paths show the full replay. Dashes in the trial table mark misses.</p>
+ <p>Distance curves compare the predicted and observed gap after each action. Rows in the heat map are raw channels. Brighter cells have greater magnitude, scaled across this trial. Both charts follow Pip's path.</p>
+ <h3>Check the model</h3>
+ <p id="modelCheck"></p>
+ <h3>Repeat the experiment</h3>
+ <p>Enter a seed to run the same setup. New world fits a fresh model locally. This lab uses no profile or network and makes no changes to Aster. Results describe this simulation only.</p>
+</dialog>
+<script>/* PREDICTOR_SOURCE */</script>
+<script>
+'use strict';
+(function(){
+
+ const $=id=>document.getElementById(id),put=(id,text)=>$(id).textContent=text;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)'),mint='#6af4d9',amber='#ffb36a',purple='#b5a7ff';
+ let result,seed,tid=0,frame=0,playing=false,clock=0,handle=0,last=-1;
+ const trial=()=>result.trials[tid],steps=()=>Math.max(trial().planned.length,trial().greedy.length);
+ const pad=n=>String(n).padStart(2,'0');
+ function painter(id){
+  const canvas=$(id),w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1);
+  const cw=Math.max(1,Math.round(w*dpr)),ch=Math.max(1,Math.round(h*dpr));
+  if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;}
+  const c=canvas.getContext('2d');
+  c.setTransform(cw/(w||1),0,0,ch/(h||1),0,0);
+  c.clearRect(0,0,w,h);
+  c.font='12px Consolas, monospace';c.lineJoin=c.lineCap='round';
+  return {c,w,h};
+ }
+ function circle(c,x,y,r,fill,stroke,width=1){
+  c.beginPath();c.arc(x,y,r,0,Math.PI*2);
+  if(fill){c.fillStyle=fill;c.fill();}
+  if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke();}
+ }
+ function line(c,points,color,width=1,dash=[]){
+  c.beginPath();c.setLineDash(dash);
+  points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));
+  c.lineWidth=width;c.strokeStyle=color;c.stroke();c.setLineDash([]);
+ }
+ function aura(c,x,y,r,color){
+  const g=c.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0,color);g.addColorStop(1,'transparent');
+  c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);
+ }
+ function position(path,t){
+  const i=Math.min(path.length-1,Math.floor(t)),j=Math.min(path.length-1,i+1);
+  return path[i].map((p,k)=>p+(path[j][k]-p)*(t-i));
+ }
+ function drawWorld(time){
+  const {c,w,h}=painter('scene'),t=trial();
+  const [sx,sy]=t.start,[gx,gy]=t.goal;
+  // Rotate the view to fit the journey on a wide screen. Each completed
+  // sample is exact. Interpolation only animates travel between samples.
+  const a=-Math.atan2(gy-sy,gx-sx)+(w>430?.25:.52),ca=Math.cos(a),sa=Math.sin(a);
+  const turn=([x,y])=>[x*ca-y*sa,-(x*sa+y*ca)];
+  const rows=[t.start,...t.planned.map(p=>[p.x,p.y]),...t.greedy.map(p=>[p.x,p.y])].map(turn);
+  const [goalX,goalY]=turn(t.goal);
+  const X=rows.map(p=>p[0]).concat(goalX-.65,goalX+.65),Y=rows.map(p=>p[1]).concat(goalY-.65,goalY+.65);
+  const left=Math.min(...X),top=Math.min(...Y),right=Math.max(...X),bottom=Math.max(...Y),margin=w>440?65:36;
+  const scale=Math.max(.1,Math.min((w-margin*2)/(right-left),(h-141)/(bottom-top)));
+  const map=([x,y])=>[(x-(right+left)/2)*scale+w/2,(y-(top+bottom)/2)*scale+h/2-17];
+  const [x,y]=map([goalX,goalY]),r=scale*.65,[ox,oy]=map(rows[0]);
+  const path=series=>[[ox,oy],...series.map(p=>map(turn([p.x,p.y])))];
+  const greedy=path(t.greedy),planned=path(t.planned);
+  const grid=scale*Math.pow(2,Math.round(Math.log2(44/scale)));
+  aura(c,x,y,Math.max(h*1.05,w*.45),'#0c4c5c91');
+  for(let i=x%grid;i<w;i+=grid)line(c,[[i,0],[i,h]],'#52748e24');
+  for(let j=y%grid;j<h;j+=grid)line(c,[[0,j],[w,j]],'#52748e24');
+  c.fillStyle='#8eaec446';
+  for(let i=x%grid;i<w;i+=grid)for(let j=y%grid;j<h;j+=grid)c.fillRect(i-1,j-1,2,2);
+  for(let i=1;i<9;i++)circle(c,x,y,r+i*grid*1.24,null,'#61abbb20');
+  const ring=Math.max(14,r);
+  aura(c,x,y,ring*2.2,'#85d0fd42');
+  circle(c,x,y,r,'#b1e3ff10','#ecfaffb0',1.4);
+  c.setLineDash([3,5]);circle(c,x,y,ring+6,null,'#deefff90',1);c.setLineDash([]);
+  for(let i=0;i<4;i++){
+   const polar=m=>[x+Math.cos(i*Math.PI/2)*m,y+Math.sin(i*Math.PI/2)*m];
+   line(c,[polar(ring-4),polar(ring+11)],'#e9f8ffae',1.6);
+  }
+  circle(c,x,y,4,'#f2fcff');
+  circle(c,ox,oy,9,'#10202e','#9bb0bf',1.5);
+  c.textAlign='center';c.font='600 12px Consolas, monospace';c.fillStyle='#dcecf7';
+  c.fillText('START',ox,oy+33);c.fillText('GOAL',x,y-ring-20);
+  const base=position(greedy,time),pip=position(planned,time);
+  for(const [points,color,isPip,here] of [[greedy,amber,false,base],[planned,mint,true,pip]]){
+   const end=Math.min(points.length-1,Math.floor(time));
+   const past=points.slice(0,end+1).concat([here]);
+   line(c,points,color+'62',1.6,isPip?[]:[5,5]);
+   for(const [px,py] of points.slice(end+1))circle(c,px,py,2.5,color+'74');
+   c.save();c.shadowBlur=isPip?10:4;c.shadowColor=color;
+   line(c,past,color,isPip?2.7:2,isPip?[]:[5,5]);c.restore();
+   for(const [px,py] of past.slice(1,-1))circle(c,px,py,3,'#0a1923',color,1.8);
+  }
+  if(time>0){
+   aura(c,...base,28,'#ffb36a75');c.save();c.translate(...base);c.rotate(Math.PI/4);
+   c.lineWidth=2.2;c.strokeStyle=amber;c.fillStyle='#673a28';c.fillRect(-6,-6,12,12);c.strokeRect(-6,-6,12,12);c.restore();
+  }
+  const [px,py]=pip;
+  aura(c,px,py,52,'#17ffdd8a');
+  circle(c,px,py,19,null,mint+'65',1);
+  circle(c,px,py,12,'#062832',mint,2.6);
+  for(const off of [-4,4])line(c,[[px+off,py-2],[px+off,py+2]],mint,3);
+  if(Math.hypot(base[0]-px,base[1]-py)<7&&time>0){
+   line(c,[[px,py-20],[px+20,py],[px,py+20],[px-20,py],[px,py-20]],amber,1.5,[3,4]);
+  }
+ }
+ function drawGraph(n){
+  const {c,w,h}=painter('graph'),pts=trial().planned;
+  const ymax=Math.max(1,...pts.flatMap(p=>[p.distance,p.prediction]))*1.03;
+  const dx=i=>8+(w-16)*i/Math.max(1,pts.length-1),dy=d=>h-21-d/ymax*(h-30);
+  c.textAlign='center';c.fillStyle='#91a6ba';c.font='11px Consolas, monospace';
+  for(const d of [0,ymax/2,ymax])line(c,[[6,dy(d)],[w-6,dy(d)]],'#263c4d');
+  pts.forEach((p,i)=>c.fillText(p.step,dx(i),h-5));
+  for(const [field,color] of [['distance',mint],['prediction',purple]]){
+   const ps=pts.map((v,i)=>[dx(i),dy(v[field])]),dash=field==='prediction'?[4,6]:[];
+   line(c,ps,color+'60',2,dash);line(c,ps.slice(0,n),color,field==='prediction'?2.4:2.8,dash);
+   for(const [i,[x,y]] of ps.entries())circle(c,x,y,field==='prediction'?2.1:3.7,i<n?color:color+'82');
+  }
+  if(n>0){const x=dx(n-1),y=dy(pts[n-1].distance);
+   line(c,[[x,4],[x,h-18]],'#ffffff72',1,[2,4]);circle(c,x,y,5,null,'white',1.3);}
+ }
+ function drawSensors(n){
+  const {c,w,h}=painter('matrixMap'),rows=trial().planned;
+  const dx=w/rows.length,dy=h/result.sensors;
+  const max=Math.max(.01,...rows.flatMap(p=>p.signals.map(Math.abs)));
+  rows.forEach((p,i)=>p.signals.forEach((v,k)=>{
+   const fade=i<n?1:.38;
+   const alpha=(.10+.9*Math.sqrt(Math.abs(v)/max))*fade;
+   c.fillStyle=(v>=0?mint:purple)+Math.round(255*alpha).toString(16).padStart(2,'0');
+   c.beginPath();c.roundRect(i*dx+1,k*dy+1,dx-2,dy-2,2);c.fill();
+  }));
+  if(n>0){c.strokeStyle='#edfafa';c.lineWidth=1.5;c.beginPath();c.roundRect((n-1)*dx+.8,1,dx-1.6,h-2,3);c.stroke();}
+ }
+ function updateText(step){
+  const t=trial(),n=Math.min(step,t.planned.length),p=t.planned[n-1];
+  put('action',p?'Action '+p.action:'Start');
+  put('observed',p?p.distance.toFixed(3):'--');put('predicted',p?p.prediction.toFixed(3):'--');
+  put('time',pad(step)+' / '+pad(steps()));$('scrub').value=step;
+  $('scrub').setAttribute('aria-valuetext','Move '+step+' of '+steps());
+  const stage=(success,count)=>step<count?'moving':success?'hit in '+count:'missed';
+  put('planResult','Pip '+(step?stage(t.success,t.planned.length):'ready'));
+  put('baseResult','One step '+(step?stage(t.greedySuccess,t.greedy.length):'ready'));
+  $('scene').setAttribute('aria-label','Trial '+(tid+1)+', move '+step+'. '+$('planResult').textContent+'. '+$('baseResult').textContent+'.');
+  $('matrixMap').setAttribute('aria-label',p?'Channel values on move '+n+' are '+p.signals.map(x=>x.toFixed(2)).join(', '):'Sensor readings begin after the first move.');
+  drawGraph(n);drawSensors(n);
+ }
+ function render(force=false){
+  const step=Math.floor(frame);
+  drawWorld(reduced.matches?step:frame);
+  if(step!==last||force){last=step;updateText(step);}
+ }
+ function play(on){
+  playing=on;
+  put('playLabel',on?'Pause':frame>=steps()?'Replay':'Play');
+  $('modeIcon').setAttribute('href','#'+(on?'pausemark':frame>=steps()?'replay':'playmark'));
+  cancelAnimationFrame(handle);
+  if(on){clock=performance.now();handle=requestAnimationFrame(tick);}
+ }
+ function tick(now){
+  if(!playing)return;
+  const dt=Math.max(0,Math.min(now-clock,100));clock=now;
+  frame=Math.min(steps(),frame+dt*Number($('rate').value)/690);
+  if(!reduced.matches||Math.floor(frame)!==last)render();
+  if(frame>=steps()){play(false);put('announcement',$('scene').getAttribute('aria-label'));return;}
+  handle=requestAnimationFrame(tick);
+ }
+ function seek(to){
+  frame=Math.min(steps(),Math.max(0,to));play(false);render(true);
+ }
+ function toggle(){if(!playing&&frame===steps())seek(0);play(!playing);}
+ function select(i,run=true){
+  tid=(i+result.episodes)%result.episodes;
+  put('trial','Trial '+pad(tid+1));put('trialTotal',' / '+result.episodes);
+  $('scrub').max=steps();
+  Array.from($('cells').children).forEach((el,j)=>el.setAttribute('aria-current',j===tid?'true':'false'));
+  const active=$('cells').children[tid],parent=$('cells');
+  if(parent.scrollWidth>parent.clientWidth){
+   const d=active.getBoundingClientRect().left-parent.getBoundingClientRect().left;
+   parent.scrollLeft+=d+active.offsetWidth/2-parent.clientWidth/2;
+  }
+  seek(run&&!reduced.matches?0:steps());
+  put('announcement',active.getAttribute('aria-label'));
+  if(run&&!reduced.matches)play(true);
+ }
+ function generate(value){
+  if(result)play(false);seed=value;
+  result=PipPrediction.experiment(seed);
+  const r=result,h=r.horizon;
+  $('seed').value=seed;
+  put('planName','Pip / '+h+' ahead');
+  put('headline',r.episodes+' paired trials');
+  put('scoreline',r.solved===r.baseline?'Both planners reached the goal equally often.':'Pip '+(r.solved>r.baseline?'gained ':'lost ')+Math.abs(r.solved-r.baseline)+' hits against one-step planning.');
+  put('wins',r.solved+'/'+r.episodes);put('winsBase',r.baseline+'/'+r.episodes);
+  put('representation',r.sensors+' raw channels become '+r.active+' learned coordinates. Each column records one move.');
+  put('description','Pip fits a predictor from 160 simulated transitions with five possible actions. It learns '+r.active+' coordinates from '+r.sensors+' mixed sensor channels.');
+  put('horizon','Pip tries planning one to four moves ahead on six separate practice trials. The scores in that order were '+r.checks.join(', ')+'. Pip selects the shortest winning horizon, '+h+' here. The comparison uses the same model with one move of lookahead. Both planners reconsider after every move.');
+  put('modelCheck','On 64 fresh transitions, the root mean square error per learned coordinate was '+r.error.toFixed(4)+' when the model knew the action and '+r.blindError.toFixed(4)+' with the action hidden.');
+  const cells=$('cells');cells.replaceChildren();
+  for(const [i,t] of r.trials.entries()){
+   const b=document.createElement('button');b.className='trialpick';
+   const label='Trial '+(i+1)+'. Pip '+(t.success?'hit':'missed')+'. One step '+(t.greedySuccess?'hit':'missed')+'.';
+   b.setAttribute('aria-label',label);b.title=label;
+   const num=document.createElement('span');num.textContent=pad(i+1);b.append(num);
+   for(const [win,cls] of [[t.success,'winA'],[t.greedySuccess,'winB']]){
+    const cell=document.createElement('span');cell.className='cell '+(win?cls:'loss');
+    cell.innerHTML='<svg class="ic" aria-hidden="true"><use href="#'+(win?'yes':'no')+'"/></svg>';
+    b.append(cell);
+   }
+   b.onclick=()=>select(i);cells.append(b);
+  }
+  select(0);
+ }
+ $('toggle').onclick=toggle;
+ $('reset').onclick=()=>{seek(0);play(true);};
+ $('prev').onclick=()=>select(tid-1);$('next').onclick=()=>select(tid+1);
+ $('scrub').oninput=()=>seek(Number($('scrub').value));
+ $('method').onclick=()=>{play(false);$('info').showModal();};
+ $('close').onclick=()=>$('info').close();
+ $('new').onclick=()=>{let n;do{n=crypto.getRandomValues(new Uint32Array(1))[0];}while(!n||n===seed);generate(n);};
+ $('load').onclick=()=>{
+  const field=$('seed'),n=Number(field.value);
+  field.setCustomValidity(Number.isInteger(n)&&n>=1&&n<=4294967295?'':'Enter an integer from 1 to 4294967295.');
+  if(field.reportValidity())generate(n);
+ };
+ $('seed').oninput=()=>$('seed').setCustomValidity('');
+ $('seed').onkeydown=e=>{if(e.key==='Enter')$('load').click();};
+ $('save').onclick=()=>{
+  const blob=new Blob([JSON.stringify({seed,...result},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Pip_seed_'+seed+'.json';
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ };
+ document.addEventListener('keydown',e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey||$('info').open||e.target.matches('button,input,select'))return;
+  if(e.key===' '){e.preventDefault();toggle();}
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();seek(Math.floor(frame)+(e.key==='ArrowRight'?1:-1));}
+ });
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)play(false);});
+ reduced.addEventListener('change',()=>{if(reduced.matches)play(false);});
+ generate(100);
+ const resize=new ResizeObserver(()=>render(true));
+ for(const id of ['field','dist','sensor'])resize.observe($(id));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm');const {makeInspector,binding}=require('../pointer-inspection');
+function fixture(){
+  const rect={left:20,right:240,top:20,bottom:40,width:220,height:20},s={writingMode:'horizontal-tb',direction:'ltr',transform:'none',scale:'none',translate:'none',rotate:'none',appearance:'auto'};
+  const mk=()=>{const attrs={type:'range',min:'0',max:'10',step:'.5',value:'1'},label={innerText:'Volume'};
+    return {attrs,id:'',innerText:'',tagName:'INPUT',localName:'input',type:'range',min:'0',max:'10',step:'.5',get valueAsNumber(){return this.current;},set value(v){throw Error('Page value mutation is forbidden.');},current:1,labels:[label],form:null,shadowRoot:null,parentElement:null,getBoundingClientRect:()=>({...rect}),hasAttribute:k=>k in attrs,getAttribute:k=>attrs[k]??null,closest(q){return q==='form'||q.startsWith('[inert]')?null:this;},matches:()=>false};};
+  const f={el:mk(),mk,rect,s},loc={origin:'https://example.test',href:'https://example.test/a'};
+  const ctx=vm.createContext({document:{elementFromPoint:()=>f.el,getElementById:()=>({innerText:'Security: credit card'})},location:loc,performance:{timeOrigin:100},window:{visualViewport:{scale:1,offsetLeft:0,offsetTop:0}},getComputedStyle:()=>s});
+  ctx.document.defaultView={getComputedStyle:()=>s};
+  const target={executeJavaScriptInIsolatedWorld:async(id,scripts)=>{assert.ok(id>999);const out=vm.runInContext(scripts[0].code,ctx);return JSON.parse(JSON.stringify(out));}};
+  return Object.assign(f,{ctx,read:makeInspector(target,500),p:{x:24,y:32}});
+}
+test('inspector returns native value/metadata read-only; a replacement with identical markup has a different binding',async()=>{const f=fixture();const [initial]=await f.read([f.p]);assert.equal(initial.range.value,1);assert.equal(initial.range.step,.5);assert.deepEqual(initial.box,[20,20,240,40]);f.el.current=2;const [changed]=await f.read([f.p]);assert.equal(changed.range.value,2);assert.equal(binding(changed),binding(initial));f.el=f.mk();const [replaced]=await f.read([f.p]);assert.notEqual(binding(initial),binding(replaced));});
+test('sensitive ranges found through aria-labelledby or another label are blocked',async()=>{const f=fixture();f.el.attrs['aria-labelledby']='sensitive';assert.equal((await f.read([f.p]))[0].blocked,true);delete f.el.attrs['aria-labelledby'];f.el.labels.push({innerText:'One-time passcode'});assert.equal((await f.read([f.p]))[0].blocked,true);});
+test('vertical, transformed, and invalid range metadata are not inferred',async()=>{const f=fixture();f.s.writingMode='vertical-lr';assert.equal((await f.read([f.p]))[0].range,null);f.s.writingMode='horizontal-tb';f.s.transform='matrix(0,1,-1,0,0,0)';assert.equal((await f.read([f.p]))[0].range,null);f.s.transform='none';f.el.max='0xff';assert.equal((await f.read([f.p]))[0].range,null);});
+test('pinch zoom or a replaced inspection document is rejected',async()=>{const f=fixture();await f.read([f.p]);f.ctx.window.visualViewport.scale=1.25;await assert.rejects(f.read([f.p]),/viewport changed/);f.ctx.window.visualViewport.scale=1;f.ctx.document={...f.ctx.document};await assert.rejects(f.read([f.p]),/stale document/);});

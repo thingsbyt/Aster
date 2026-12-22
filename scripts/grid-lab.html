@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="<!--csp-->">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pip Grid Lab | Aster</title>
+<style><!--css--></style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" class="defs">
+<symbol id="prev" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12H19M12 5V19"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M14 5l7 7-7 7"/></symbol>
+<symbol id="refresh" viewBox="0 0 24 24"><path d="M4 4v6h6 M4.1 10a8.4 8.4 0 1 1 1.4 7"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+</svg>
+<header><div class="wrap top">
+ <div class="brand"><svg width="29" height="29" viewBox="0 0 29 29" aria-hidden="true"><path fill="#df5322" d="M10 0h9v9h-9zM0 10h9v9H0zM10 10h9v9h-9zM20 10h9v9h-9zM10 20h9v9h-9z"/><path fill="currentColor" d="M20 0h9v9h-9zM0 20h9v9H0z"/></svg>Aster <span>/</span> Pip</div>
+ <nav><button id="method">How it works</button><button class="primary" id="open-custom"><svg class="icon"><use href="#plus"/></svg>Try your own</button></nav>
+</div></header>
+<main class="wrap">
+ <section class="intro" aria-labelledby="title">
+  <div><div class="kicker">ARC-AGI-1 &nbsp; / &nbsp; Public training set</div><h1 id="title">Grid lab<span>.</span></h1>
+   <p>Can past puzzles help Pip solve a new one?</p>
+   <div class="budget"><span>Search limit</span><div id="limits" role="group" aria-label="Maximum programs per prediction"></div></div></div>
+  <div class="stats">
+   <div>Fresh<strong id="fresh-score"></strong></div>
+   <div>With memory<strong id="warm-score"></strong></div>
+   <div>Net change<strong id="change-score"></strong></div>
+   <p id="criterion"></p>
+  </div>
+ </section>
+ <div class="layout">
+  <aside aria-label="Choose a task">
+   <div class="subhead"><h2>Task map</h2><button id="reset" class="textlink">Show all</button></div>
+   <div id="map" aria-label="Evaluation order" role="group"></div>
+   <div id="filters" role="group" aria-label="Filter by outcome"></div>
+   <form id="jump" novalidate><label for="find">Jump to a task</label>
+    <div><input id="find" placeholder="Number or ID" autocomplete="off" maxlength="8" spellcheck="false"><button title="Find task" aria-label="Find task" type="submit"><svg class="icon"><use href="#arrow"/></svg></button></div>
+    <p role="status" id="find-note"></p>
+   </form>
+  </aside>
+  <article aria-labelledby="task">
+   <div class="controls">
+    <button class="icon-button" id="back" aria-label="Previous task"><svg class="icon"><use href="#prev"/></svg></button>
+    <h2 id="task"></h2>
+    <button class="icon-button" id="forward" aria-label="Next task"><svg class="icon"><use href="#next"/></svg></button>
+    <code id="code"></code><div id="outcome"></div>
+    <button id="rerun"><svg class="icon"><use href="#refresh"/></svg><span>Run again</span></button>
+   </div>
+   <section class="comparison" aria-label="Predictions">
+    <div class="subhead"><h3 id="comparison-title">Test grids</h3><div id="tabs" role="group" aria-label="Test input"></div></div>
+    <div class="row" id="predictions"></div>
+    <div class="report"><p id="summary" aria-live="polite"></p><button id="trace" hidden class="textlink">Trace this lesson</button><p id="feedback" role="status"></p></div>
+   </section>
+   <section class="examples">
+    <div class="subhead"><h3>Demonstrations</h3><small>Select any grid to enlarge</small></div>
+    <div id="pairs"></div>
+   </section>
+   <details class="program"><summary>Search details</summary><div id="programs"></div></details>
+  </article>
+ </div>
+ <footer><span>Pip Grid Lab &nbsp; / &nbsp; Aster</span><span>ARC-AGI-1 by Francois Chollet &nbsp; <button class="textlink" id="credits">Source and license</button></span></footer>
+</main>
+<dialog id="info" aria-labelledby="info-title">
+ <div class="subhead"><h2 id="info-title">How it works</h2><button class="icon-button" data-close aria-label="Close"><svg class="icon"><use href="#x"/></svg></button></div>
+ <p>Pip looks for a short series of grid operations that reproduces every demonstration. Each test input has a target. The lab compares each prediction with its target. The solver never sees the target.</p>
+ <h3>Two searches per task</h3>
+ <p id="budget-copy"></p>
+ <div id="budget-table"></div>
+ <p>After both predictions, Pip spends a separate rehearsal budget on the demonstrations. It keeps summaries of which operations worked in similar situations. The next task can use those summaries. Pip never trains on the test answers.</p>
+ <h3>Reading the map</h3>
+ <p>Each square is one task, in evaluation order. Every cell and dimension of every test output must match. A wrong answer and no prediction both count as misses. The net change equals gains minus losses.</p>
+ <p>These puzzles test a limited set of spatial operations. They share a format and come from the public training set. Results do not measure everyday performance. Replays use the saved memory from just before the task and do not change it.</p>
+ <p>This experiment uses the Aster grid learner. The text and signal matcher is separate. This file runs locally. It does not read or update your Aster profile.</p>
+</dialog>
+<dialog id="origin" aria-labelledby="origin-title">
+ <div class="subhead"><h2 id="origin-title">Trace this lesson</h2><button class="icon-button" data-close aria-label="Close"><svg class="icon"><use href="#x"/></svg></button></div>
+ <p id="earlier"></p>
+ <div id="source-pair"></div>
+ <h3>Remove that lesson and replay</h3>
+ <p id="intervention"></p>
+ <div class="subhead"><button class="textlink" id="visit"></button><button class="primary" data-close>Back to result</button></div>
+</dialog>
+<dialog id="custom" aria-labelledby="custom-title">
+ <div class="subhead"><h2 id="custom-title">Try your own grids</h2><button class="icon-button" data-close aria-label="Close"><svg class="icon"><use href="#x"/></svg></button></div>
+ <p>Edit the example or paste a task in ARC JSON format. Give 1 to 12 demonstrations and 1 to 4 test inputs. Test outputs are optional. Use rectangular grids up to 30 by 30 with integers from 0 to 9.</p>
+ <label for="json">Task JSON</label><textarea id="json" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="70000"></textarea>
+ <div class="subhead"><button class="textlink" id="example">Reset example</button><button class="primary" id="solve">Compare predictions</button></div>
+ <p id="invalid" role="alert"></p><small>This uses the final memory from the benchmark. Your task stays in this tab and does not affect the scores.</small>
+</dialog>
+<dialog id="zoom" aria-labelledby="zoom-title">
+ <div class="subhead"><h2 id="zoom-title">Grid</h2><button class="icon-button" data-close aria-label="Close"><svg class="icon"><use href="#x"/></svg></button></div>
+ <div id="large"></div><details><summary>Cell values</summary><pre id="values"></pre></details>
+</dialog>
+<dialog id="source" aria-labelledby="source-title">
+ <div class="subhead"><h2 id="source-title">Source and license</h2><button class="icon-button" data-close aria-label="Close"><svg class="icon"><use href="#x"/></svg></button></div>
+ <p>Grid data from the <a href="https://github.com/fchollet/ARC-AGI" target="_blank" rel="noopener noreferrer">ARC-AGI-1 public training set</a> by Francois Chollet. This lab bundles the task files in a single data set, adds a separate experiment record and uses its own display palette.</p>
+ <pre><!--license--></pre>
+</dialog>
+<!--scripts-->
+</body>
+</html>

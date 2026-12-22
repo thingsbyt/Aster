@@ -1,0 +1,58 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
+const {Companion}=require('../defender-companion');
+const P=require('../pip-bridge');
+const policy=()=>({learn:true,act:true});
+test('exact decision, not chronological proximity, binds coaching across restart and undo',async t=>{
+ const directory=await fs.mkdtemp(path.join(os.tmpdir(),'pip-restart-'));
+ t.after(()=>fs.rm(directory,{recursive:true,force:true}));
+ const c=new Companion({directory,policy});
+ c.start('m',false,'chat-DO_NOT_STORE');c.action('read_page',true,false,false);
+ const first=c.decide('pause'),next=c.decide('barrier');
+ assert.notEqual(first.id,next.id);assert.equal(c.preferCheck(),false);
+ assert.equal(P.recent(c,'other').length,0);
+ const vote={id:first.id,vote:-1};
+ await assert.rejects(P.change(c,'other',vote));
+ await assert.rejects(P.change(c,'chat-DO_NOT_STORE',{...vote,vote:7}));
+ await P.change(c,'chat-DO_NOT_STORE',{id:next.id,vote:-1});
+ assert.equal(c.preferCheck(),false);
+ await P.change(c,'chat-DO_NOT_STORE',vote);await P.change(c,'chat-DO_NOT_STORE',vote);
+ assert.equal(c.preferCheck(),true);
+ c.settle('incomplete',false);await c.pending;
+ assert.doesNotMatch(await fs.readFile(c.file,'utf8'),/DO_NOT_STORE/);
+ const r=await new Companion({directory,policy}).load();r.select('m');
+ assert.equal(r.preferCheck(),true);assert.equal(r.book.verified,0);
+ assert.equal(P.state(r).rated,2);assert.equal(P.recent(r,'chat-DO_NOT_STORE')[1].end,'partial');
+ r.select('m2');assert.equal(r.preferCheck(),false);
+ r.select('m');await P.change(r,'chat-DO_NOT_STORE',{...vote,vote:0});assert.equal(r.preferCheck(),false);
+});
+test('direct coaching changes only the matching tactic and never adds a verified outcome',async()=>{
+ const c=new Companion({policy,rand:()=>0});
+ c.start('m',false,'a');assert.equal(c.rescue('build'),0);
+ const x=c.decide('build',0);c.settle('incomplete',null);
+ await P.change(c,'a',{id:x.id,vote:-1});
+ assert.equal(c.book.verified,0);assert.deepEqual(c.book.trials.build,[]);
+ c.start('m',false,'a');assert.equal(c.approach('verify'),0);assert.equal(c.rescue('build'),1);
+ const y=c.decide('build',1);c.settle('completed',true);
+ assert.equal(c.book.verified,1);assert.equal(c.book.trials.build.length,1);
+ await P.change(c,'a',{id:y.id,vote:1});assert.equal(c.book.verified,1);
+ c.policy=()=>({learn:true,act:false});assert.equal(c.approach('build'),0);
+ c.policy=()=>({learn:false,act:false});await assert.rejects(P.change(c,'a',{id:x.id,vote:0}));
+ c.forget();assert.equal(P.recent(c,'a').length,0);
+});
+test('local interpreter only proposes changes, rejects invented action indexes, tools and extra fields',async()=>{
+ const c=new Companion({policy});c.start('m',false,'c');const row=c.decide('pause');c.settle('incomplete',null);
+ let result={action:'rate',pick:1,vote:-1};
+ const port={route:{model:'local',endpoint:'http://127.0.0.1:8081/v1'},fetch:async(url,init)=>{
+  const r=JSON.parse(init.body);assert.ok(!r.tools);assert.ok(!init.body.includes(row.id));
+  return new Response('data: '+JSON.stringify({choices:[{delta:{content:JSON.stringify(result)},finish_reason:'stop'}]})+'\n\ndata: [DONE]\n\n',{headers:{'Content-Type':'text/event-stream'}});
+ }};
+ const ask=()=>P.talk({port,c,chat:'c',input:'Please take another look',guard:()=>false,signal:AbortSignal.timeout(2000)});
+ assert.equal((await ask()).suggest,-1);
+ for(result of [{action:'prefer',pick:0,vote:0,tool:'run'},{action:'rate',pick:2,vote:1},{action:'unlock',pick:0,vote:0}])assert.equal((await ask()).propose,undefined);
+ result={action:'prefer',pick:0,vote:0};
+ assert.equal((await ask()).propose,'prefer');assert.equal(c.preferCheck(),false);
+ await P.change(c,'c',{mode:'prefer'});assert.equal(c.preferCheck(),true);
+ await P.change(c,'c',{mode:'auto'});assert.equal(c.preferCheck(),false);
+});

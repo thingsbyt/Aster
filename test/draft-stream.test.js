@@ -1,0 +1,32 @@
+const test=require('node:test');const assert=require('node:assert/strict');const {draftPreview}=require('../draft-stream');
+test('streams partial draft code and decodes JSON escapes',()=>{const raw=JSON.stringify({name:'game.html',content:'<script>\nconst title="Hello";\n</script>'});const partial=raw.slice(0,-8);const value=draftPreview('draft_start_new',partial);assert.match(value.text,/<script>\nconst title="Hello"/);assert.equal(value.kind,'draft');assert.equal(value.target,'game.html');assert.equal(draftPreview('search_web','{"query":"private"}'),null);});
+test('shows replacement text but not prior file content',()=>{const value=draftPreview('draft_edit',JSON.stringify({version:1,changes:[{find:'private old text',replace:'new\ncode'}]}));assert.equal(value.text,'new\ncode');assert.ok(!value.text.includes('private old'));});
+test('handles incomplete escape sequences and bounds the displayed tail',()=>{assert.equal(draftPreview('create_file','{"content":"hello\\u2').text,'hello');const result=draftPreview('create_file',JSON.stringify({content:'x'.repeat(42000)}));assert.equal(result.text.length,40000);assert.equal(result.characters,42000);});
+test('streams kernel draft start_new and edit live without leaking find or spawning on read-only actions',()=>{
+ const startRaw=JSON.stringify({action:'start_new',name:'axiom_report.html',content:'<!doctype html>\n<h1>AXIOM-1B</h1>\n<p>Live</p>'});
+ const startPreview=draftPreview('draft',startRaw.slice(0,-6));
+ assert.equal(startPreview.kind,'draft');
+ assert.equal(startPreview.target,'axiom_report.html');
+ assert.match(startPreview.text,/<h1>AXIOM-1B<\/h1>/);
+ const editPreview=draftPreview('draft',JSON.stringify({action:'edit',name:'axiom_report.html',changes:[{find:'secret_old_line',replace:'updated_line\n# ok'}]}));
+ assert.equal(editPreview.kind,'draft');
+ assert.equal(editPreview.target,'axiom_report.html');
+ assert.equal(editPreview.text,'updated_line\n# ok');
+ assert.ok(!editPreview.text.includes('secret_old_line'));
+ assert.equal(draftPreview('draft',JSON.stringify({action:'list'})),null);
+ assert.equal(draftPreview('draft',JSON.stringify({action:'preview',name:'axiom_report.html'})),null);
+ assert.equal(draftPreview('draft',JSON.stringify({action:'search',query:'solver'})),null);
+});
+test('streams kernel sandbox run_python live and ignores non-code sandbox actions',()=>{
+ const pyRaw=JSON.stringify({action:'run_python',code:'import numpy as np\nprint("solving", 42)\n'});
+ const pyPreview=draftPreview('sandbox',pyRaw.slice(0,-5));
+ assert.equal(pyPreview.kind,'python');
+ assert.match(pyPreview.text,/import numpy as np\nprint\("solving"/);
+ const directPy=draftPreview('sandbox_run_python','{"code":"def solve():\\n    return 1\\n');
+ assert.equal(directPy.kind,'python');
+ assert.equal(directPy.text,'def solve():\n    return 1\n');
+ assert.equal(draftPreview('sandbox',JSON.stringify({action:'list'})),null);
+ assert.equal(draftPreview('sandbox',JSON.stringify({action:'save_draft',draft_name:'report.html',path:'report.html'})),null);
+ assert.equal(draftPreview('sandbox',JSON.stringify({action:'delete',path:'old.py'})),null);
+ assert.equal(draftPreview('sandbox',JSON.stringify({action:'calculate',expression:'2+2'})),null);
+});

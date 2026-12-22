@@ -1,0 +1,133 @@
+{
+  "name": "aster-agent-desktop",
+  "productName": "Aster",
+  "version": "0.31.1",
+  "license": "SEE LICENSE IN LICENSE",
+  "private": true,
+  "description": "Aster - a local agent workspace with measured strategy trials",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test:exploration": "node scripts/measure-exploration.cjs --final",
+    "test:transfer-work": "node scripts/measure-transfer-work.cjs",
+    "test:grids": "node scripts/measure-grid.cjs",
+    "test:discovery": "node scripts/measure-field.cjs",
+    "test:titles": "node scripts/measure-field-work.cjs",
+    "test:paths": "node scripts/measure-paths.cjs",
+    "test:clones": "node scripts/measure-clones.cjs",
+    "test:auto": "node scripts/measure-autonomy.cjs",
+    "test:mentor": "node scripts/measure-mentor.cjs",
+    "test:growth": "node scripts/measure-growth.cjs",
+    "test:native": "node scripts/native-readiness.cjs",
+    "practice": "electron . --practice",
+    "test:seats": "node --test test/ticket-check.test.js",
+    "check": "node scripts/verify-production.cjs",
+    "guide": "node scripts/build-guide.cjs && node scripts/build-field-guide.cjs && node scripts/build-ecology.cjs",
+    "test": "node --test test/*.test.js",
+    "test:browser": "node test/run-browser-checks.js",
+    "test:workbench": "electron . --unit-workbench-check",
+    "test:mind": "electron . --unit-mind-check",
+    "test:adapter": "electron . --unit-adapter-check",
+    "test:crowded": "electron . --unit-crowded-check",
+    "test:hands": "electron . --unit-hands-check",
+    "test:aster": "electron . --aster-check",
+    "bench": "node agent-benchmark.js",
+    "test:studio": "node test/studio/checks.cjs",
+    "test:desktop": "node --test test/first-run.test.js test/desktop-platform.test.js test/model-startup.test.js test/transfer-profiles.test.js test/distribution.test.js",
+    "dist:win": "node scripts/build-check.cjs prepare win32-x64 && npm exec --yes --package=electron-builder@26.18.0 -- electron-builder --win nsis --x64 --publish never && node scripts/build-check.cjs verify",
+    "dist:mac": "node scripts/build-check.cjs prepare darwin && npm exec --yes --package=electron-builder@26.18.0 -- electron-builder --mac dmg --publish never && node scripts/build-check.cjs verify",
+    "stage:win": "node scripts/stage-windows.cjs"
+  },
+  "build": {
+    "appId": "local.aster.desktop",
+    "productName": "Aster",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "*.js",
+      "*.html",
+      "*.css",
+      "arena-course.json",
+      "credential-weights.json",
+      "arena-coverage.json",
+      "training-startup.json",
+      "scripts/arc-training.json",
+      "scripts/ARC-LICENSE.txt",
+      "scripts/ARC-NOTICE.md",
+      "assets/**/*",
+      "vendor/**/*",
+      "package.json",
+      "!test/**/*",
+      "!qwen4-bench-reports/**/*",
+      "!qwen4-wild-errands/**/*",
+      "!*.bat",
+      "!future-possibilities.js",
+      "LICENSE",
+      "THIRD_PARTY.md",
+      "LICENSE-DeskDive.txt",
+      "scripts/local-encoder.py",
+      "arena-practice.json"
+    ],
+    "win": {
+      "icon": "assets/aster-icon.ico",
+      "target": [
+        "nsis"
+      ]
+    },
+    "mac": {
+      "icon": "assets/aster-icon-512.png",
+      "category": "public.app-category.productivity",
+      "target": [
+        "dmg"
+      ],
+      "hardenedRuntime": false,
+      "identity": "-",
+      "notarize": false
+    },
+    "asar": false,
+    "npmRebuild": false,
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "Aster-Windows-x64.exe"
+    },
+    "dmg": {
+      "artifactName": "Aster-Mac-${arch}.dmg",
+      "contents": [
+        {
+          "x": 142,
+          "y": 206
+        },
+        {
+          "x": 402,
+          "y": 206,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    }
+  },
+  "devDependencies": {
+    "electron": "45.5.0"
+  },
+  "overrides": {
+    "exceljs": {
+      "uuid": "^11.1.1"
+    }
+  },
+  "dependencies": {
+    "diff": "^9.0.0",
+    "docx": "^9.16.2",
+    "exceljs": "^4.4.0",
+    "jszip": "3.10.2",
+    "mammoth": "^1.13.0",
+    "pdfjs-dist": "^6.5.438",
+    "pdfkit": "^0.21.0",
+    "saxes": "5.0.1"
+  },
+  "author": "Aster",
+  "engines": {
+    "node": ">=24"
+  }
+}

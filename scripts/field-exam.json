@@ -1,0 +1,386 @@
+[
+ [
+  "Greenhouse ventilation schedule",
+  "Open the roof vents at 9 on dry days.",
+  "greenhouse ventilation",
+  "greenhuse ventillation"
+ ],
+ [
+  "Greenhouse watering schedule",
+  "Use the blue hose before noon.",
+  "watering schedule",
+  "greenhousewateringschedule"
+ ],
+ [
+  "Building energy assessment",
+  "The south windows lose the most heat.",
+  "energy assessment",
+  "buidling engergy assesment"
+ ],
+ [
+  "Building emergency assembly plan",
+  "Meet next to the willow tree.",
+  "emergency assembly",
+  "BEAP"
+ ],
+ [
+  "Quarterly revenue forecast",
+  "The September estimate includes renewals.",
+  "revenue forecast",
+  "qtrly reveune forcast"
+ ],
+ [
+  "Quarterly revenue reconciliation",
+  "December invoices need the new tax code.",
+  "revenue reconciliation",
+  "QRR"
+ ],
+ [
+  "Freight forwarding agreement",
+  "The quoted price covers two pallets.",
+  "freight forwarding",
+  "freight_forwarding_agreement"
+ ],
+ [
+  "Freight damage inspection",
+  "Photograph the cartons before unloading.",
+  "damage inspection",
+  "inspecton freigt damge"
+ ],
+ [
+  "Pediatric appointment reminders",
+  "Bring the school form on Friday.",
+  "pediatric appointment",
+  "paediatric appontment remiders"
+ ],
+ [
+  "Dental appointment history",
+  "The last visit took 45 minutes.",
+  "dental appointment",
+  "dentalappointmenthistory"
+ ],
+ [
+  "Cedar trail maintenance",
+  "The north footbridge is now open.",
+  "cedar trail",
+  "cedar tral maintenence"
+ ],
+ [
+  "Cedar furniture inventory",
+  "There are six folding chairs in storage.",
+  "furniture inventory",
+  "CFI"
+ ],
+ [
+  "Backyard bird observation log",
+  "The first finch arrived at dawn.",
+  "bird observation",
+  "backyrd brd obervation lg"
+ ],
+ [
+  "Bird migration atlas",
+  "The coastal route is shaded orange.",
+  "migration atlas",
+  "birdMigrationAtlas"
+ ],
+ [
+  "Passport renewal checklist",
+  "The folder is in the upper drawer.",
+  "passport renewal",
+  "pasport renewel cheklist"
+ ],
+ [
+  "Membership renewal forms",
+  "Return signed copies to reception.",
+  "membership renewal",
+  "membeship renewel frms"
+ ],
+ [
+  "Training equipment inventory",
+  "Two rowing machines need service.",
+  "training equipment",
+  "TEI"
+ ],
+ [
+  "Strength training routine",
+  "Use the upstairs studio on Tuesdays.",
+  "strength training",
+  "strengthtrainingroutine"
+ ],
+ [
+  "Recipe collection sourdough",
+  "The starter is fed on Sundays.",
+  "recipe collection",
+  "sourdoh receipe colection"
+ ],
+ [
+  "Recipe testing journal",
+  "Batch C was least salty.",
+  "testing journal",
+  "recipetestingjournal"
+ ],
+ [
+  "Camera lens calibration",
+  "The second profile reduced blur.",
+  "lens calibration",
+  "camra lense calibrtion"
+ ],
+ [
+  "Camera battery rotation",
+  "The marked cell is the spare.",
+  "battery rotation",
+  "CBR"
+ ],
+ [
+  "Film festival submissions",
+  "Send the trailer with captions.",
+  "festival submissions",
+  "flim festivl submisions"
+ ],
+ [
+  "Film restoration notes",
+  "Reel four needs another scan.",
+  "film restoration",
+  "filmRestorationNotes"
+ ],
+ [
+  "Book club selections",
+  "The next title is a memoir.",
+  "club selections",
+  "BCS"
+ ],
+ [
+  "Book donation receipts",
+  "Six boxes went to the county library.",
+  "donation receipts",
+  "boook donaton recepits"
+ ],
+ [
+  "Swimming pool repairs",
+  "The tiles arrive on Thursday.",
+  "pool repairs",
+  "swiming pol reapirs"
+ ],
+ [
+  "Swimming lesson registration",
+  "Choose the late session.",
+  "lesson registration",
+  "swimminglessonregistration"
+ ],
+ [
+  "Riverside concert tickets",
+  "Our seats are in the balcony.",
+  "concert tickets",
+  "riversde concet tickts"
+ ],
+ [
+  "Riverside parking map",
+  "The garage entrance is on Oak Lane.",
+  "parking map",
+  "RPM"
+ ],
+ [
+  "Volunteer orientation handbook",
+  "Check in at the front desk.",
+  "orientation handbook",
+  "volentuer orentation handbok"
+ ],
+ [
+  "Volunteer shift roster",
+  "The morning group starts at eight.",
+  "shift roster",
+  "volunteerShiftRoster"
+ ],
+ [
+  "Acoustic guitar tuning",
+  "The spare strings are in the case.",
+  "guitar tuning",
+  "acustic gutar tunnig"
+ ],
+ [
+  "Acoustic panel measurements",
+  "The far wall needs four panels.",
+  "panel measurements",
+  "APM"
+ ],
+ [
+  "Mountain cabin reservation",
+  "Collect keys from the caretaker.",
+  "cabin reservation",
+  "mountaincabinreservation"
+ ],
+ [
+  "Mountain weather forecast",
+  "The ridge is usually windy.",
+  "mountain weather",
+  "mountin wheather forcest"
+ ],
+ [
+  "Laptop replacement options",
+  "Warranty coverage was the deciding factor.",
+  "laptop replacement",
+  "lapto replacment optons"
+ ],
+ [
+  "Laptop service receipt",
+  "The replacement keyboard arrived yesterday.",
+  "service receipt",
+  "LSR"
+ ],
+ [
+  "Conference presentation slides",
+  "The keynote uses the short introduction.",
+  "presentation slides",
+  "conferencepresentationslides"
+ ],
+ [
+  "Conference travel expenses",
+  "Train tickets are listed separately.",
+  "travel expenses",
+  "confrence travl expnses"
+ ],
+ [
+  "Payroll processing calendar",
+  "The cut off is Monday afternoon.",
+  "payroll processing",
+  "PPC"
+ ],
+ [
+  "Community events calendar",
+  "The craft fair starts in October.",
+  "events calendar",
+  "comunity evnts calender"
+ ],
+ [
+  "School transport routes",
+  "The east loop passes the bakery.",
+  "transport routes",
+  "schooltransportroutes"
+ ],
+ [
+  "School orchestra rehearsals",
+  "Bring the new score next week.",
+  "orchestra rehearsals",
+  "schol orchstra rehersals"
+ ],
+ [
+  "Insurance claim evidence",
+  "The assessor received three photos.",
+  "claim evidence",
+  "ICE"
+ ],
+ [
+  "Insurance policy summary",
+  "The last page lists exclusions.",
+  "policy summary",
+  "insurence polcy summry"
+ ],
+ [
+  "Research data dictionary",
+  "Missing entries use an empty string.",
+  "data dictionary",
+  "researchdatadictionary"
+ ],
+ [
+  "Research consent templates",
+  "The approved revision is in English.",
+  "consent templates",
+  "reseach consnt tempaltes"
+ ],
+ [
+  "Product return instructions",
+  "Use the label inside the package.",
+  "return instructions",
+  "PRI"
+ ],
+ [
+  "Product design review",
+  "The team chose a matte finish.",
+  "design review",
+  "produc desgin reveiw"
+ ],
+ [
+  "Visitor parking permits",
+  "Use the space next to the fountain.",
+  "parking permits",
+  "vistor parkin permts"
+ ],
+ [
+  "Visitor registration guide",
+  "The host handles badges.",
+  "registration guide",
+  "visitorRegistrationGuide"
+ ],
+ [
+  "Waste collection dates",
+  "Glass pickup moves to Wednesdays.",
+  "collection dates",
+  "waste colection dtaes"
+ ],
+ [
+  "Waste reduction strategy",
+  "The cafeteria is testing reusable cups.",
+  "reduction strategy",
+  "WRS"
+ ],
+ [
+  "Choir practice recordings",
+  "Listen to the alto line first.",
+  "practice recordings",
+  "chior practce recordins"
+ ],
+ [
+  "Choir concert program",
+  "There is a short intermission.",
+  "concert program",
+  "choirconcertprogram"
+ ],
+ [
+  "Museum exhibition guide",
+  "The sculptures are on the third floor.",
+  "exhibition guide",
+  "musuem exhibiton guied"
+ ],
+ [
+  "Museum conservation report",
+  "Humidity rose during the summer.",
+  "conservation report",
+  "MCR"
+ ],
+ [
+  "Android build configuration",
+  "The emulator uses the staging server.",
+  "build configuration",
+  "andriod biuld configuraton"
+ ],
+ [
+  "Database migration checklist",
+  "Run a read only comparison first.",
+  "database migration",
+  "databaseMigrationChecklist"
+ ],
+ [
+  "Apartment maintenance requests",
+  "The hallway light is still out.",
+  "maintenance requests",
+  "apartmnt maintnance reqests"
+ ],
+ [
+  "Apartment lease amendment",
+  "The bike shed is included.",
+  "lease amendment",
+  "ALA"
+ ],
+ [
+  "Water quality sampling",
+  "Use the upstream station first.",
+  "quality sampling",
+  "watre qualty samplng"
+ ],
+ [
+  "Water pump replacement",
+  "The technician ordered new seals.",
+  "pump replacement",
+  "waterpumpreplacement"
+ ]
+]

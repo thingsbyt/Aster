@@ -1,0 +1,3 @@
+function isSearchAd(raw){try{const u=new URL(raw),host=u.hostname.toLowerCase();return ((host==='duckduckgo.com'||host.endsWith('.duckduckgo.com'))&&/^\/y(?:\.js)?(?:\/|$)/i.test(u.pathname))||((host==='bing.com'||host.endsWith('.bing.com'))&&/^\/aclick/i.test(u.pathname))||((host==='sponsored-ads.amazon.com'||host.endsWith('.sponsored-ads.amazon.com'))&&/^\/clk(?:\/|$)/i.test(u.pathname));}catch{return true;}}
+function rankSearchLinks(links,allowed){return links.filter(link=>{try{return !isSearchAd(link.href)&&allowed(link.href);}catch{return false;}}).sort((a,b)=>(b.priority||0)-(a.priority||0)).slice(0,50);}
+module.exports={isSearchAd,rankSearchLinks};

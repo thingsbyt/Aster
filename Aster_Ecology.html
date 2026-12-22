@@ -1,0 +1,642 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-JzJtU/Fmspe7YWMANw7rFc8AVZQWvgtWGdeTJ4AZYXc='; script-src 'sha256-q1YgUq5wLELvHml4EPqhIbTx9NZ+bPfa0JiNaHkVKb8='"><title>Aster / Defender Ecology</title><style>body.ec-offline{margin:0;background:radial-gradient(100% 120% at 50% -20%,#12292e,#070d15 74%);min-height:100vh;color:#ebf8f7;display:grid;place-items:center;color-scheme:dark}
+.ec-offline .eco{margin:24px auto;width:min(1190px,96vw);border:1px solid #29434d;border-radius:22px;box-shadow:0 36px 96px #02071090}
+.eco,.eco *{box-sizing:border-box}
+.eco{--a:#93edcf;--mut:#a2b8c1;--line:#243842;--m:Consolas,'Cascadia Mono',monospace;background:#0c1721;color:#eef8f8;font:14px/1.45 'Segoe UI',system-ui,sans-serif;overflow:hidden;color-scheme:dark;letter-spacing:normal}
+.eco [data-role=Browser]{--a:#82cefa}.eco [data-role=Credential]{--a:#ff9a85}.eco [data-role=Process]{--a:#f5c980}.eco [data-role=Learning]{--a:#c8b0ff}
+.eco [hidden],.eco[hidden],.hv.ec-open>:not(.eco){display:none!important}
+.eco :is(button,input),.hv .ec-switch{font:inherit;min-width:0;min-height:0;height:auto;margin:0;cursor:pointer;border:0;text-transform:none;box-shadow:none;background:none;color:inherit;letter-spacing:normal;padding:0;outline-offset:3px}
+.eco button:focus-visible,.eco input:focus-visible,.hv .ec-switch:focus-visible{outline:2px solid var(--a,#8af5cf)}
+.eco :is(.ec-header,.ec-tabs,.ec-tools,.ec-brand,.ec-strip,.ec-leg,.ec-passhead,.ec-timeline){display:flex;align-items:center;gap:12px}
+.eco .ec-header{min-height:71px;padding:15px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:16px}
+.eco .ec-name{font:600 19px/1.15 'Segoe UI',sans-serif;letter-spacing:-.5px}
+.eco .ec-mark{width:23px;height:23px;display:inline-block;background:var(--a);clip-path:polygon(50% 0,59% 33%,88% 12%,67% 41%,100% 50%,67% 59%,88% 88%,59% 67%,50% 100%,41% 67%,12% 88%,33% 59%,0 50%,33% 41%,12% 12%,41% 33%)}
+.eco :is(.ec-tag,.ec-status,.ec-state,.ec-strip,.ec-leg,.ec-counter){font:12px/1.4 var(--m);color:var(--mut)}
+.eco :is(.ec-tag,.ec-status,.ec-state){text-transform:uppercase;font-size:11px;letter-spacing:1.1px}
+.eco .ec-status{color:var(--a);background:#112e30;border-radius:6px;padding:4px 9px}
+.eco .ec-tools{margin-left:auto;gap:7px}
+.eco :is(.ec-tools,.ec-timeline,.ec-tabs) button,.hv button.ec-switch{background:#132531;border:1px solid #2a424e;color:#c1d9de;padding:7px 13px;border-radius:9px;font:500 13px/1.45 'Segoe UI',sans-serif;white-space:pre;transition:background .18s}
+.eco :is(.ec-tools,.ec-timeline,.ec-tabs) button:hover,.hv button.ec-switch:hover{background:#24414c;color:white}
+.eco button:disabled{opacity:.42;cursor:default}
+.eco .ec-tabs{padding:12px 24px;gap:7px;border-bottom:1px solid var(--line);background:#0a141d}
+.eco .ec-tabs button{color:var(--mut);background:none;border-color:transparent}
+.eco .ec-tabs button[aria-pressed=true],.hv button.ec-switch{color:#a4efd7;background:#143031;border-color:#2b5353}
+.eco .ec-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,33%);min-height:510px}
+.eco .ec-field{position:relative;display:grid;grid-template-rows:auto minmax(395px,1fr) auto;overflow:hidden;background:radial-gradient(ellipse at 50% 46%,#0a2631 0%,#091923 46%,#060f19 100%)}
+.eco :is(.ec-strip,.ec-leg){justify-content:space-between;padding:17px 23px;position:relative;z-index:1}
+.eco .ec-strip{padding-bottom:0}.eco .ec-leg{padding-top:0;font-size:11.5px}
+.eco .ec-mode{text-transform:capitalize}
+.eco .ec-population{color:var(--a)}
+.eco .ec-area{position:relative;container-type:size}
+.eco .ec-canvas{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.eco button.ec-node{position:absolute;display:flex;justify-content:center;align-items:flex-end;transform:translate(-50%,-50%);width:clamp(76px,16cqw,134px);height:clamp(76px,min(16cqw,26cqh),125px);border-radius:50%;background:none;overflow:visible;color:var(--a)}
+.eco button.ec-node[data-role=Defender]{height:clamp(93px,min(30cqw,50cqh),228px);width:clamp(90px,28cqw,218px)}
+.eco .ec-node-label{position:absolute;top:100%;display:flex;align-items:center;gap:7px;white-space:nowrap;font:600 13px/1.45 'Segoe UI',sans-serif;background:#0a1b25dc;padding:3px 10px;border-radius:7px;border:1px solid transparent}
+.eco .ec-dot{display:inline-block;width:6px;height:6px;background:currentColor;border-radius:50%;box-shadow:0 0 10px currentColor}
+.eco .ec-node[data-active=false]{color:#94a7b4}.eco .ec-node[data-active=false] .ec-dot{background:none;border:1px solid;box-shadow:none}
+.eco .ec-node:hover .ec-node-label,.eco .ec-node[aria-pressed=true] .ec-node-label{border-color:var(--a);color:var(--a)}
+.eco .ec-panel{border-left:1px solid var(--line);padding:24px 25px 21px;background:linear-gradient(135deg,#10232e,#0d1924 62%)}
+.eco .ec-story{min-height:185px}
+.eco .ec-tag{color:#85d5c5;min-height:17px;font-size:10.5px;letter-spacing:.8px}
+.eco .ec-title{margin:13px 0 10px;padding:0;font:600 clamp(22px,2.1vw,28px)/1.12 'Segoe UI',sans-serif;letter-spacing:-.75px;color:#f0fbfa;border:0}
+.eco :is(.ec-detail,.ec-job){margin:0;color:#b9cdd4;font-size:14px;line-height:1.55}
+.eco .ec-passport{padding-top:17px;border-top:1px solid #2b424b}
+.eco .ec-passhead{justify-content:space-between;color:var(--a)}
+.eco .ec-role{font-weight:600;font-size:17px}
+.eco .ec-job{margin:6px 0 14px;font-size:13px;color:var(--mut)}
+.eco .ec-rows{display:grid;grid-template-columns:max-content 1fr;gap:6px 12px;margin:0;font-size:12.5px}
+.eco .ec-key{color:#9fb6c1}.eco .ec-val{margin:0;text-align:right;overflow-wrap:anywhere;font:12px/1.5 var(--m);color:#e0ecef}
+.eco .ec-meter{height:3px;background:#2a3a46;margin:0 0 14px}.eco .ec-bar{height:100%;background:var(--a)}
+.eco .ec-timeline{border-top:1px solid var(--line);padding:16px 23px 12px;gap:10px}
+.eco .ec-timeline button.ec-play{width:77px;background:#9eead3;color:#051e21;border-color:#9eead3;font-weight:650}
+.eco .ec-counter{white-space:nowrap;min-width:55px;text-align:center}
+.eco .ec-track{position:relative;flex:1;min-width:40px;height:37px}
+.eco .ec-ticks{position:absolute;inset:0 7px 13px;display:flex;align-items:flex-end;justify-content:space-between;gap:1px}
+.eco .ec-tick{width:4px;border-radius:2px 2px 0 0;background:var(--a);opacity:.42}
+.eco .ec-tick[data-selected=true]{opacity:1;box-shadow:0 0 9px var(--a)}
+.eco .ec-slider{position:absolute;width:100%;bottom:0;accent-color:var(--a);height:16px}
+.eco .ec-note{padding:0 23px 15px;font-size:12px;color:#99b1bd}
+@media(max-width:870px){
+ .eco .ec-panel{padding:18px}.eco .ec-body{grid-template-columns:minmax(0,1fr) 310px}
+ .eco .ec-node-label{font-size:12px}.eco .ec-story{min-height:193px}.eco .ec-leg{font-size:10px}
+ .eco .ec-tools{margin-left:0}.eco .ec-header{gap:9px}.eco .ec-name{font-size:17px}
+}
+@media(max-width:720px){
+ .eco .ec-body{display:block}.eco .ec-field{grid-template-rows:auto minmax(300px,52vw) auto}
+ .eco .ec-panel{border:0;border-top:1px solid var(--line)}.eco .ec-story{min-height:0;padding-bottom:15px}
+ .eco :is(.ec-strip,.ec-leg,.ec-header,.ec-tabs,.ec-timeline){padding-left:12px;padding-right:12px;gap:6px}
+ .eco .ec-tabs{display:grid;grid-template-columns:repeat(3,1fr)}.eco .ec-tabs button{white-space:normal;font-size:12px;padding:5px}
+ .eco :is(.ec-timeline,.ec-tools) button{padding:6px 8px;font-size:12px}.eco .ec-counter{font-size:10.5px;min-width:40px}
+ .eco .ec-timeline button.ec-play{width:50px}.eco .ec-note{padding:0 14px 15px}
+ .eco .ec-rows{font-size:12px}.eco .ec-node-label{padding:2px 5px;gap:4px}
+ .eco .ec-status{margin-left:auto;font-size:10px}.eco .ec-tools{flex-wrap:wrap}.eco .ec-tools button{font-size:11px}
+ .hv .hv-head:has(.ec-switch){gap:6px;padding:0 11px}.hv .hv-head .hv-live{display:none}
+}
+@media(prefers-reduced-motion:reduce){.eco *{transition:none!important}}
+
+.eco .ec-study{background:radial-gradient(ellipse at 21% 23%,#192639,#08151f 61%);padding:20px 28px 12px;min-width:0}
+.eco .ec-hero{display:flex;align-items:center;gap:25px;min-height:225px}
+.eco .ec-dial{position:relative;width:36%;max-width:234px;aspect-ratio:1;flex-shrink:0}
+.eco .ec-bloom{width:100%;height:auto;display:block}
+.eco .ec-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.eco .ec-total{font:400 clamp(24px,3vw,36px)/1.1 'Segoe UI',sans-serif}
+.eco :is(.ec-foot,.ec-sub){font:11.5px/1.5 var(--m);color:var(--mut)}
+.eco .ec-sub{font-size:10px;letter-spacing:1.3px}
+.eco .ec-question{font:600 clamp(19px,2.1vw,29px)/1.13 'Segoe UI',sans-serif;letter-spacing:-.75px;margin:10px 0;color:#f4f5ff;border:none}
+.eco .ec-signals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 20px}
+.eco .ec-signal{background:#14242f;padding:10px 14px;border-top:2px solid #385367;display:grid;gap:2px;color:#c2d4de}
+.eco .ec-signal[data-on=test]{border-color:#c1a9ff;background:#23243c;color:#dbcfff}
+.eco .ec-signal[data-on=chosen]{border-color:var(--a);background:#122e30;color:var(--a)}
+.eco .ec-signal-title,.eco .ec-label{font-size:14px;font-weight:550}
+.eco .ec-history{padding-top:15px;border-top:1px solid var(--line)}
+.eco .ec-graph{display:flex;gap:5px;align-items:center;min-height:82px;margin:9px 0}
+.eco .ec-batch{display:flex;flex-direction:column;align-items:center;min-width:0;flex:1;gap:2px;border-radius:8px;padding:3px}
+.eco .ec-batch[aria-pressed=true],.eco .ec-batch:hover{background:#1b3342}
+.eco .ec-twin{display:flex;height:55px;width:100%;align-items:flex-end;justify-content:center;gap:4px}
+.eco .ec-twin i{width:26%;max-width:33px;border-radius:3px 3px 0 0;background:#668092}
+.eco .ec-twin .ec-bar-score{background:var(--a)}
+.eco .ec-twin .ec-bar-score[data-worse=true]{background:#ff977f}
+.eco .ec-empty-study{padding:22px 0;font:13px var(--m);color:var(--mut);width:100%;border-top:1px dashed #385263;border-bottom:1px dashed #385263}
+.eco .ec-study-story{min-height:192px}
+.eco .ec-objective{border-block:1px solid var(--line);padding:14px 0 4px;margin-bottom:17px}
+.eco .ec-pills{display:flex;gap:5px;margin:9px 0}
+.eco .ec-goal{padding:7px 4px;border:1px solid var(--line);flex:1;background:#132634;border-radius:7px;font:12px/1.3 'Segoe UI',sans-serif}
+.eco .ec-goal[aria-pressed=true],.eco .ec-goal:hover:enabled,.eco .ec-tools button.ec-study-switch{opacity:1;background:#19333a;border-color:#377a72;color:#9ef2dc}
+@media(max-width:930px){
+ .eco .ec-hero{gap:14px}.eco .ec-study{padding:14px}.eco .ec-signal{padding:8px}.eco .ec-signal-title{font-size:12px}
+ .eco .ec-detail{font-size:13px}.eco .ec-batch{padding:1px}
+}
+@media(max-width:720px){
+ .eco .ec-tabs{grid-template-columns:repeat(2,1fr)}.eco .ec-tools{flex-wrap:wrap}
+ .eco .ec-hero{min-height:200px;gap:8px}.eco .ec-study-story{min-height:0;padding-bottom:10px}
+ .eco .ec-sub{font-size:8px}.eco .ec-total{font-size:21px}.eco .ec-signals .ec-foot{font-size:10px}
+ .eco .ec-study{padding:12px}.eco .ec-signal{padding:5px}.eco .ec-question{font-size:18px}
+ .eco .ec-tag{font-size:10px}
+}
+</style></head><body class="ec-offline"><main aria-label="Defender Ecology rehearsal"></main><script>'use strict';
+(function(root){
+const TAU=Math.PI*2;
+const colors=['#9bf9de','#76cfff','#ff947d','#f4c86d','#c7a1ff'];
+const names=['Defender','Browser','Credential','Process','Learning'];
+const positions=[[.5,.465],[.198,.244],[.802,.244],[.198,.68],[.802,.68]];
+function spot(g,x,y,r,c,alpha=1){
+ g.globalAlpha=alpha;g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,TAU);g.fill();
+}
+function halo(g,x,y,r,c,a){
+ const glow=g.createRadialGradient(x,y,0,x,y,r);
+ glow.addColorStop(0,c);glow.addColorStop(1,c+'00');
+ g.globalAlpha=a;g.fillStyle=glow;g.fillRect(x-r,y-r,2*r,2*r);
+}
+// Precompute a distinct layered radial structure for each cell. Only composite
+// the layers and the event particles on each animation frame.
+function tissue(index,inner){
+ const tile=document.createElement('canvas');tile.width=tile.height=500;
+ const g=tile.getContext('2d'),color=colors[index],n=[9,5,6,8,4][index];
+ g.translate(250,250);g.globalCompositeOperation='lighter';
+ const xy=(t,k)=>{
+   const flute=Math.sin(n*t+k*2.2);
+   const r=inner?24+66*k+12*Math.sin(n*t-k*3)+7*Math.cos(2*n*t+k):
+    101+51*k+(13+12*Math.sin(k*Math.PI))*flute+12*Math.sin(t*3-k*4)+5*Math.sin(t*n*3+k*6);
+   return [r*Math.cos(t+.38*k),r*Math.sin(t+.38*k)];
+ };
+ for(let j=0;j<=48;j++){
+   const v=j/48;g.beginPath();
+   for(let i=0;i<=360;i++){const p=xy(i*TAU/360,v);g.lineTo(...p);}
+   g.closePath();g.strokeStyle=j%8===0?'#dbffff':color;g.lineWidth=j%6===0?1.7:1;
+   g.globalAlpha=j%8===0?.28:.115;g.stroke();
+ }
+ for(let j=0;j<270;j++){
+   const t=j/270*TAU;
+   const p=xy(t,0),q=xy(t,1),u=xy(t,.5);
+   g.beginPath();g.moveTo(...p);g.quadraticCurveTo(...u,...q);
+   g.lineWidth=1;g.globalAlpha=.22;g.strokeStyle=color;g.stroke();
+   spot(g,...q,j%9?1.3:3,color,.84);
+   if(!inner&&j%3===0){
+    const a=t+.38,r=176+32*(.5+.5*Math.sin(j*16.11));
+    spot(g,r*Math.cos(a),r*Math.sin(a),j%12?1.4:2.6,color,.54);
+   }
+ }
+ return tile;
+}
+function mount(canvas){
+ const g=canvas.getContext('2d');let layers=null;
+ let raf=0,last=-200,visible=false,frame,selected,move=true;
+ function draw(ts){
+   if(!visible)return;
+   const w=canvas.clientWidth,h=canvas.clientHeight;
+   if(!w||!h)return;
+   if(!layers)layers=names.map((_,i)=>[tissue(i,false),tissue(i,true)]);
+   const ratio=Math.min(2,devicePixelRatio||1);
+   if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){
+    canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+   }
+   g.setTransform(ratio,0,0,ratio,0,0);g.clearRect(0,0,w,h);
+   const t=move?ts*.001:0,unit=Math.min(w/760,h/460),cx=w*.5,cy=h*.465;
+   const points=positions.map(([x,y])=>[w*x,h*y]);
+   const lit=i=>!i||frame?.children.some(c=>c.role===names[i]);
+   const focus=i=>frame?.who.includes(names[i]);
+   g.save();g.translate(cx,cy);
+   for(let j=0;j<19;j++){
+    g.globalAlpha=.105;g.lineWidth=.7;g.strokeStyle='#6daca8';g.beginPath();
+    for(let k=0;k<=200;k++){
+     const a=TAU*k/200,r=unit*(172+j*21+20*Math.sin(4*a+.26*j+t*.07)+23*Math.cos(3*a-.1*j));
+     g.lineTo(r*1.41*Math.cos(a),r*Math.sin(a));
+    }
+    g.closePath();g.stroke();
+   }
+   g.restore();
+   for(let k=1;k<=125;k++){
+    spot(g,w*((k*.61803399)%1)+4*Math.sin(.3*t+k),h*((k*.7548777)%1)+4*Math.cos(.24*t+k),k%7?.75:1.25,'#b7ebe4',.24+.14*Math.cos(k+t));
+   }
+   for(let i=1;i<5;i++){
+    const [x,y]=points[i],on=lit(i),c=colors[i],fall=frame?.retired?.role===names[i];
+    const ax=x-cx,ay=y-cy;
+    for(let j=-2;j<=2;j++){
+      const bend=(.085+j*.021)*Math.sign(ax*ay),mx=cx+ax*.53-ay*bend,my=cy+ay*.53+ax*bend;
+      g.beginPath();g.moveTo(cx,cy);g.quadraticCurveTo(mx,my,x,y);g.strokeStyle=c;
+      g.lineWidth=j===0?1.4:.7;g.globalAlpha=on?(j===0?.61:.24):.075;g.stroke();
+      if((on||fall)&&j===0)for(let k=0;k<3;k++){
+       let p=(t*(focus(i)?.28:.14)+k/3+.15*i)%1;
+       if(fall||['hint','isolated','passed','failed','progress','proposal','recovered'].includes(frame.code))p=1-p;
+       const q=1-p,px=cx*q*q+2*p*q*mx+p*p*x,py=cy*q*q+2*p*q*my+p*p*y;
+       halo(g,px,py,9,c,.55);spot(g,px,py,1.85,'#eefffb',.94);
+      }
+    }
+   }
+   for(let i=0;i<5;i++){
+    const [x,y]=points[i],on=lit(i),c=colors[i],picked=selected===names[i],r=(i?50:99)*unit;
+    g.save();g.translate(x,y);
+    halo(g,0,0,r*1.72,c,on?.23:.04);
+    spot(g,0,0,r*.69,'#061922',.95);
+    const scale=1+.023*Math.sin(t*1.3+i);
+    g.scale(scale,scale);
+    for(let j=0;j<2;j++){
+     g.save();g.rotate(t*(i%2?1:-1)*(j?.115:-.067)+i);
+     const size=r*1.21;g.globalAlpha=on?.98:.19;g.drawImage(layers[i][j],-size,-size,size*2,size*2);
+     g.restore();
+    }
+    g.save();g.rotate(t*.14*(i%2?1:-1));g.strokeStyle=c;g.lineWidth=picked?1.8:.8;
+    g.globalAlpha=picked?.83:on?.35:.14;
+    for(let n=0;n<4;n++){
+      g.beginPath();g.arc(0,0,r*1.075,n*Math.PI/2,n*Math.PI/2+(picked?.91:.33));g.stroke();
+    }
+    g.restore();
+    if(on){
+      halo(g,0,0,r*.34,c,.74);spot(g,0,0,r*.105,c,.88);spot(g,0,0,r*.064,'#f1fffe');
+      if(focus(i)){const k=(t*.46)%1;g.globalAlpha=(1-k)*.43;g.strokeStyle=c;g.lineWidth=1;
+        g.beginPath();g.arc(0,0,r*(1+k*.5),0,TAU);g.stroke();}
+    }
+    g.restore();
+   }
+   g.globalAlpha=1;
+ }
+ const loop=ts=>{if(!visible||!move)return;if(ts-last>42){last=ts;draw(ts);}raf=requestAnimationFrame(loop);};
+ const refresh=()=>{cancelAnimationFrame(raf);if(visible){draw(performance.now());if(move)raf=requestAnimationFrame(loop);}};
+ new ResizeObserver(refresh).observe(canvas);
+ return {update(f,s,m){frame=f;selected=s;move=m;visible=true;refresh();},hide(){visible=false;cancelAnimationFrame(raf);}};
+}
+root.EcologyArt={mount,colors,names,positions};
+})(globalThis);
+
+'use strict';
+globalThis.EcologyCopy={
+ context:['Comparison group selected','Results here use this Defender, model configuration, adapter and task type. Other combinations keep their own scores.'],
+ guided:['Objective saved','The parent will apply the selected objective on the next eligible task. Access rules stay fixed.'],
+ forecast:['A prediction before the result','The first two actions are in. Defender estimated whether action three will succeed. A later task check decides whether this example counts.'],
+ anticipate:['Learning arrived early','The learned pattern forecasts a harder next step. Learning has joined to observe it without adding a model call.'],
+ inquiry_sample:['Prediction checked','A clean task provided a third action. All three predictions were scored against the same result.'],
+ inquiry_observe:['Still collecting evidence','No candidate met the required margin this round. The ordinary success rate remains the reference.'],
+ inquiry_test:['A promising pattern','One signal beat the reference this round. Another independent batch must confirm it before adoption.'],
+ inquiry_adopt:['A new forecast earned its place','The same signal beat the reference twice. It can now bring Learning in earlier on difficult tasks in active protection modes.'],
+ inquiry_keep:['The forecast holds','The current signal kept its place. Defender continues comparing it against the ordinary rate.'],
+ inquiry_withdraw:['A forecast was withdrawn','The prediction became less accurate than the reference. Defender reverted to the ordinary rate and reduced the weight of older observations.'],
+ ready:['No specialist needed','The parent is listening. A failed browser step, a service timeout or a safety signal can bring a specialist in.'],
+ start:['A new task begins','Defender is on watch. Healthy steps need no extra help.'],
+ miss:['The browser hit a snag','A browser action failed. Browser watches what happens on the next attempt.'],
+ unverified:['Still waiting for proof','The tool returned normally. That alone cannot confirm a recovery.'],
+ proposal:['A different route may help','Two browser attempts failed. In Observe, this recommendation stays here.'],
+ pending:['A recovery hint is ready','Browser recommends a change. Learning is waiting for evidence. The parent will check permissions again.'],
+ control:['A comparison run','The parent held back optional guidance to measure how often the task recovers on its own. All protection stays on.'],
+ hint:['Try a different route','The parent added a single reminder to inspect the page again and verify the result. No extra model call was made.'],
+ progress:['The page moved forward','Aster verified a browser step. That counts as browser progress. The whole task gets a separate check.'],
+ passed:['Task verification passed','Aster checked the task result against its completion criteria. A single success cannot prove the hint helped.'],
+ failed:['Task verification failed','The completion check failed. Aster records the result for the eligible comparison group.'],
+ unknown:['No reliable verdict','This task is excluded from the comparison.'],
+ echo:['A service reply was blocked','Aster could not clear the reply through its secret check. The service lost its connection. Credential and Process check the local response.'],
+ isolated:['Access revoked','Aster confirmed that the service was quarantined and its local session removed. This cannot prove what the service did earlier.'],
+ redirect:['Destination changed','Aster disconnected the affected service after a redirect. Review the destination before enabling it again.'],
+ changed:['Connection settings changed','A service changed. Review its settings and authorization before reconnecting.'],
+ toolBlocked:['Tool data blocked','The vault stopped a possible secret before the tool could use it.'],
+ modelBlocked:['Model request blocked','Aster stopped the outgoing request after a possible credential match.'],
+ chatBlocked:['Chat input blocked','Aster found a possible credential. Use the private token window in Sites.'],
+ locked:['Secret check unavailable','The vault could not verify the request. Aster stopped it.'],
+ slow:['A service timed out','Process is watching this connection. Other connections can continue.'],
+ cooling:['The service needs a break','Aster stopped repeated requests to this service. A future request can test recovery after the cooldown.'],
+ held:['A retry was held','The service is still cooling down or a check is already in progress.'],
+ briefHold:['More time to recover','After another failed check, the parent requested up to 15 extra seconds of cooldown. The total stays within two minutes.'],
+ probe:['Checking the connection','An ordinary request arrived after the cooldown. Aster allows one recovery check.'],
+ recovered:['Service responding again','The same service answered successfully. The cooldown ended.'],
+ sealed:['Isolation check complete','This specialist has finished its part. The service stays quarantined until you review it.'],
+ resolved:['Specialist stood down','The immediate problem cleared. The parent has dismissed the specialist.'],
+ budget:['Observation limit reached','This specialist used its allowance and retired.'],
+ expired:['Time limit reached','The 90-second assignment ended. Aster released the specialist.'],
+ finished:['Assignment ended','Aster released the specialist at the end of the task.'],
+ newTask:['Changing assignments','The previous assignment ended before the next task started.'],
+ end:['Task closed','The specialists have stood down. Drag the timeline to inspect a decision.'],
+ paused:['Specialists paused','The vault, permissions and service protections still apply. Resume to allow new assignments.'],
+ resumed:['Ready for new assignments','Defender will deploy specialists when a new signal warrants it.'],
+ recalled:['Specialist recalled','The parent ended this assignment.'],
+ policy:['Settings changed','A change in protection or learning ended this assignment.'],
+ changedParent:['Parent replaced','A new Defender took over. Previous assignments ended.'],
+ fault:['Assignment interrupted','The supervisor stopped a specialist after an internal error.'],
+ cleared:['Ecology history cleared','The replay and Ecology results were reset.']
+};
+
+'use strict';
+(function(root){
+const questions={
+ proof:'Does early evidence predict a smooth third step?',
+ start:'Does the first action predict the third?',
+ steady:'Do two clean actions predict the next one?'
+};
+const short={start:'First action',proof:'Early evidence',steady:'Two clean actions'};
+const decisions={test:'Confirming',adopt:'Adopted',keep:'Kept',withdraw:'Withdrawn',observe:'Watching'};
+const objective={accuracy:'Accuracy',effort:'Fewer steps',study:'Study only'};
+const rationale={
+ accuracy:'Prefer the recovery strategy with a higher verified completion rate.',
+ effort:'When completion rates are close, favor fewer steps after a failed attempt.',
+ study:'Score predictions quietly. Ecology makes no recovery interventions.'
+};
+function draw(canvas,state,motion){
+ const g=canvas.getContext('2d'),w=canvas.width,h=canvas.height,r=145,x=w/2,y=h/2;
+ const chosen=state.champion||state.challenger;
+ const color=state.history.at(-1)?.event==='withdraw'?'#ff987a':state.champion?'#7ff0c2':'#c7a6ff';
+ g.clearRect(0,0,w,h);g.save();g.translate(x,y);
+ const glow=g.createRadialGradient(0,0,30,0,0,r*1.55);
+ glow.addColorStop(0,color+'1a');glow.addColorStop(1,color+'00');g.fillStyle=glow;g.fillRect(-x,-y,w,h);
+ g.globalCompositeOperation='lighter';
+ const turn=Math.PI*2;
+ for(let i=0;i<70;i++){
+    const k=i/70;
+    g.lineWidth=i%10?1.15:1.65;g.strokeStyle=i%10?color+'25':color+'83';g.beginPath();
+    for(let j=0;j<=240;j++){
+       const a=turn*j/240;
+       const radial=r*(.83+.13*Math.sin((chosen?6:5)*a+k*3+motion)+.044*Math.cos(12*a-2*motion)+.32*k);
+       g.lineTo(radial*Math.cos(a+k*.44),radial*Math.sin(a+k*.44));
+    }
+    g.closePath();g.stroke();
+ }
+ const n=state.n===0&&state.total>0?state.window:state.n;
+ for(let i=0;i<state.window;i++){
+   const angle=-Math.PI/2+i*turn/state.window;
+   g.beginPath();g.strokeStyle=i<n?color:'#264550';g.lineWidth=i<n?6:3;
+   g.arc(0,0,212,angle+.035,angle+turn/12-.035);g.stroke();
+ }
+ g.restore();
+}
+function mount(host,{add,btn,demo,guide}){
+ const main=add('div','study',host),hero=add('section','hero',main),dial=add('div','dial',hero);
+ const canvas=add('canvas','bloom',dial);canvas.width=canvas.height=472;canvas.setAttribute('aria-hidden','true');
+ const label=add('div','center',dial),total=add('strong','total',label);add('span','sub',label,'SCORED');
+ const intro=add('div','intro',hero),tag=add('div','tag',intro),question=add('h2','question',intro),hint=add('p','detail',intro);
+ const signals=add('div','signals',main);
+ const block=add('div','history',main),line=add('div','passhead',block);
+ add('strong','label',line,'Forecast error');add('span','foot',line,'Lower is better');
+ const chart=add('div','graph',block);
+ const explain=add('p','job',block);
+ const side=add('section','panel',host),story=add('div','study-story',side),event=add('div','tag',story);
+ const title=add('h2','title',story),info=add('p','detail',story);
+ const choice=add('div','objective',side);
+ add('span','tag',choice,'Learning objective');
+ const controls=add('div','pills',choice);
+ const modes=Object.entries(objective).map(([key,name])=>{
+   const b=btn(name,'goal',controls,rationale[key],()=>guide(key));
+   b.dataset.goal=key;return b;
+ });
+ const description=add('p','job',choice),rows=add('dl','rows',side);
+ let raf=0,lastPaint=-200,current=null,moving=false,selected=null,lastBatch=0;
+ const tick=ts=>{
+   if(!moving||!current)return;
+   if(ts-lastPaint>75){lastPaint=ts;draw(canvas,current,ts*.00048);}
+   raf=requestAnimationFrame(tick);
+ };
+ function hide(){main.hidden=side.hidden=true;cancelAnimationFrame(raf);moving=false;current=null;selected=null;}
+ function render(f,move,live,follow){
+   const s=f.inquiry;if(!s)return;
+   main.hidden=side.hidden=false;current=s;moving=move;
+   cancelAnimationFrame(raf);draw(canvas,s,move?performance.now()*.00048:0);if(move)raf=requestAnimationFrame(tick);
+   total.textContent=String(s.total);
+   tag.textContent='Study '+String(1+Math.floor(s.total/12)).padStart(2,'0')+'   /   '+s.n+' of 12';
+   if(s.total>0&&s.n===0)tag.textContent='Study '+String(s.total/12).padStart(2,'0')+'   /   12 of 12';
+   question.textContent=questions[s.question];
+   hint.textContent='After two actions, compare three predictions with the usual success rate. Score each against action three.';
+   signals.replaceChildren();
+   for(const [k,v] of Object.entries(short)){
+     const unit=add('div','signal',signals);
+     unit.dataset.on=k===s.champion?'chosen':k===s.challenger?'test':'';
+     add('b','signal-title',unit,v);
+     add('span','foot',unit,k===s.champion?'In use':k===s.challenger?'Confirming':'Observing');
+     unit.title=questions[k];
+   }
+   const history=s.history;
+   const last=history.at(-1);
+   if(lastBatch!==last?.batch){selected=null;lastBatch=last?.batch;}
+   const item=history.find(h=>h.batch===selected)||last;
+   chart.replaceChildren();
+   const error=n=>(100*n).toFixed(1);
+   function inspect(h){
+     selected=h.batch;
+     for(const x of chart.children)x.setAttribute('aria-pressed',String(x.dataset.batch===String(h.batch)));
+     explain.textContent='Study '+h.batch+' / '+short[h.topic]+' scored '+error(h.score)+' vs '+error(h.base)+' for the usual rate. '+decisions[h.event]+'.';
+   }
+   if(item){
+     const max=Math.max(.25,...history.flatMap(h=>[h.base,h.score]));
+     for(const h of history){
+       const b=btn('','batch',chart,'Inspect study '+h.batch,()=>inspect(h));b.dataset.batch=h.batch;
+       const bars=add('span','twin',b);
+       for(const k of ['base','score']){
+         const bar=add('i','bar-'+k,bars);
+         bar.style.height=Math.max(2,Math.round(h[k]/max*87))+'%';
+         if(k==='score')bar.dataset.worse=String(h.score>h.base);
+       }
+       add('span','foot',b,'S'+String(h.batch).padStart(2,'0'));
+     }
+     inspect(item);
+   }else{
+     add('div','empty-study',chart,'Waiting for '+(12-s.n)+' more eligible tasks');
+     explain.textContent='Only scored tasks with at least three actions count. Sensitive or interrupted work is excluded.';
+   }
+   chart.title='Mean squared probability error multiplied by 100. Gray shows the reference. Colored bars show the candidate.';
+   const record=root.EcologyCopy[f.code]||root.EcologyCopy.ready;
+   event.textContent=(demo?'Rehearsal':follow?'Current study':'Replay')+'  /  '+s.generation+' adopted';
+   title.textContent=record[0];info.textContent=record[1];
+   const lock=demo||live.running||!follow;
+   modes.forEach(b=>{b.disabled=lock;b.setAttribute('aria-pressed',String(s.goal===b.dataset.goal));});
+   description.textContent=rationale[s.goal]+(demo?' Replay only.':lock?' Change this on Live between tasks.':'');
+   rows.replaceChildren();
+   const row=(a,b)=>{add('dt','key',rows,a);add('dd','val',rows,b);};
+   row('Using',s.champion?short[s.champion]:'Usual rate');
+   row('Reversals',s.rollbacks);
+   row('Forecast at step 2',s.estimate==null?'Awaiting sample':s.estimate+'%');
+   row('Recovery hints',!f.available||f.mode==='observe'||s.goal==='study'?'Observe only':!f.learning?'Fixed':s.policy.chance+'% of trials');
+   row('Hint / control',s.policy.h.n+' / '+s.policy.c.n);
+   row('Data',f.learning?'Adaptive':'Paused or fixed');
+ }
+ hide();return {hide,render};
+}
+root.InquiryView={mount};
+})(globalThis);
+
+'use strict';
+(function(root){
+const {names,positions}=root.EcologyArt,copy=root.EcologyCopy;
+const jobs=[
+ 'Coordinates four roles and enforces the limits. Any action has to pass through the parent.',
+ 'Watches failed page actions and verified progress. Can recommend a different route.',
+ 'Watches vault and service alerts. Receives a signal code only. Cannot view credentials.',
+ 'Watches Aster service connections, timeouts and recovery. Cannot control other apps.',
+ 'Checks results and compares recovery hints with ordinary runs. Never changes permissions.'
+];
+const verbs={watch:'Watch',pivot:'Change route',contain:'Check isolation',confirm:'Confirm progress',verify:'Check result',delay:'Watch cooldown',isolated:'Access revoked'};
+function mount(host,{api,examples,exit}={}){
+ const demo=!!examples;
+ let frames=[],current,at=0,selection=null,playing=null,shown=false,follow=true,scene=0,clearing=false;
+ let motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const add=(tag,cls,parent,text)=>{
+   const e=document.createElement(tag);e.className='ec-'+cls;if(text!=null)e.textContent=text;parent.append(e);return e;
+ };
+ const btn=(text,cl,p,title,on)=>{
+   const b=add('button',cl,p,text);b.type='button';b.title=title;b.setAttribute('aria-label',title);b.onclick=on;return b;
+ };
+ host.classList.add('eco');
+ const head=add('div','header',host),brand=add('div','brand',head);
+ add('i','mark',brand);add('strong','name',brand,'Defender Ecology');
+ const status=add('span','status',head),tools=add('div','tools',head);
+ let studying=false;
+ const switcher=btn('Inquiry','study-switch',tools,'Switch between the specialist map and learning history',()=>{
+   studying=!studying;render();
+ });
+ const animate=btn('Motion','motion',tools,'Turn ambient movement on or off',()=>{motion=!motion;render();});
+ let pause,clear;
+ if(!demo){
+   pause=btn('Recall','recall',tools,'Recall all specialists and pause new deployments',()=>change('pause'));
+   clear=btn('Clear','clear',tools,'Clear Ecology replay and aggregate results',()=>{
+     if(clearing)return change('clear');
+     clearing=true;clear.textContent='Confirm clear';
+     setTimeout(()=>{clearing=false;clear.textContent='Clear';},4300);
+   });
+   btn('Back to Habitat','back',tools,'Back to Habitat',exit);
+ }
+ let caseButtons=[];
+ if(demo){
+   const tabs=add('div','tabs',host);
+   caseButtons=examples.map((ex,i)=>btn('0'+(i+1)+'  '+ex.label,'tab',tabs,'Rehearse '+ex.label,()=>scenario(i,0,true)));
+ }
+ const body=add('div','body',host),field=add('div','field',body);
+ const strip=add('div','strip',field),population=add('span','population',strip),mode=add('span','mode',strip);
+ const area=add('div','area',field),canvas=add('canvas','canvas',area);
+ canvas.setAttribute('aria-hidden','true');
+ const art=root.EcologyArt.mount(canvas);
+ const nodes=names.map((name,i)=>{
+   const el=btn('','node',area,name+'. '+jobs[i],()=>{selection=selection===name?null:name;render();});
+   el.dataset.role=name;el.style.left=positions[i][0]*100+'%';el.style.top=positions[i][1]*100+'%';
+   const label=add('span','node-label',el);add('i','dot',label);add('span','node-name',label,name);
+   return el;
+ });
+ const leg=add('div','leg',field);add('span','help',leg,'Select a cell to inspect it');const births=add('span','births',leg);
+ const panel=add('div','panel',body),story=add('div','story',panel);
+ story.setAttribute('aria-live','polite');
+ const tag=add('div','tag',story),title=add('h2','title',story),explain=add('p','detail',story);
+ const passport=add('div','passport',panel),top=add('div','passhead',passport),badge=add('b','role',top),state=add('span','state',top);
+ const task=add('p','job',passport),meter=add('div','meter',passport),bar=add('div','bar',meter);
+ const rows=add('dl','rows',passport);
+ const study=root.InquiryView.mount(body,{add,btn,demo,guide:async goal=>{
+   if(demo||!follow||current?.running)return;
+   try{load(await api.ecologyGuide(goal));}catch{note.textContent='Unable to change the learning objective. Check Live between tasks.';}
+ }});
+ const timeline=add('div','timeline',host);
+ const play=btn('Play','play',timeline,'Play or pause this replay',()=>playing?stop():start());
+ const prev=btn('<','prev',timeline,'Previous event',()=>seek(at-1));
+ const track=add('div','track',timeline),ticks=add('div','ticks',track),slider=add('input','slider',track);
+ slider.type='range';slider.min='0';slider.setAttribute('aria-label','Inspect event');
+ slider.oninput=()=>seek(Number(slider.value));
+ const next=btn('>','next',timeline,'Next event',()=>seek(at+1));
+ const counter=add('span','counter',timeline);
+ const live=btn(demo?'Restart':'Live','live',timeline,demo?'Replay from the beginning':'Follow the latest event',()=>{
+   if(demo)scenario(scene,0,true);else{stop();selection=null;follow=true;at=frames.length-1;render();}
+ });
+ const note=add('div','note',host);
+ const row=(k,v,title='')=>{
+   add('dt','key',rows,k);const el=add('dd','val',rows,String(v));el.title=title||String(v);
+ };
+ function stop(){clearInterval(playing);playing=null;play.textContent='Play';}
+ function seek(n){stop();selection=null;follow=false;at=Math.max(0,Math.min(n,frames.length-1));render();}
+ function start(){
+   stop();follow=false;selection=null;if(at>=frames.length-1)at=0;
+   playing=setInterval(()=>{if(at>=frames.length-1){stop();return;}at++;render();},1850);
+   play.textContent='Pause';render();
+ }
+ function scenario(i,index,auto=false){
+   stop();studying=!!examples[i].inquiry;scene=i;frames=examples[i].frames;at=index;selection=null;current=frames.at(-1);follow=false;
+   caseButtons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));if(auto)start();else render();
+ }
+ function load(data){
+   if(!data?.current)return;
+   stop();selection=null;follow=true;current=data.current;frames=data.frames;
+   at=Math.max(0,frames.length-1);render();
+ }
+ async function change(kind){
+   try{
+     clear.disabled=pause.disabled=true;
+     const data=kind==='pause'?await api.ecologyPause(!current.paused):await api.ecologyForget();
+     clearing=false;clear.textContent='Clear';load(data);
+   }catch{note.textContent='Could not confirm the change. Reopen Ecology to check the current state.';}
+   finally{clear.disabled=pause.disabled=false;}
+ }
+ function receive(f){
+   if(!shown||!f||f.id<=current?.id)return;
+   current=f;if(f.code==='cleared'){frames=[];follow=true;selection=null;stop();}
+   frames.push(f);if(frames.length>80){frames.shift();at=Math.max(0,at-1);}
+   if(follow)at=frames.length-1;render();
+ }
+ function render(){
+   if(!shown||!current)return;
+   const last=frames[at];
+   const f=follow&&current.id===last?.id?
+     {...last,paused:current.paused,available:current.available,mode:current.mode,learning:current.learning,stats:current.stats,inquiry:current.inquiry}:last||current;
+   const code=f.code==='ready'&&f.paused?'paused':f.code;
+   const focus=selection||f.who[0]||'Defender';
+   const index=names.indexOf(focus),retired=f.retired?.role===focus;
+   const c=retired?f.retired:f.children.find(v=>v.role===focus);
+   status.textContent=demo?'Rehearsal':!follow?'Replay':current.paused?'Paused':!current.available?'Offline':current.running?'Live':'Standby';
+   animate.textContent=motion?'Motion on':'Motion off';animate.setAttribute('aria-pressed',String(motion));
+   if(pause){
+     pause.textContent=current.paused?'Resume':'Recall';
+     pause.title=current.paused?'Resume new deployments':'Recall and pause all specialists';
+     pause.setAttribute('aria-label',pause.title);
+   }
+   mode.textContent=f.mode+' / '+(f.learning?'Adaptive':'Fixed');
+   population.textContent=f.children.length+' of 4 active';
+   births.textContent=f.born+' / '+f.limit+' deployments';
+   nodes.forEach((n,i)=>{
+     const active=i===0||f.children.some(v=>v.role===names[i]);
+     n.dataset.active=String(active);n.setAttribute('aria-pressed',String(focus===names[i]));
+   });
+   switcher.textContent=studying?'Cell map':'Inquiry';
+   switcher.setAttribute('aria-pressed',String(studying));
+   field.hidden=panel.hidden=studying;
+   if(studying){art.hide();study.render(f,motion,current,follow);}
+   else{study.hide();art.update(f,focus,motion);}
+   const event=copy[code]||copy.ready;
+   tag.textContent=(demo?'Simulation':follow?'Latest event':'Replay')+'  /  '+(f.who.join(' + ')||'Defender');
+   title.textContent=event[0];explain.textContent=code==='hint'&&f.variant==='alternate'?
+     'The parent suggested checking for missing evidence and trying another permitted source. No extra model call was made.':event[1];
+   if(!f.available&&code==='ready'&&!f.paused){
+    title.textContent='Deployments unavailable';explain.textContent='Check Defender mode and quarantine status. Existing safety rules still apply.';
+   }
+   passport.dataset.role=focus;badge.textContent=focus;
+   state.textContent=index===0?'Parent':retired?'Retired':c?'Active':'At rest';
+   task.textContent=jobs[index];rows.replaceChildren();meter.hidden=!c;
+   if(c){
+     bar.style.width=Math.round(100*(c.limit-c.used)/c.limit)+'%';
+     meter.title=(c.limit-c.used)+' observations left at this event';
+     row('Passport',c.id);row('Parent',c.parent,'Lineage '+c.lineage+' / Generation '+c.generation);
+     row('Called by',copy[c.reason]?.[0]||'Signal');row('Decision',verbs[c.decision]||'Watch',c.action?'Local policy output '+c.action:'');
+     row('Used',c.used+' / '+c.limit+' observations');
+     row('At event',Math.min(90,Math.max(0,Math.floor((f.at-c.start)/1000)))+' / 90 seconds');row('Local updates',c.updates,'Updates to this temporary copy only');
+   }else if(index===0){
+     row('Passport',f.parent);row('Lineage',f.lineage);
+     if(f.evolution){
+      const e=f.evolution;
+      row('Learned depth',String(e.depth),'Depth of coordination learned in this context. Separate from built-in stages.');
+      row('Controllers',e.population+' retained / '+e.pending+' in review',e.formed+' formed, '+e.retired+' retired after regression');
+      row('Replay',e.observations+' observed / '+e.compared+' matched','Only measured attempts contribute. No extra tool calls.');
+      if(e.arms){
+       const rate=a=>a.n?a.passes+'/'+a.n:'no trials';
+       row('Assigned outcomes',rate(e.arms.guided)+' guided / '+rate(e.arms.baseline)+' unguided','Verified successes per scored assignment. Includes ignored guidance across retained and retired controllers.');
+       row('New combinations',rate(e.arms.offspring),'Verified successes on assignments testing a new sequence.');
+      }
+      row('Applied plans',e.gains+' of '+e.used+' passed','Only cases where the observed plan matched the suggestion.');
+     }
+     row('With hint',f.stats.hint.pass+' / '+(f.stats.hint.pass+f.stats.hint.fail)+' passed');
+     row('Without hint',f.stats.control.pass+' / '+(f.stats.control.pass+f.stats.control.fail)+' passed');
+     row('Inspect page',f.stats.inspect.pass+' / '+(f.stats.inspect.pass+f.stats.inspect.fail)+' passed');
+     row('Alternate route',f.stats.alternate.pass+' / '+(f.stats.alternate.pass+f.stats.alternate.fail)+' passed');
+   }else{
+     const stat=f.stats[focus];row('Parent',f.parent);row('Lineage',f.lineage);
+     row('Lifetime','Up to 90 seconds');
+     if(focus==='Credential')row('Learning','Frozen on alerts');
+     else row('Recorded results',stat.pass+' positive / '+stat.fail+' negative');
+   }
+   ticks.replaceChildren();
+   frames.forEach((v,i)=>{
+     const b=add('i','tick',ticks);b.dataset.role=v.who[0]||names[0];b.dataset.selected=String(i===at);
+     b.style.height=(6+v.children.length*3+(v.retired?3:0))+'px';
+   });
+   counter.textContent=(frames.length?at+1:0)+' / '+frames.length;
+   slider.max=String(Math.max(0,frames.length-1));slider.value=String(at);
+   slider.setAttribute('aria-valuetext',event[0]);
+   prev.disabled=at<=0;next.disabled=at>=frames.length-1;slider.disabled=play.disabled=frames.length<2;
+   note.textContent=current.storageError?'Local storage unavailable. Changes may last only until restart.':
+     demo?'Simulated inputs run through Aster 0.5.0. This replay is offline. It has no connection to your live browser.':
+     'Up to 80 events in memory. Select Defender for trial results. Recall pauses specialists only. Clear removes Ecology history and results.';
+ }
+ return {
+   async show(){
+    shown=true;studying=false;
+    if(demo){scenario(0,examples[0].initial);return;}
+    try{
+      const d=await api.ecologyStatus();
+      if(shown){
+        const recent=frames.filter(f=>f.id>d.current.id);
+        load(d);recent.forEach(receive);
+      }
+    }
+    catch{note.textContent='Could not read the supervisor. Reopen Ecology to retry.';}
+   },
+   hide(){shown=false;stop();art.hide();study.hide();current=null;frames=[];clearing=false;if(clear)clear.textContent='Clear';},receive
+ };
+}
+root.EcologyView={mount};
+})(globalThis);
+
+EcologyView.mount(document.querySelector("main"),{examples:[{"label":"Blocked reply","frames":[{"id":1,"at":1100,"code":"start","who":[],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-6e268995-2cf","lineage":"lin-58124ac7","born":0,"limit":8,"children":[],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":0,"n":0,"window":12,"champion":null,"challenger":null,"generation":0,"rollbacks":0,"history":[],"question":"proof","estimate":null,"prior":null,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":2,"at":2200,"code":"miss","who":["Browser"],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-6e268995-2cf","lineage":"lin-58124ac7","born":1,"limit":8,"children":[{"role":"Browser","id":"pip-10b4f54f-5d5","parent":"pip-6e268995-2cf","lineage":"lin-58124ac7","generation":1,"start":2200,"end":92200,"used":1,"limit":10,"reason":"miss","action":"FORAGE_LIBRARY","updates":0,"decision":"watch","score":null}],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":0,"n":0,"window":12,"champion":null,"challenger":null,"generation":0,"rollbacks":0,"history":[],"question":"proof","estimate":null,"prior":null,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":3,"at":3300,"code":"echo","who":["Credential","Process","Learning"],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-6e268995-2cf","lineage":"lin-58124ac7","born":4,"limit":8,"children":[{"role":"Browser","id":"pip-10b4f54f-5d5","parent":"pip-6e268995-2cf","lineage":"lin-58124ac7","generation":1,"start":2200,"end":92200,"used":1,"limit":10,"reason":"miss","action":"FORAGE_LIBRARY","updates":0,"decision":"watch","score":null},{"role":"Credential","id":"pip-32c030f8-d5d","parent":"pip-6e268995-2cf","lineage":"lin-58124ac7","generation":1,"start":3300,"end":93300,"used":1,"limit":4,"reason":"echo","action":"FORAGE_LIBRARY","updates":0,"decision":"contain","score":null},{"role":"Process","id":"pip-b6bb6f34-b66","parent":"pip-6e268995-2cf","lineage":"lin-58124ac7","generation":1,"start":3300,"end":93300,"used":1,"limit":8,"reason":"echo","action":"CRUISE","updates":0,"decision":"contain","score":null},{"role":"Learning","id":"pip-9032b72f-ec4","parent":"pip-6e268995-2cf","lineage":"lin-58124ac7","generation":1,"start":3300,"end":93300,"used":1,"limit":12,"reason":"echo","action":"SPIKE_EFFORT","updates":0,"decision":"contain","score":null}],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":0,"n":0,"window":12,"champion":null,"challenger":null,"generation":0,"rollbacks":0,"history":[],"question":"proof","estimate":null,"prior":null,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":4,"at":3300,"code":"isolated","who":["Credential","Process"],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-6e268995-2cf","lineage":"lin-58124ac7","born":4,"limit":8,"children":[{"role":"Browser","id":"pip-10b4f54f-5d5","parent":"pip-6e268995-2cf","lineage":"lin-58124ac7","generation":1,"start":2200,"end":92200,"used":1,"limit":10,"reason":"miss","action":"FORAGE_LIBRARY","updates":0,"decision":"watch","score":null},{"role":"Credential","id":"pip-32c030f8-d5d","parent":"pip-6e268995-2cf","lineage":"lin-58124ac7","generation":1,"start":3300,"end":93300,"used":1,"limit":4,"reason":"echo","action":"FORAGE_LIBRARY","updates":0,"decision":"isolated","score":null},{"role":"Process","id":"pip-b6bb6f34-b66","parent":"pip-6e268995-2cf","lineage":"lin-58124ac7","generation":1,"start":3300,"end":93300,"used":1,"limit":8,"reason":"echo","action":"CRUISE","updates":0,"decision":"contain","score":null},{"role":"Learning","id":"pip-9032b72f-ec4","parent":"pip-6e268995-2cf","lineage":"lin-58124ac7","generation":1,"start":3300,"end":93300,"used":1,"limit":12,"reason":"echo","action":"SPIKE_EFFORT","updates":0,"decision":"contain","score":null}],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":0,"n":0,"window":12,"champion":null,"challenger":null,"generation":0,"rollbacks":0,"history":[],"question":"proof","estimate":null,"prior":null,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":5,"at":3300,"code":"sealed","who":["Credential"],"retired":{"role":"Credential","id":"pip-32c030f8-d5d","parent":"pip-6e268995-2cf","lineage":"lin-58124ac7","generation":1,"start":3300,"end":93300,"used":1,"limit":4,"reason":"echo","action":"FORAGE_LIBRARY","updates":0,"decision":"isolated","score":null},"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-6e268995-2cf","lineage":"lin-58124ac7","born":4,"limit":8,"children":[{"role":"Browser","id":"pip-10b4f54f-5d5","parent":"pip-6e268995-2cf","lineage":"lin-58124ac7","generation":1,"start":2200,"end":92200,"used":1,"limit":10,"reason":"miss","action":"FORAGE_LIBRARY","updates":0,"decision":"watch","score":null},{"role":"Process","id":"pip-b6bb6f34-b66","parent":"pip-6e268995-2cf","lineage":"lin-58124ac7","generation":1,"start":3300,"end":93300,"used":1,"limit":8,"reason":"echo","action":"CRUISE","updates":0,"decision":"contain","score":null},{"role":"Learning","id":"pip-9032b72f-ec4","parent":"pip-6e268995-2cf","lineage":"lin-58124ac7","generation":1,"start":3300,"end":93300,"used":1,"limit":12,"reason":"echo","action":"SPIKE_EFFORT","updates":0,"decision":"contain","score":null}],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":0,"n":0,"window":12,"champion":null,"challenger":null,"generation":0,"rollbacks":0,"history":[],"question":"proof","estimate":null,"prior":null,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":6,"at":3300,"code":"sealed","who":["Process"],"retired":{"role":"Process","id":"pip-b6bb6f34-b66","parent":"pip-6e268995-2cf","lineage":"lin-58124ac7","generation":1,"start":3300,"end":93300,"used":1,"limit":8,"reason":"echo","action":"CRUISE","updates":0,"decision":"contain","score":null},"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-6e268995-2cf","lineage":"lin-58124ac7","born":4,"limit":8,"children":[{"role":"Browser","id":"pip-10b4f54f-5d5","parent":"pip-6e268995-2cf","lineage":"lin-58124ac7","generation":1,"start":2200,"end":92200,"used":1,"limit":10,"reason":"miss","action":"FORAGE_LIBRARY","updates":0,"decision":"watch","score":null},{"role":"Learning","id":"pip-9032b72f-ec4","parent":"pip-6e268995-2cf","lineage":"lin-58124ac7","generation":1,"start":3300,"end":93300,"used":1,"limit":12,"reason":"echo","action":"SPIKE_EFFORT","updates":0,"decision":"contain","score":null}],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":0,"n":0,"window":12,"champion":null,"challenger":null,"generation":0,"rollbacks":0,"history":[],"question":"proof","estimate":null,"prior":null,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":7,"at":4400,"code":"unknown","who":["Learning","Browser"],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-6e268995-2cf","lineage":"lin-58124ac7","born":4,"limit":8,"children":[{"role":"Browser","id":"pip-10b4f54f-5d5","parent":"pip-6e268995-2cf","lineage":"lin-58124ac7","generation":1,"start":2200,"end":92200,"used":1,"limit":10,"reason":"miss","action":"FORAGE_LIBRARY","updates":0,"decision":"watch","score":null},{"role":"Learning","id":"pip-9032b72f-ec4","parent":"pip-6e268995-2cf","lineage":"lin-58124ac7","generation":1,"start":3300,"end":93300,"used":1,"limit":12,"reason":"echo","action":"SPIKE_EFFORT","updates":0,"decision":"contain","score":null}],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":0,"n":0,"window":12,"champion":null,"challenger":null,"generation":0,"rollbacks":0,"history":[],"question":"proof","estimate":null,"prior":null,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":8,"at":5500,"code":"finished","who":["Browser"],"retired":{"role":"Browser","id":"pip-10b4f54f-5d5","parent":"pip-6e268995-2cf","lineage":"lin-58124ac7","generation":1,"start":2200,"end":92200,"used":1,"limit":10,"reason":"miss","action":"FORAGE_LIBRARY","updates":0,"decision":"watch","score":null},"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":false,"parent":"pip-6e268995-2cf","lineage":"lin-58124ac7","born":4,"limit":8,"children":[{"role":"Learning","id":"pip-9032b72f-ec4","parent":"pip-6e268995-2cf","lineage":"lin-58124ac7","generation":1,"start":3300,"end":93300,"used":1,"limit":12,"reason":"echo","action":"SPIKE_EFFORT","updates":0,"decision":"contain","score":null}],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":0,"n":0,"window":12,"champion":null,"challenger":null,"generation":0,"rollbacks":0,"history":[],"question":"proof","estimate":null,"prior":null,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":9,"at":5500,"code":"finished","who":["Learning"],"retired":{"role":"Learning","id":"pip-9032b72f-ec4","parent":"pip-6e268995-2cf","lineage":"lin-58124ac7","generation":1,"start":3300,"end":93300,"used":1,"limit":12,"reason":"echo","action":"SPIKE_EFFORT","updates":0,"decision":"contain","score":null},"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":false,"parent":"pip-6e268995-2cf","lineage":"lin-58124ac7","born":4,"limit":8,"children":[],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":0,"n":0,"window":12,"champion":null,"challenger":null,"generation":0,"rollbacks":0,"history":[],"question":"proof","estimate":null,"prior":null,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":10,"at":5500,"code":"end","who":[],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":false,"parent":"pip-6e268995-2cf","lineage":"lin-58124ac7","born":0,"limit":8,"children":[],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":0,"n":0,"window":12,"champion":null,"challenger":null,"generation":0,"rollbacks":0,"history":[],"question":"proof","estimate":null,"prior":null,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}}],"initial":2},{"label":"Page recovery","frames":[{"id":1,"at":1100,"code":"start","who":[],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-7913e7d7-ad2","lineage":"lin-abeb949a","born":0,"limit":8,"children":[],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":0,"n":0,"window":12,"champion":null,"challenger":null,"generation":0,"rollbacks":0,"history":[],"question":"proof","estimate":null,"prior":null,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":2,"at":2200,"code":"miss","who":["Browser"],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-7913e7d7-ad2","lineage":"lin-abeb949a","born":1,"limit":8,"children":[{"role":"Browser","id":"pip-8c0a4406-a2e","parent":"pip-7913e7d7-ad2","lineage":"lin-abeb949a","generation":1,"start":2200,"end":92200,"used":1,"limit":10,"reason":"miss","action":"BREAK_LOOP_PIVOT","updates":0,"decision":"watch","score":null}],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":0,"n":0,"window":12,"champion":null,"challenger":null,"generation":0,"rollbacks":0,"history":[],"question":"proof","estimate":null,"prior":null,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":3,"at":3300,"code":"pending","who":["Browser","Learning"],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-7913e7d7-ad2","lineage":"lin-abeb949a","born":2,"limit":8,"children":[{"role":"Browser","id":"pip-8c0a4406-a2e","parent":"pip-7913e7d7-ad2","lineage":"lin-abeb949a","generation":1,"start":2200,"end":92200,"used":2,"limit":10,"reason":"miss","action":"CRUISE","updates":1,"decision":"pivot","score":null},{"role":"Learning","id":"pip-9be32e73-9a5","parent":"pip-7913e7d7-ad2","lineage":"lin-abeb949a","generation":1,"start":3300,"end":93300,"used":1,"limit":12,"reason":"miss","action":"PAUSE_FOR_USER","updates":0,"decision":"verify","score":null}],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":0,"n":0,"window":12,"champion":null,"challenger":null,"generation":0,"rollbacks":0,"history":[],"question":"proof","estimate":null,"prior":null,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":4,"at":3300,"code":"hint","who":["Browser","Learning"],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-7913e7d7-ad2","lineage":"lin-abeb949a","born":2,"limit":8,"children":[{"role":"Browser","id":"pip-8c0a4406-a2e","parent":"pip-7913e7d7-ad2","lineage":"lin-abeb949a","generation":1,"start":2200,"end":92200,"used":2,"limit":10,"reason":"miss","action":"CRUISE","updates":1,"decision":"pivot","score":null},{"role":"Learning","id":"pip-9be32e73-9a5","parent":"pip-7913e7d7-ad2","lineage":"lin-abeb949a","generation":1,"start":3300,"end":93300,"used":1,"limit":12,"reason":"miss","action":"PAUSE_FOR_USER","updates":0,"decision":"verify","score":null}],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":0,"n":0,"window":12,"champion":null,"challenger":null,"generation":0,"rollbacks":0,"history":[],"question":"proof","estimate":null,"prior":null,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":5,"at":4400,"code":"unverified","who":["Browser","Learning"],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-7913e7d7-ad2","lineage":"lin-abeb949a","born":2,"limit":8,"children":[{"role":"Browser","id":"pip-8c0a4406-a2e","parent":"pip-7913e7d7-ad2","lineage":"lin-abeb949a","generation":1,"start":2200,"end":92200,"used":3,"limit":10,"reason":"miss","action":"FORAGE_LIBRARY","updates":1,"decision":"pivot","score":null},{"role":"Learning","id":"pip-9be32e73-9a5","parent":"pip-7913e7d7-ad2","lineage":"lin-abeb949a","generation":1,"start":3300,"end":93300,"used":2,"limit":12,"reason":"miss","action":"SPIKE_EFFORT","updates":0,"decision":"verify","score":null}],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":0,"n":0,"window":12,"champion":null,"challenger":null,"generation":0,"rollbacks":0,"history":[],"question":"proof","estimate":null,"prior":null,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":6,"at":5500,"code":"progress","who":["Browser","Learning"],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-7913e7d7-ad2","lineage":"lin-abeb949a","born":2,"limit":8,"children":[{"role":"Browser","id":"pip-8c0a4406-a2e","parent":"pip-7913e7d7-ad2","lineage":"lin-abeb949a","generation":1,"start":2200,"end":92200,"used":4,"limit":10,"reason":"miss","action":"CRUISE","updates":2,"decision":"confirm","score":true},{"role":"Learning","id":"pip-9be32e73-9a5","parent":"pip-7913e7d7-ad2","lineage":"lin-abeb949a","generation":1,"start":3300,"end":93300,"used":3,"limit":12,"reason":"miss","action":"CRUISE","updates":0,"decision":"confirm","score":null}],"stats":{"Browser":{"pass":1,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":0,"n":0,"window":12,"champion":null,"challenger":null,"generation":0,"rollbacks":0,"history":[],"question":"proof","estimate":null,"prior":null,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":7,"at":5500,"code":"resolved","who":["Browser"],"retired":{"role":"Browser","id":"pip-8c0a4406-a2e","parent":"pip-7913e7d7-ad2","lineage":"lin-abeb949a","generation":1,"start":2200,"end":92200,"used":4,"limit":10,"reason":"miss","action":"CRUISE","updates":2,"decision":"confirm","score":true},"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-7913e7d7-ad2","lineage":"lin-abeb949a","born":2,"limit":8,"children":[{"role":"Learning","id":"pip-9be32e73-9a5","parent":"pip-7913e7d7-ad2","lineage":"lin-abeb949a","generation":1,"start":3300,"end":93300,"used":3,"limit":12,"reason":"miss","action":"CRUISE","updates":0,"decision":"confirm","score":null}],"stats":{"Browser":{"pass":1,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":0,"n":0,"window":12,"champion":null,"challenger":null,"generation":0,"rollbacks":0,"history":[],"question":"proof","estimate":null,"prior":null,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":8,"at":6600,"code":"passed","who":["Learning"],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-7913e7d7-ad2","lineage":"lin-abeb949a","born":2,"limit":8,"children":[{"role":"Learning","id":"pip-9be32e73-9a5","parent":"pip-7913e7d7-ad2","lineage":"lin-abeb949a","generation":1,"start":3300,"end":93300,"used":4,"limit":12,"reason":"miss","action":"CRUISE","updates":1,"decision":"confirm","score":true}],"stats":{"Browser":{"pass":1,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":1,"fail":0},"hint":{"pass":1,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":1,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":0,"n":0,"window":12,"champion":null,"challenger":null,"generation":0,"rollbacks":0,"history":[],"question":"proof","estimate":null,"prior":null,"policy":{"chance":50,"h":{"n":1,"rate":0.6666666666666666,"effort":2},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":9,"at":7700,"code":"finished","who":["Learning"],"retired":{"role":"Learning","id":"pip-9be32e73-9a5","parent":"pip-7913e7d7-ad2","lineage":"lin-abeb949a","generation":1,"start":3300,"end":93300,"used":4,"limit":12,"reason":"miss","action":"CRUISE","updates":1,"decision":"confirm","score":true},"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":false,"parent":"pip-7913e7d7-ad2","lineage":"lin-abeb949a","born":2,"limit":8,"children":[],"stats":{"Browser":{"pass":1,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":1,"fail":0},"hint":{"pass":1,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":1,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":0,"n":0,"window":12,"champion":null,"challenger":null,"generation":0,"rollbacks":0,"history":[],"question":"proof","estimate":null,"prior":null,"policy":{"chance":50,"h":{"n":1,"rate":0.6666666666666666,"effort":2},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":10,"at":7700,"code":"end","who":[],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":false,"parent":"pip-7913e7d7-ad2","lineage":"lin-abeb949a","born":0,"limit":8,"children":[],"stats":{"Browser":{"pass":1,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":1,"fail":0},"hint":{"pass":1,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":1,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":0,"n":0,"window":12,"champion":null,"challenger":null,"generation":0,"rollbacks":0,"history":[],"question":"proof","estimate":null,"prior":null,"policy":{"chance":50,"h":{"n":1,"rate":0.6666666666666666,"effort":2},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}}],"initial":0},{"label":"Slow service","frames":[{"id":1,"at":1100,"code":"start","who":[],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-678cb945-6d1","lineage":"lin-d2169db8","born":0,"limit":8,"children":[],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":0,"n":0,"window":12,"champion":null,"challenger":null,"generation":0,"rollbacks":0,"history":[],"question":"proof","estimate":null,"prior":null,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":2,"at":1100,"code":"slow","who":["Process"],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-678cb945-6d1","lineage":"lin-d2169db8","born":1,"limit":8,"children":[{"role":"Process","id":"pip-0dfa0a9f-6ea","parent":"pip-678cb945-6d1","lineage":"lin-d2169db8","generation":1,"start":1100,"end":91100,"used":1,"limit":8,"reason":"slow","action":"FORAGE_LIBRARY","updates":0,"decision":"delay","score":null}],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":0,"n":0,"window":12,"champion":null,"challenger":null,"generation":0,"rollbacks":0,"history":[],"question":"proof","estimate":null,"prior":null,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":3,"at":2900,"code":"cooling","who":["Process"],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-678cb945-6d1","lineage":"lin-d2169db8","born":1,"limit":8,"children":[{"role":"Process","id":"pip-0dfa0a9f-6ea","parent":"pip-678cb945-6d1","lineage":"lin-d2169db8","generation":1,"start":1100,"end":91100,"used":2,"limit":8,"reason":"slow","action":"SPIKE_EFFORT","updates":1,"decision":"delay","score":false}],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":1},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":0,"n":0,"window":12,"champion":null,"challenger":null,"generation":0,"rollbacks":0,"history":[],"question":"proof","estimate":null,"prior":null,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":4,"at":3900,"code":"held","who":["Process"],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-678cb945-6d1","lineage":"lin-d2169db8","born":1,"limit":8,"children":[{"role":"Process","id":"pip-0dfa0a9f-6ea","parent":"pip-678cb945-6d1","lineage":"lin-d2169db8","generation":1,"start":1100,"end":91100,"used":3,"limit":8,"reason":"slow","action":"FORAGE_LIBRARY","updates":1,"decision":"delay","score":false}],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":1},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":0,"n":0,"window":12,"champion":null,"challenger":null,"generation":0,"rollbacks":0,"history":[],"question":"proof","estimate":null,"prior":null,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":5,"at":18901,"code":"probe","who":["Process"],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-678cb945-6d1","lineage":"lin-d2169db8","born":1,"limit":8,"children":[{"role":"Process","id":"pip-0dfa0a9f-6ea","parent":"pip-678cb945-6d1","lineage":"lin-d2169db8","generation":1,"start":1100,"end":91100,"used":4,"limit":8,"reason":"slow","action":"CRUISE","updates":1,"decision":"delay","score":null}],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":1},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":0,"n":0,"window":12,"champion":null,"challenger":null,"generation":0,"rollbacks":0,"history":[],"question":"proof","estimate":null,"prior":null,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":6,"at":18901,"code":"briefHold","who":["Process"],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-678cb945-6d1","lineage":"lin-d2169db8","born":1,"limit":8,"children":[{"role":"Process","id":"pip-0dfa0a9f-6ea","parent":"pip-678cb945-6d1","lineage":"lin-d2169db8","generation":1,"start":1100,"end":91100,"used":5,"limit":8,"reason":"slow","action":"CRUISE","updates":2,"decision":"delay","score":false}],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":2},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":0,"n":0,"window":12,"champion":null,"challenger":null,"generation":0,"rollbacks":0,"history":[],"question":"proof","estimate":null,"prior":null,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":7,"at":63902,"code":"probe","who":["Process"],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-678cb945-6d1","lineage":"lin-d2169db8","born":1,"limit":8,"children":[{"role":"Process","id":"pip-0dfa0a9f-6ea","parent":"pip-678cb945-6d1","lineage":"lin-d2169db8","generation":1,"start":1100,"end":91100,"used":6,"limit":8,"reason":"slow","action":"FORAGE_LIBRARY","updates":2,"decision":"delay","score":null}],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":2},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":0,"n":0,"window":12,"champion":null,"challenger":null,"generation":0,"rollbacks":0,"history":[],"question":"proof","estimate":null,"prior":null,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":8,"at":63902,"code":"recovered","who":["Process"],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-678cb945-6d1","lineage":"lin-d2169db8","born":1,"limit":8,"children":[{"role":"Process","id":"pip-0dfa0a9f-6ea","parent":"pip-678cb945-6d1","lineage":"lin-d2169db8","generation":1,"start":1100,"end":91100,"used":7,"limit":8,"reason":"slow","action":"CRUISE","updates":3,"decision":"confirm","score":true}],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":1,"fail":2},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":0,"n":0,"window":12,"champion":null,"challenger":null,"generation":0,"rollbacks":0,"history":[],"question":"proof","estimate":null,"prior":null,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":9,"at":63902,"code":"resolved","who":["Process"],"retired":{"role":"Process","id":"pip-0dfa0a9f-6ea","parent":"pip-678cb945-6d1","lineage":"lin-d2169db8","generation":1,"start":1100,"end":91100,"used":7,"limit":8,"reason":"slow","action":"CRUISE","updates":3,"decision":"confirm","score":true},"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-678cb945-6d1","lineage":"lin-d2169db8","born":1,"limit":8,"children":[],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":1,"fail":2},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":0,"n":0,"window":12,"champion":null,"challenger":null,"generation":0,"rollbacks":0,"history":[],"question":"proof","estimate":null,"prior":null,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":10,"at":65002,"code":"end","who":[],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":false,"parent":"pip-678cb945-6d1","lineage":"lin-d2169db8","born":0,"limit":8,"children":[],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":1,"fail":2},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":0,"n":0,"window":12,"champion":null,"challenger":null,"generation":0,"rollbacks":0,"history":[],"question":"proof","estimate":null,"prior":null,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}}],"initial":0},{"label":"Adaptation","frames":[{"id":4,"at":1000,"code":"inquiry_sample","who":[],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-5c76481a-095","lineage":"lin-53548cf3","born":0,"limit":8,"children":[],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":1,"n":1,"window":12,"champion":null,"challenger":null,"generation":0,"rollbacks":0,"history":[],"question":"proof","estimate":50,"prior":50,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":24,"at":6000,"code":"inquiry_sample","who":[],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-5c76481a-095","lineage":"lin-53548cf3","born":0,"limit":8,"children":[],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":6,"n":6,"window":12,"champion":null,"challenger":null,"generation":0,"rollbacks":0,"history":[],"question":"proof","estimate":57,"prior":57,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":48,"at":12000,"code":"inquiry_test","who":[],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-5c76481a-095","lineage":"lin-53548cf3","born":0,"limit":8,"children":[],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":12,"n":0,"window":12,"champion":null,"challenger":"proof","generation":0,"rollbacks":0,"history":[{"event":"test","topic":"proof","base":0.29392321012978134,"score":0.147252426839265,"batch":1}],"question":"proof","estimate":54,"prior":54,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":72,"at":18000,"code":"inquiry_sample","who":[],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-5c76481a-095","lineage":"lin-53548cf3","born":0,"limit":8,"children":[],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":18,"n":6,"window":12,"champion":null,"challenger":"proof","generation":0,"rollbacks":0,"history":[{"event":"test","topic":"proof","base":0.29392321012978134,"score":0.147252426839265,"batch":1}],"question":"proof","estimate":53,"prior":53,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":96,"at":24000,"code":"inquiry_adopt","who":[],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-5c76481a-095","lineage":"lin-53548cf3","born":0,"limit":8,"children":[],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":24,"n":0,"window":12,"champion":"proof","challenger":null,"generation":1,"rollbacks":0,"history":[{"event":"test","topic":"proof","base":0.29392321012978134,"score":0.147252426839265,"batch":1},{"event":"adopt","topic":"proof","base":0.26322647573026264,"score":0.028622307791590692,"batch":2}],"question":"proof","estimate":52,"prior":52,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":103,"at":26000,"code":"anticipate","who":["Learning"],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-5c76481a-095","lineage":"lin-53548cf3","born":1,"limit":8,"children":[{"role":"Learning","id":"pip-2a4aea34-2f8","parent":"pip-5c76481a-095","lineage":"lin-53548cf3","generation":1,"start":26000,"end":116000,"used":1,"limit":12,"reason":"anticipate","action":"CRUISE","updates":0,"decision":"verify","score":null}],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":0,"fail":0},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":25,"n":1,"window":12,"champion":"proof","challenger":null,"generation":1,"rollbacks":0,"history":[{"event":"test","topic":"proof","base":0.29392321012978134,"score":0.147252426839265,"batch":1},{"event":"adopt","topic":"proof","base":0.26322647573026264,"score":0.028622307791590692,"batch":2}],"question":"proof","estimate":13,"prior":52,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":127,"at":30000,"code":"inquiry_sample","who":["Learning"],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-5c76481a-095","lineage":"lin-53548cf3","born":1,"limit":8,"children":[{"role":"Learning","id":"pip-6ca93ec5-983","parent":"pip-5c76481a-095","lineage":"lin-53548cf3","generation":1,"start":30000,"end":120000,"used":2,"limit":12,"reason":"anticipate","action":"CRUISE","updates":1,"decision":"verify","score":false}],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":1,"fail":2},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":30,"n":6,"window":12,"champion":"proof","challenger":null,"generation":1,"rollbacks":0,"history":[{"event":"test","topic":"proof","base":0.29392321012978134,"score":0.147252426839265,"batch":1},{"event":"adopt","topic":"proof","base":0.26322647573026264,"score":0.028622307791590692,"batch":2}],"question":"proof","estimate":11,"prior":52,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":160,"at":36000,"code":"inquiry_keep","who":["Learning"],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-5c76481a-095","lineage":"lin-53548cf3","born":1,"limit":8,"children":[{"role":"Learning","id":"pip-0785385a-27f","parent":"pip-5c76481a-095","lineage":"lin-53548cf3","generation":1,"start":36000,"end":126000,"used":2,"limit":12,"reason":"anticipate","action":"CRUISE","updates":1,"decision":"verify","score":false}],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":2,"fail":4},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":36,"n":0,"window":12,"champion":"proof","challenger":null,"generation":1,"rollbacks":0,"history":[{"event":"test","topic":"proof","base":0.29392321012978134,"score":0.147252426839265,"batch":1},{"event":"adopt","topic":"proof","base":0.26322647573026264,"score":0.028622307791590692,"batch":2},{"event":"keep","topic":"proof","base":0.2580296903749513,"score":0.012386805627914518,"batch":3}],"question":"proof","estimate":10,"prior":51,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":193,"at":42000,"code":"inquiry_sample","who":["Learning"],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-5c76481a-095","lineage":"lin-53548cf3","born":1,"limit":8,"children":[{"role":"Learning","id":"pip-25b70000-929","parent":"pip-5c76481a-095","lineage":"lin-53548cf3","generation":1,"start":42000,"end":132000,"used":2,"limit":12,"reason":"anticipate","action":"SPIKE_EFFORT","updates":1,"decision":"verify","score":false}],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":3,"fail":6},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":42,"n":6,"window":12,"champion":"proof","challenger":null,"generation":1,"rollbacks":0,"history":[{"event":"test","topic":"proof","base":0.29392321012978134,"score":0.147252426839265,"batch":1},{"event":"adopt","topic":"proof","base":0.26322647573026264,"score":0.028622307791590692,"batch":2},{"event":"keep","topic":"proof","base":0.2580296903749513,"score":0.012386805627914518,"batch":3}],"question":"proof","estimate":16,"prior":49,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":226,"at":48000,"code":"inquiry_withdraw","who":["Learning"],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":true,"parent":"pip-5c76481a-095","lineage":"lin-53548cf3","born":1,"limit":8,"children":[{"role":"Learning","id":"pip-5b2a739a-d24","parent":"pip-5c76481a-095","lineage":"lin-53548cf3","generation":1,"start":48000,"end":138000,"used":2,"limit":12,"reason":"anticipate","action":"FORAGE_LIBRARY","updates":1,"decision":"verify","score":false}],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":4,"fail":8},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":48,"n":0,"window":12,"champion":null,"challenger":null,"generation":1,"rollbacks":1,"history":[{"event":"test","topic":"proof","base":0.29392321012978134,"score":0.147252426839265,"batch":1},{"event":"adopt","topic":"proof","base":0.26322647573026264,"score":0.028622307791590692,"batch":2},{"event":"keep","topic":"proof","base":0.2580296903749513,"score":0.012386805627914518,"batch":3},{"event":"withdraw","topic":"proof","base":0.2557821733822781,"score":0.6778062391438257,"batch":4}],"question":"proof","estimate":26,"prior":49,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}},{"id":229,"at":48000,"code":"end","who":[],"retired":null,"variant":"inspect","mode":"protector","paused":false,"available":true,"learning":true,"storageError":false,"running":false,"parent":"pip-5c76481a-095","lineage":"lin-53548cf3","born":0,"limit":8,"children":[],"stats":{"Browser":{"pass":0,"fail":0},"Credential":{"pass":0,"fail":0},"Process":{"pass":0,"fail":0},"Learning":{"pass":4,"fail":8},"hint":{"pass":0,"fail":0},"control":{"pass":0,"fail":0},"inspect":{"pass":0,"fail":0},"alternate":{"pass":0,"fail":0}},"evolution":{"arms":{"baseline":{"n":0,"passes":0},"guided":{"n":0,"passes":0},"offspring":{"n":0,"passes":0}},"depth":0,"population":0,"pending":0,"formed":0,"retired":0,"compared":0,"tested":0,"observations":0,"used":0,"gains":0},"inquiry":{"goal":"accuracy","total":48,"n":0,"window":12,"champion":null,"challenger":null,"generation":1,"rollbacks":1,"history":[{"event":"test","topic":"proof","base":0.29392321012978134,"score":0.147252426839265,"batch":1},{"event":"adopt","topic":"proof","base":0.26322647573026264,"score":0.028622307791590692,"batch":2},{"event":"keep","topic":"proof","base":0.2580296903749513,"score":0.012386805627914518,"batch":3},{"event":"withdraw","topic":"proof","base":0.2557821733822781,"score":0.6778062391438257,"batch":4}],"question":"proof","estimate":null,"prior":null,"policy":{"chance":50,"h":{"n":0,"rate":0.5,"effort":0},"c":{"n":0,"rate":0.5,"effort":0},"enough":false}}}],"initial":0,"inquiry":true}]}).show();</script></body></html>

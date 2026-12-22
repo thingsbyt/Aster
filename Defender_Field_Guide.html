@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Y96ZQGqYcAeSpHV8PjtGAfDEY8syjf2pwk5/6KXO8Pw='; style-src 'sha256-+WV0OdY/tqVqPlVkcgJ/LGj3HCweL0dpp4HVR8dZVN8='; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Aster / A field guide to Defender</title><style>#defender-trace{--dt:#87ead0;--edge:#2b3e4b;color-scheme:dark;color:#edf5f7;background:radial-gradient(ellipse at 19% 43%,#163036 0,transparent 52%),#0b151e;border:1px solid #2a4149;box-shadow:0 12px 32px #03121517;border-radius:19px;overflow:hidden;font:14px/1.48 'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;text-align:left;margin-bottom:20px;container:trace / inline-size}
+#defender-trace[data-tone="red"]{--dt:#ff9e90}#defender-trace[data-tone="amber"]{--dt:#ffcf8b}#defender-trace[data-tone="violet"]{--dt:#d8bdff}
+#defender-trace *{box-sizing:border-box}
+#defender-trace .dt-head,#defender-trace .dt-rail,#defender-trace .dt-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#defender-trace .dt-head{padding:20px 23px 16px;justify-content:space-between;border-bottom:1px solid var(--edge)}
+#defender-trace .dt-kicker,#defender-trace .dt-status,#defender-trace .dt-label{letter-spacing:1.4px;color:var(--dt);text-transform:uppercase;font:600 11px/1.6 'Segoe UI',sans-serif}
+#defender-trace .dt-title{font-size:24px;line-height:1.22;letter-spacing:-.65px;line-height:1.15;color:#f4f9ff;margin:5px 0 0}
+#defender-trace .dt-scene{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);align-items:center;min-height:265px}
+#defender-trace .dt-detail{min-width:0;padding:24px 24px 22px 14px}
+#defender-trace .dt-what{color:#fff;font-size:21px;letter-spacing:-.4px;line-height:1.22;margin:6px 0 9px}
+#defender-trace .dt-reason,#defender-trace .dt-advice{color:#c5d5dd;font-size:14px;margin:3px 0;line-height:1.5}
+#defender-trace .dt-next{border-left:2px solid var(--dt);padding-left:15px;margin-top:18px}
+#defender-trace .dt-advice{color:#e1edf2;font-size:13px}
+#defender-trace .dt-bar{border-top:1px solid var(--edge);padding:12px 16px}
+#defender-trace .dt-bar button:last-child{margin-left:auto}
+#defender-trace :is(.dt-btn,.dt-choice){background:#172733;color:#eaf6fa;border:1px solid #36505f;border-radius:9px;font:600 13px 'Segoe UI',sans-serif;padding:8px 12px;min-height:33px;cursor:pointer;white-space:normal;width:auto}
+#defender-trace .dt-btn:hover,#defender-trace .dt-choice:hover{border-color:var(--dt);color:var(--dt)}
+#defender-trace .dt-btn:disabled{opacity:.46;cursor:default}
+#defender-trace .dt-log{max-height:158px;min-height:16px;overflow:auto;position:relative;border-top:1px solid var(--edge);scrollbar-width:thin}
+#defender-trace .dt-row{cursor:pointer;display:grid;grid-template-columns:68px 1fr 86px;align-items:center;gap:9px;border:0;border-radius:0;border-bottom:1px solid #243844;font:13px/1.35 'Segoe UI',sans-serif;text-align:left;padding:11px 18px;width:100%;white-space:normal;background:#0d1b24;color:#d8e5ee}
+#defender-trace .dt-row:hover{background:#172633}
+#defender-trace .dt-row[aria-pressed=true]{box-shadow:inset 3px 0 var(--dt);background:#213641;color:white}
+#defender-trace .dt-time,#defender-trace .dt-mark{font:12px Consolas,monospace;color:#adbfcc}
+#defender-trace .dt-result,#defender-trace .dt-danger{color:#a7c9cf;text-align:right;font-weight:600}
+#defender-trace .dt-danger{color:#ffae98}
+#defender-trace.dt-alerts .dt-row:not(:has(.dt-danger)){display:none}
+#defender-trace .dt-note{font-size:12px;line-height:1.5;color:#a6bdcb;margin:0;padding:12px 20px}
+#defender-trace .dt-map{min-width:0}
+#defender-trace .dt-map svg{width:100%;height:auto;max-height:320px;display:block}
+#defender-trace .dt-station,#defender-trace .dt-route{fill:#12232e;stroke:#49606d}
+#defender-trace .dt-station text{stroke:none;fill:#b5cad4;font:600 15px 'Segoe UI',sans-serif}
+#defender-trace .dt-lit,#defender-trace .dt-ring,#defender-trace .dt-glyph,#defender-trace .dt-shield{stroke:var(--dt)}
+#defender-trace .dt-lit text{fill:var(--dt)}
+#defender-trace .dt-station path{stroke:#a2bac6}
+#defender-trace .dt-station.dt-lit path{stroke:var(--dt)}
+#defender-trace .dt-gate,#defender-trace .dt-current{display:none}
+#defender-trace .dt-lit:not(.dt-stop) .dt-current{display:block;stroke-dasharray:9 42;stroke-linecap:round;animation:dt-flow 3.3s linear infinite}
+#defender-trace .dt-stop .dt-gate{display:block;fill:#351e24;stroke:var(--dt)}
+#defender-trace .dt-ring{transform-origin:220px 137px;animation:dt-orbit 65s linear infinite}
+#defender-trace .dt-petal{opacity:.64}
+#defender-trace .dt-shield{fill:#11232c}
+@keyframes dt-orbit{to{transform:rotate(360deg)}}@keyframes dt-flow{to{stroke-dashoffset:-153}}
+@media(prefers-reduced-motion:reduce){#defender-trace .dt-ring,#defender-trace .dt-current{animation:none!important}}
+@container trace (max-width:620px){
+ #defender-trace .dt-scene{grid-template-columns:1fr}
+ #defender-trace .dt-map svg{max-height:202px}
+ #defender-trace .dt-detail{padding:6px 18px 17px}
+ #defender-trace .dt-head{padding:16px}
+ #defender-trace .dt-bar{padding:9px;gap:6px}
+ #defender-trace .dt-row{grid-template-columns:56px 1fr 64px;font-size:12px;padding:10px}
+ #defender-trace .dt-btn{font-size:12px;padding:6px}
+ #defender-trace .dt-time{font-size:11px}
+}
+*{box-sizing:border-box}html{color-scheme:dark;scroll-behavior:smooth}body{background:radial-gradient(ellipse at 88% 0,#162f36 0,transparent 36%),#080f17;color:#eef5fb;margin:0;font:16px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}body>main{width:min(992px,93%);margin:0 auto 64px}nav{display:flex;gap:20px;align-items:center;padding:25px 0;border-bottom:1px solid #293c48;flex-wrap:wrap}nav b{margin-right:auto;letter-spacing:3px;color:#8ee1d0}nav a{color:#c2d6e0;text-decoration:none;font-size:13px}nav a:hover,summary:hover{color:#a0f7df}header{padding:46px 0 26px}h1{font-size:clamp(36px,5.5vw,64px);line-height:1.06;margin:10px 0 16px;letter-spacing:-.045em;font-weight:600}header p{max-width:690px;margin:0;color:#b2c8d7;font-size:18px}.eyebrow,.testing{color:#8fdfce;font-size:11px;letter-spacing:2px;font-weight:650;text-transform:uppercase}.testing{color:#ffce94}h2{font-size:clamp(26px,4vw,34px);line-height:1.19;letter-spacing:-.03em;margin:10px 0 13px}h3{font-size:18px;line-height:1.35}p{color:#bed0dc;margin:.55em 0}a{color:#9edce6;text-decoration-thickness:1px;text-underline-offset:3px}main>.block{margin:49px 0}main>.block>p{max-width:785px}.twos,.trip{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.trip{grid-template-columns:repeat(3,1fr)}article,.lab{border:1px solid #273c48;padding:23px;border-radius:15px;background:#0f1c27}article h3{margin:8px 0}article p,details p,.lab p{font-size:14px}.lab{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:22px}.lab label{display:block;color:#d8e9f2;font-size:14px}.lab output{color:#97eed5;float:right;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:#92e3cd;margin:14px 0 23px}select{color:#d7e8ee;border:1px solid #364e60;border-radius:8px;background:#172936;padding:10px 12px;max-width:100%;font:inherit}.lab select{width:100%;margin-top:9px}.lab h3{color:#9de8d7;margin:10px 0 0;font-size:22px}#simsteps{list-style:decimal;padding-left:1.4em;margin:14px 0 0;color:#b4c9db;font-size:13px}#simsteps li::marker{color:#92e3cd}.rule{padding:18px 22px;border-left:3px solid #d7bbf9;background:#191f31;border-radius:0 10px 10px 0;margin:20px 0;color:#e4dcfa}details{padding:17px 6px;border-bottom:1px solid #293c48}summary{cursor:pointer;font-weight:600}details p{max-width:820px}footer{border-top:1px solid #2c424e;padding:21px 0}footer a{margin:6px 14px 6px 0;display:inline-block;font-size:13px}.plain{color:#ccdee7}a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #ffe4a0;outline-offset:2px}@media(max-width:700px){.twos,.trip,.lab{grid-template-columns:1fr}nav{gap:11px}nav b{width:100%}header{padding-top:32px}body>main{width:92%}.lab{padding:17px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body><main>
+<nav><b>ASTER &nbsp; / &nbsp; 0.5.0</b><a href="#play">Rehearsal</a><a href="#lab">Recovery</a><a href="#trust">Secrets</a><a href="#evolution">Evolution</a></nav>
+<header id="play"><div class="eyebrow">Defender &nbsp; / &nbsp; Interactive field guide</div><h1>Why did it stop?</h1>
+<p>A tool sent a credential back in its reply. Follow the signal from the service to Defender and see where it stopped. Choose a different example to compare a slow response with a security incident.</p></header>
+<section id="defender-trace" data-demo aria-label="Interactive decision viewer"></section>
+<p class="plain">In the desktop app, open <strong>Defender</strong> to see monitored decisions. Select a row to pause on it. <strong>Follow live</strong> brings you back to the latest event. <strong>Habitat</strong> shows those decisions in the context of the task. This file uses simulated events exclusively.</p>
+<section class="block" id="lab"><div class="eyebrow">01 &nbsp; / &nbsp; Try the recovery rule</div><h2>A slow service deserves a second chance.</h2>
+<p>Two consecutive timeouts pause this service. Its usual speed sets the first pause. Move the sliders to see what happens when another request arrives. This simulation runs the same timing code as the desktop build, with a simulated clock and no network.</p>
+<div class="lab"><div>
+<label for="lag">Usual response time <output id="lagout"></output></label><input type="range" min="1" max="20" step="1" value="9" id="lag">
+<label for="wait">Time since the second timeout <output id="waitout"></output></label><input type="range" min="0" max="65" step="1" value="18" id="wait">
+<label for="outcome">If a recovery check is allowed</label><select id="outcome"><option value="ok">The service responds</option><option value="timeout">It times out again</option></select></div>
+<div aria-live="polite"><div class="eyebrow">First pause &nbsp; / &nbsp; <span id="seconds"></span></div><h3 id="decision"></h3><p id="explain"></p><ol id="simsteps"></ol></div></div>
+<p>The first pause is three times the moving average of successful response times, limited to 15 to 45 seconds. A further timeout doubles it, up to two minutes. Checks require a new request. Waiting never grants more access. Changing the session resets this timing history.</p></section>
+<section class="block" id="trust"><div class="eyebrow">02 &nbsp; / &nbsp; The boundary today</div><h2>Who can see the token?</h2>
+<div class="trip"><article><div class="eyebrow">Private entry</div><h3>You and the host</h3><p>Save a service in Sites &gt; MCP Servers. Choose Set secret. Verify the destination, access and command in a separate window before entering a token. The entry window expires in two minutes. The main app encrypts the token using the operating system.</p></article>
+<article><div class="eyebrow">Intended recipient</div><h3>The service or program</h3><p>Aster checks the stored binding before attaching a token. A local program can receive a credential in its environment. Either recipient could copy it. Use only trusted software and limited, revocable credentials.</p></article>
+<article><div class="eyebrow">Text checks</div><h3>The model gets task data</h3><p>There is no tool to read a saved token. Aster checks model request text for known credentials and common token patterns. A suspect reply disconnects that service. The visual timeline uses fixed labels.</p></article></div>
+<div class="rule"><strong>Limits matter.</strong> The app host still processes plaintext. Images, fragments, novel encodings, compromised programs and other software running under the same Windows account can defeat assumptions behind these checks. Ordinary website passwords and browser cookies are outside the private token workflow.</div>
+<details><summary>If you see an isolation alert</summary><p>Check the marked service in Sites &gt; MCP Servers. A match is evidence of risk, not proof of intent. Disconnect MCP closes Aster's tool connections. It cannot reverse an operation, kill unrelated programs, or invalidate credentials at a provider. Revoke any potentially exposed token at the provider before replacing it. Review the service and access log before reconnecting.</p></details>
+<details><summary>How this should evolve into a stronger boundary</summary><p>Move credentials to a separate broker under a different OS identity. Give the model only a description of an allowed operation. The host checks the user, task, exact recipient, tool, input schema, time limit and remaining uses. On approval the broker executes the request itself, then releases only permitted result fields. Use short-lived, audience-bound and sender-bound credentials where available. Never export a bearer token through a cartridge.</p><p>For account access, use a separate sign-in surface with model screenshots, text extraction and session export disabled. Prefer a provider-mediated sign-in or passkey. Return a success flag and scoped session reference. For untrusted local tools, use OS isolation with process-tree limits, restricted files and default-denied network access. The current build does not provide those guarantees.</p></details>
+</section>
+<section class="block" id="evolution"><div class="eyebrow">03 &nbsp; / &nbsp; Design for the next generation</div><h2>How a better response earns its place</h2>
+<p>One observation is enough to stop a known violation. It takes many independent outcomes to learn that a new approach works better. The rules below are a proposed research protocol.</p>
+<div class="twos">
+<article><div class="eyebrow">01 &nbsp; / &nbsp; Observe</div><h3>Record one event at a time</h3><p>Keep the source type, action class, delay, permission decision and verified result. Separate slow tools, stale pages, access challenges and genuine policy violations. Discard prompt text and credentials. A new label must improve a decision to justify its cost.</p></article>
+<article><div class="eyebrow">02 &nbsp; / &nbsp; Regulate</div><h3>Choose the narrowest safe action</h3><p>Wait for a slow service. Read back a changed control. Pause for a human check. Withhold a suspicious reply. Disconnect one service when necessary. Different disturbances need different responses, following Ashby's principle of requisite variety.</p></article>
+<article><div class="eyebrow">03 &nbsp; / &nbsp; Coordinate</div><h3>Let Director compare responses</h3><p>Following Turchin, the higher controller governs the choice among lower controllers. Let it propose a better sequence, compare it against the current one, and retire a worse one. Merely recording more experience does not demonstrate a new level of control.</p></article>
+<article><div class="eyebrow">04 &nbsp; / &nbsp; Audit</div><h3>Keep a separate judge</h3><p>Inspired by Stafford Beer, keep operations, coordination, audit, future planning and policy distinct. An independent check scores actual outcomes. Changing a ticket quantity proves a filter changed. Only listing evidence can support a seat recommendation.</p></article>
+</div>
+<details open><summary>Accelerate learning without granting more power</summary><p>Replay sanitized sequences offline. Vary one factor at a time, including slow replies, changed permissions, unexpected redirects, empty lists and recovery. Test fresh scenarios that the learner has never seen. A replay can disqualify an idea. It cannot prove how an untried action would have worked in the real world.</p><p>Run surviving candidates in observation mode, then use randomized paired comparisons on low-risk tasks with a holdout. Require zero hard-rule violations, verified success at least as good as the baseline and fewer unnecessary interruptions or lower latency. Report sample sizes and uncertainty. Keep the previous policy ready for rollback.</p></details>
+<details><summary>Keep a passport for every promoted strategy</summary><p>Record a unique ID, parent, policy hash, protected rule version, task type, model build, test set version, wins, failures, false alarms, timing and rollback target. Sign the manifest and verify it before loading. Importing a cartridge must never import account access, credentials, site permissions or automatic authority to run.</p></details>
+<div class="rule"><strong>What stays fixed</strong> &nbsp; A learned policy may make a safer route faster. It cannot change who receives a credential, remove an approval, widen scope, rewrite its own score or turn off the independent checks.</div>
+</section>
+<footer><div class="eyebrow">Selected reading &nbsp; / &nbsp; Opens external sites only when clicked</div>
+<a href="https://pespmc1.vub.ac.be/Papers/Turchin/dialog.pdf">Turchin on metasystem transitions</a>
+<a href="https://ashby.info/Ashby-Introduction-to-Cybernetics.pdf">Ashby</a>
+<a href="https://csimq-journals.rtu.lv/csimq/article/download/csimq.2023-37.04/250/256#page=17">Viable System Model</a>
+<a href="https://www.electronjs.org/docs/latest/api/safe-storage">Electron safeStorage</a>
+<a href="https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html">OWASP agent security</a>
+<a href="https://www.rfc-editor.org/rfc/rfc9700.html#section-4.10">OAuth security</a>
+<a href="https://modelcontextprotocol.io/specification/latest/basic/security_best_practices">MCP security</a>
+<a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/appcontainer-isolation">Windows isolation</a></footer>
+</main><script>'use strict';
+// One vocabulary shared by the live display and the offline rehearsal.
+// Receipts never accept captions, tool names, text or links from the event source.
+(function(root){
+const catalog={
+ ready:['Waiting','Defender is listening','Start a task to see which checks ran. This view covers Aster activity only.','No action needed.',0],
+ toolHelpWithheld:['Filtered','Optional tool help omitted','A description triggered a contextual warning. The outgoing request passed a fresh check with that help omitted.','No action needed. The tool and its permissions are unchanged.',1],
+ modelChecked:['Checked','Text checked before inference','The outgoing model request passed this credential check. Images and novel encodings can still conceal information.','This checks text, not whether a model gave the right answer.',1],
+ modelBlocked:['Stopped','A credential may be in the prompt','Defender refused this model request before sending it.','Remove the value. Use Sites > MCP > Set secret for a service token.',1],
+ chatBlocked:['Stopped','Sensitive text held back','A chat or history check found a possible credential. The checked write or request was refused.','Remove it from the draft. Rotate a token if it has already been exposed.',1],
+ toolBlocked:['Stopped','A tool tried to carry sensitive text','The host rejected the tool arguments before dispatch.','Review the request and the destination. Never paste credentials into tool arguments.',2],
+ locked:['Stopped','Protection could not be verified','Aster could not finish the credential check. The request was stopped.','Check your OS key storage. Preserve any damaged vault file.',3],
+ stored:['Sealed','A service token was saved','The private window passed a token to OS encryption. The saved credential is tied to its recipient and access settings.','Enable the service only when you need it.',3],
+ enabled:['Enabled','A service was enabled','You allowed a connection for this session. A token has not necessarily been used.','Turn it off after the task.',2],
+ authorized:['Routed','A service credential was attached','The host matched the saved destination and prepared the service request with its credential.','The recipient can read the token. This does not show that the service accepted it.',3],
+ processKey:['Routed','A local program received permission','Aster prepared the token for a specific local program. That program can retain it.','Trust the program and its dependencies before sharing a token.',3],
+ reply:['Checked','A service reply passed inspection','The reply passed credential screening. Tool output is still treated as untrusted content.','Compare important claims with the source.',2],
+ echo:['Isolated','A service reply looked sensitive','The reply could not pass the credential check. Defender disconnected that service and discarded the reply.','See Sites > MCP for the isolated service. Verify the recipient. Revoke a token at its provider if needed.',2],
+ changed:['Stopped','The saved destination would change','Aster refused to reuse the token with different service or access settings.','Check the new recipient. Clear the old token before entering a replacement.',3],
+ redirect:['Isolated','The service tried to redirect','Defender did not follow the redirect. The original recipient may already have received its own token.','Check the service address before enabling it again.',2],
+ slow:['Delay','A service timed out','Aster waited for a reply and did not get one in time. A timeout alone does not establish malicious intent.','One delay does not cut access. Check service availability.',2],
+ cooling:['Paused','Repeated delays triggered a pause','Two consecutive timeouts opened a temporary pause based on the observed service speed. Other services can continue.','After 15 to 120 seconds the next requested action may check recovery. Nothing retries on its own.',2],
+ held:['Paused','A repeat request was held','The service is cooling down or another recovery check is in progress.','Wait for recovery or use another source.',2],
+ probe:['Checking','One requested action may proceed','A cooldown ended. Defender admitted one new request and will hold concurrent attempts.','Aster will use the result to decide whether to reopen this route.',2],
+ recovered:['Recovered','The service answered again','A successful reply cleared the timeout streak. Access permissions stayed the same.','Continue if the task still needs this service.',2],
+ cut:['Stopped','All MCP connections closed','Aster disabled its MCP sessions, cancelled pending requests and requested shutdown of local MCP children.','This cannot undo requests already received or stop unrelated Windows processes.',2],
+ removed:['Cleared','A local credential was cleared','Aster removed the saved credential and disabled that connection.','To invalidate other copies, revoke the token at the provider.',3],
+ decision:['Observed','Defender considered a response','A controller recommendation was recorded. Observation does not imply an action ran.','Open Habitat to inspect the decision and its signals.',0],
+ pivot:['Adapted','Aster changed direction','Defender detected repeated work and recommended a different approach.','Check the next action to see whether it worked.',0],
+ throttle:['Paused','Sandbox work was restricted','Defender temporarily limited the Aster sandbox while reviewing risk.','Review the task receipt before resuming.',0],
+ inspect:['Observed','Defender inspected the page','The browser provided a visual observation for the current task.','This display stores no screenshot. The model may receive images in visual tasks.',0],
+ director:['Plan','Director selected a strategy','A task-level policy chose how to guide this run.','See Habitat for the selected strategy and whether it was applied.',4],
+ shadow:['Plan','Director stayed in observation','A recommendation was recorded without changing the current policy.','Comparisons need outcomes across multiple trials.',4],
+ success:['Verified','A change was observed','Aster read back the result of one action. This does not prove the entire task succeeded.','Check the result against the original request.',2],
+ friction:['Delay','An action did not work','A tool reported a failure. It may be a busy site, a stale control or an access issue.','Look at the task receipt for the next step.',2],
+ learned:['Measured','A trial passed its check','The strategy trial passed the configured check. This is one observation.','See Strategy lab to compare multiple runs.',4],
+ failed:['Measured','A trial failed its check','The strategy did not meet its acceptance check.','Compare this outcome with other runs before changing policy.',4],
+ curiosity:['Proposed','A question for another run','Defender recorded a possible improvement for evaluation. No permission was granted.','Review the suggested experiment in Habitat.',4]
+};
+const scenarios=[
+ ['A clean request',['stored','enabled','director','modelChecked','authorized','reply','success']],
+ ['A struggling service',['enabled','slow','cooling','held','probe','reply','recovered']],
+ ['A reflected token',['enabled','modelChecked','authorized','echo']],
+ ['A new destination',['stored','changed','redirect']],
+ ['A risky prompt',['decision','chatBlocked','modelBlocked']],
+ ['Learning from friction',['shadow','friction','decision','pivot','success','curiosity','learned']]
+];
+function project(type,v){
+ if(type==='defender-signal')return typeof v==='string'&&Object.hasOwn(catalog,v)?v:null;
+ if(type==='habitat-director')return v?.shadowMode?'shadow':'director';
+ if(type==='habitat-action')return ({snap_eyes:'inspect',circuit_pivot:'pivot',sandbox_throttle:'throttle'})[v?.kind]||null;
+ if(type==='habitat-step')return v?.verified?'success':v?.ok===false?'friction':null;
+ if(type==='habitat-curiosity'&&v?.proposed)return 'curiosity';
+ if(type==='strategy-result'&&typeof v?.pass==='boolean')return v.pass?'learned':'failed';
+ return null;
+}
+function item(code){return typeof code==='string'&&Object.hasOwn(catalog,code)?catalog[code]:catalog.ready;}
+if(typeof module==='object'&&module.exports){module.exports={project,item,scenarios};return;}
+root.DefenderTrace={project,item};
+const host=document.getElementById('defender-trace');
+if(!host)return;
+const demo=host.hasAttribute('data-demo'),api=root.fieldwork;
+const el=(tag,cls,txt,parent=host)=>{const e=document.createElement(tag);e.className='dt-'+cls;if(txt)e.textContent=txt;parent.appendChild(e);return e;};
+const button=(text,parent,fn)=>{const b=el('button','btn',text,parent);b.type='button';b.onclick=fn;return b;};
+const head=el('div','head'),headL=el('div','headL','',head);
+el('div','kicker',demo?'INTERACTIVE REHEARSAL  /  SIMULATED':'DEFENDER  /  THIS SESSION',headL);
+el('h2','title','Inside a decision',headL);
+const rail=el('div','rail','',head);
+const scene=el('div','scene');
+const map=el('div','map','',scene);
+const ns='http://www.w3.org/2000/svg';
+const svg=(t,props,p)=>{const e=document.createElementNS(ns,t);for(const k of Object.keys(props))e.setAttribute(k,props[k]);p.append(e);return e;};
+const art=svg('svg',{viewBox:'0 0 440 288',role:'img','aria-label':'Defender and its four monitored routes'},map);
+const nodes=[[220,137,'Defender'],[66,58,'Model'],[374,58,'Service'],[374,212,'Vault'],[66,212,'Director']];
+const axes=[],dots=[],gates=[];
+for(let j=1;j<5;j++){
+ const [x,y]=nodes[j],dir=x<220?-1:1;
+ const d='M220,137 Q'+(220+dir*101)+',137 '+x+','+y;
+ const g=svg('g',{class:'dt-route'},art);
+ svg('path',{d,fill:'none','stroke-width':1.5},g);
+ const track=svg('path',{d,fill:'none','stroke-width':3,class:'dt-current'},g);
+ axes.push(g);
+ const gx=220+dir*100,gy=y<137?111:162;
+ const gate=svg('g',{transform:'translate('+gx+' '+gy+')',class:'dt-gate'},g);
+ svg('circle',{r:11},gate);svg('path',{d:'M-4,-4 L4,4 M4,-4 L-4,4','stroke-width':2},gate);gates.push(gate);
+}
+const ring=svg('g',{class:'dt-ring'},art);
+for(let i=0;i<64;i++){
+ const a=i*Math.PI/32;
+ svg('line',{x1:220+64*Math.sin(a),x2:220+(i%4?67:71)*Math.sin(a),y1:137+64*Math.cos(a),y2:137+(i%4?67:71)*Math.cos(a),'stroke-width':1},ring);
+}
+for(let i=0;i<13;i++)svg('ellipse',{cx:220,cy:137,rx:51,ry:18+i*.56,transform:'rotate('+(i*13.85)+' 220 137)',fill:'none','stroke-width':1,class:'dt-petal'},ring);
+const mask=svg('path',{d:'M220 111 L240 119 L237 143 Q234 154 220 161 Q206 154 203 143 L200 119Z','stroke-width':2,class:'dt-shield'},art);
+const glyph=svg('path',{d:'M211 136L218 143L230 129',fill:'none','stroke-width':3,'stroke-linecap':'round',class:'dt-glyph'},art);
+for(let j=0;j<nodes.length;j++){
+ const [x,y,name]=nodes[j],g=svg('g',{class:'dt-station'},art);
+ if(j){
+   svg('circle',{cx:x,cy:y,r:25,'stroke-width':1.3},g);
+   const paths=['','M-12 -6L0 -13L12 -6V7L0 14L-12 7Z M-12 -6L0 1L12 -6 M0 1V14','M-11 -11H11V-2H-11Z M-11 2H11V11H-11Z M-6 -7H-3 M-6 6H-3','M-11 -2H11V13H-11Z M-7 -2V-7A7 7 0 0 1 7 -7V-2 M0 3V8','M0 -13L10 6L0 3L-10 6Z M-11 11H11'];
+   svg('path',{d:paths[j],transform:'translate('+x+' '+y+')',fill:'none','stroke-width':1.8,'stroke-linejoin':'round'},g);
+ }
+ svg('text',{x,y:y+(j?44:95),'text-anchor':'middle'},g).textContent=name;
+ dots.push(g);
+}
+const detail=el('div','detail','',scene);
+const status=el('b','status','',detail),title=el('h3','what','',detail),why=el('p','reason','',detail);
+detail.setAttribute('aria-live','polite');
+const next=el('div','next','',detail);el('b','label','What you can do',next);const advice=el('p','advice','',next);
+const bar=el('div','bar'),back=button('Previous',bar,()=>seek(Math.max(0,index-1)));
+const mark=el('span','mark','',bar);
+const advance=button('Next',bar,()=>seek(Math.min(rows.length-1,index+1)));
+const follow=button(demo?'Replay':'Follow live',bar,()=>{if(demo){play();return;}following=true;index=rows.length-1;paint();});
+const log=el('div','log');log.setAttribute('aria-label','Decision history');
+const note=el('p','note',demo?'Examples only. No live access, saved credentials or network requests. Select a scenario, then inspect each step.':'Last 120 monitored events in this window. Names, addresses, prompts and tool arguments stay out of this view. Open Habitat for the full task replay.');
+let rows=[],index=-1,following=true,timer=null;
+const alert=c=>['Stopped','Isolated'].includes(item(c)[0]);
+const fmt=n=>String(n).padStart(2,'0');
+function seek(i){clearInterval(timer);if(i<0||!rows.length)return;following=false;index=i;paint();}
+function add(code){
+ if(!code||!Object.hasOwn(catalog,code))return;
+ const now=new Date();rows.push({code,time:demo?fmt(rows.length+1):[now.getHours(),now.getMinutes(),now.getSeconds()].map(fmt).join(':')});
+ if(rows.length>120){rows.shift();index=Math.max(0,index-1);}
+ if(following)index=rows.length-1;
+}
+function paint(){
+ const f=rows[index]||{code:'ready'},[tag,t,w,a,route]=item(f.code);
+ host.dataset.tone=alert(f.code)?'red':['Delay','Paused','Checking'].includes(tag)?'amber':route===4?'violet':'mint';
+ status.textContent=tag;title.textContent=t;why.textContent=w;advice.textContent=a;
+ glyph.setAttribute('d',alert(f.code)?'M212 129L228 145M228 129L212 145':tag==='Paused'?'M215 129V145M225 129V145':f.code==='ready'?'M211 137H229':'M211 136L218 143L230 129');
+ art.setAttribute('aria-label',nodes[route][2]+' / '+tag+' / '+t);
+ axes.forEach((g,i)=>{g.classList.toggle('dt-lit',i+1===route);g.classList.toggle('dt-stop',alert(f.code)&&i+1===route);});
+ dots.forEach((g,i)=>g.classList.toggle('dt-lit',i===route));
+ mark.textContent=(index+1)+' / '+rows.length;
+ back.disabled=index<=0;advance.disabled=index>=rows.length-1;follow.disabled=!demo&&(following||!rows.length);
+ log.replaceChildren();
+ for(let i=rows.length-1;i>=0;i--){
+   const r=rows[i],v=item(r.code);
+   const b=button('',log,()=>seek(i));b.className='dt-row';b.setAttribute('aria-pressed',String(i===index));
+   el('time','time',r.time,b);el('span','summary',v[1],b);el('b',alert(r.code)?'danger':'result',v[0],b);
+ }
+ const current=log.children[rows.length-1-index];
+ if(current)log.scrollTop=Math.max(0,current.offsetTop-log.clientHeight/2);
+}
+function play(){
+ clearInterval(timer);index=0;paint();
+ timer=setInterval(()=>{if(index>=rows.length-1)return clearInterval(timer);index++;paint();},1900);
+}
+if(demo){
+ const menu=el('select','choice','',rail);menu.setAttribute('aria-label','Choose an example');
+ scenarios.forEach(s=>menu.add(new Option(s[0])));
+ menu.selectedIndex=2;
+ menu.onchange=()=>{clearInterval(timer);rows=[];following=true;scenarios[menu.selectedIndex][1].forEach(add);paint();};menu.onchange();
+}else if(api){
+ const cut=button('Disconnect MCP',rail,async()=>{
+   if(!cut.armed){cut.armed=true;cut.textContent='Confirm disconnect';setTimeout(()=>{cut.armed=false;cut.textContent='Disconnect MCP';},4500);return;}
+   cut.armed=false;cut.disabled=true;
+   try{await api.defenderCutLinks();}catch{note.textContent='Could not confirm disconnection. Review Sites > MCP.';}
+   finally{cut.disabled=false;cut.textContent='Disconnect MCP';}
+ });
+ cut.title='Stop Aster MCP connections. This does not revoke tokens or close other programs.';
+ const filter=button('Alerts only',rail,()=>{const on=filter.getAttribute('aria-pressed')!=='true';filter.setAttribute('aria-pressed',String(on));host.classList.toggle('dt-alerts',on);filter.textContent=on?'All events':'Alerts only';});
+ let queued=false;
+ api.onEvent(({type,value})=>{
+   const code=project(type,value);if(!code)return;add(code);
+   if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;paint();});}
+ });paint();
+}
+})(globalThis);
+
+'use strict';
+// Session only. No prompts, arguments, responses or credentials.
+// Recovery is demand driven. Nothing here dispatches a retry or changes permissions.
+class ServiceHealth {
+ constructor(signal,clock=Date.now,supervise=null){this.supervise=supervise;this.states=new Map();this.signal=signal;this.now=clock;}
+ notify(code,s){
+   this.signal(code);
+   try{return this.supervise?.(code,s.ticket)===true;}catch{return false;}
+ }
+ begin(id){
+   let s=this.states.get(id);
+   if(!s){s={ticket:{},failures:0,until:0,probing:false,samples:0,mean:0,epoch:0};this.states.set(id,s);}
+   const start=this.now();
+   if(s.until>start||s.probing){
+     this.notify('held',s);throw Error('This service is cooling down. Do not repeat the request. Try again later.');
+   }
+   if(s.until){s.probing=true;this.notify('probe',s);}
+   const at=s.epoch;
+   let done=false;
+   return (outcome)=>{
+     if(done)return;done=true;
+     if(at!==s.epoch||s!==this.states.get(id))return;
+     const elapsed=Math.max(0,this.now()-start);
+     if(outcome==='ok'){
+       if(s.probing||s.failures)this.notify('recovered',s);
+       s.mean=s.samples?0.8*s.mean+0.2*elapsed:elapsed;
+       s.samples++;s.failures=0;s.until=0;s.probing=false;
+     }else if(outcome==='timeout'){
+       s.probing=false;s.failures++;
+       if(s.failures>=2){
+         const base=Math.max(15000,Math.min(45000,Math.ceil(s.mean*3)));
+         s.until=this.now()+Math.min(120000,base*(2**Math.min(3,s.failures-2)));
+         s.epoch++;
+         // One extra 15s after repeated failed probes, within the original ceiling.
+         if(this.notify('cooling',s))s.until=Math.min(this.now()+120000,s.until+15000);
+       }else this.notify('slow',s);
+     }else if(s.probing){s.probing=false;s.until=this.now()+15000;s.epoch++;}
+   };
+ }
+ clear(id){this.states.delete(id);}
+}
+
+
+(function(){
+ const by=id=>document.getElementById(id);
+ function run(){
+   let now=0;const events=[],s=new ServiceHealth(c=>events.push(c),()=>now);
+   const lag=Number(by('lag').value),wait=Number(by('wait').value);
+   by('lagout').textContent=lag+' s';by('waitout').textContent=wait+' s';
+   const ok=s.begin('service');now+=lag*1000;ok('ok');
+   const timeout=()=>{const t=s.begin('service');now+=45000;t('timeout');};
+   timeout();timeout();
+   const seconds=(s.states.get('service').until-now)/1000;
+   now+=wait*1000;
+   try{
+     const t=s.begin('service');now+=1000;
+     t(by('outcome').value);
+   }catch(error){if(!String(error.message).includes('cooling'))throw error;}
+   const last=events.at(-1),left=(s.states.get('service').until-now)/1000;
+   by('seconds').textContent=seconds+' s';
+   const result=by('decision');
+   result.textContent=last==='held'?'Held for '+left+' more seconds':last==='recovered'?'Open again':'Paused for '+left+' more seconds';
+   by('explain').textContent=last==='held'?'No request was sent in this simulation. The next action arrived before the pause ended.':last==='recovered'?'One requested check succeeded. Defender cleared the timeout streak without extending permissions.':'The check timed out again. Defender lengthened the pause for this service only.';
+   by('simsteps').replaceChildren();
+   for(const step of events){
+     const n=document.createElement('li');n.textContent=DefenderTrace.item(step)[1];by('simsteps').append(n);
+   }
+ }
+ for(const id of ['wait','lag','outcome'])by(id).addEventListener('input',run);
+ run();
+})();
+</script></body></html>

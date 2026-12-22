@@ -1,0 +1,4 @@
+const path=require('node:path');
+const {Worker}=require('node:worker_threads');
+function documentOperation(payload){return new Promise((resolve,reject)=>{const worker=new Worker(path.join(__dirname,'document-worker.js'),{workerData:payload,resourceLimits:{maxOldGenerationSizeMb:192,maxYoungGenerationSizeMb:32,stackSizeMb:4}});let done=false;const timer=setTimeout(()=>finish(new Error('Document processing timed out.')),20000);function finish(err,result){if(done)return;done=true;clearTimeout(timer);worker.terminate();if(err)reject(err);else resolve(result);}worker.on('message',message=>message.ok?finish(null,message.result):finish(new Error(message.error)));worker.on('error',e=>finish(e));worker.on('exit',code=>{if(!done)finish(new Error(`Document processing stopped (${code}).`));});});}
+module.exports={documentOperation};

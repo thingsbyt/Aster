@@ -1,0 +1,389 @@
+[
+ {
+  "id": "start",
+  "questions": [
+   "How do I confirm my model server is actually connected?",
+   "I'm trying to get the local navigation links verified but nothing seems to show up in the controls.",
+   "What's a quick way to pull up help without sending anything to the model?",
+   "If I only receive a plain text answer, could it mean the tool mode is disabled?"
+  ]
+ },
+ {
+  "id": "personal",
+  "questions": [
+   "How do I make sure my profile note stays private on this device?",
+   "I accidentally left my profile visible and now I want to save it privately so nobody else sees it.",
+   "My profile got locked and won't open anymore after the storage issue.",
+   "What happens if the operating system's key store becomes unavailable while I'm editing?"
+  ]
+ },
+ {
+  "id": "skill-progress",
+  "questions": [
+   "Why does my learning dashboard show an empty section?",
+   "I've been running practice tasks but none of them seem to earn any skill credit in the results panel.",
+   "Can a previously promoted tactic get retired if newer runs produce weaker evidence?",
+   "How many runs do I need on each side before the system considers a shared strategy reliable?"
+  ]
+ },
+ {
+  "id": "copy-run",
+  "questions": [
+   "What exactly gets excluded when I use the copy full run button?",
+   "I copied my session but it said partial and I'm not sure why it cut things off.",
+   "Can I still copy while a task is actively running, or do I need to wait for it to finish?",
+   "If my operating system syncs the clipboard, could sensitive text from the copy end up stored elsewhere?"
+  ]
+ },
+ {
+  "id": "setup",
+  "questions": [
+   "What port should I enter in Models if my inference server runs on WSL?",
+   "I'm upgrading from an older version and I need to know whether my settings and learning history carry over.",
+   "The launcher keeps asking for npm ci and I have no idea what's going wrong with the installation.",
+   "If I close older copies before launching, will I lose access to my existing workspace and sites?"
+  ]
+ },
+ {
+  "id": "oversight",
+  "questions": [
+   "What does it mean when a check shows as observed in the small checks row?",
+   "I edited the prompt mid-conversation but now I'm worried that older preview measurements are no longer valid.",
+   "My saved checks disappeared after reopening the conversation and I don't understand why.",
+   "If adaptive learning is on, can successful evidence from one task actually influence the next one in the same chat?"
+  ]
+ },
+ {
+  "id": "studio",
+  "questions": [
+   "How do I reveal more settings in the preferences panel?",
+   "I've been poking around for a while and I can't figure out how to unlock the extra controls that are hidden inside the preferences menu on my desktop.",
+   "Advanced options won't show up no matter what I click in Preferences. What am I missing?",
+   "What happens if I enable advanced controls - will it change anything about my current task?"
+  ]
+ },
+ {
+  "id": "passports3d",
+  "questions": [
+   "Where can I find records of original designs and their assets?",
+   "I need to look through the asset history for a design I started last week but I'm not sure where in the settings or inside the app I'd pull that up.",
+   "Asset records are completely gone from my view. I opened Preferences twice and nothing appeared.",
+   "If I open advanced controls, will original design files become visible too?"
+  ]
+ },
+ {
+  "id": "models",
+  "questions": [
+   "What's the shortcut to connect a new model?",
+   "My local server is running on port 8081 but when I try connecting through the models panel it fails and I don't know whether to pick native or compatible mode.",
+   "I entered a loopback address ending in /v1 and nothing connected. Tried three times, still broken.",
+   "What if my server doesn't return a model list - can I still link it manually?"
+  ]
+ },
+ {
+  "id": "session",
+  "questions": [
+   "How do I stop approval requests from timing out during a session?",
+   "Every time I walk away for more than a minute the permission request just disappears and I have to start the whole thing over again.",
+   "Approval timer keeps killing my pending requests. I set it once and forgot where to turn it off completely.",
+   "If I reset all session choices, will previously approved folders get cleared too?"
+  ]
+ },
+ {
+  "id": "research",
+  "questions": [
+   "How do I restrict which sites an agent can read during research?",
+   "I want to collect sources for a report but the agent keeps pulling from domains I didn't approve and I'm not sure how to lock it down to only my chosen list.",
+   "A page opened fine but the text I needed wasn't there. The snippet looked right but the full article was blocked somehow.",
+   "What if I set read-only mode - will search snippets still count as verified sources?"
+  ]
+ },
+ {
+  "id": "build",
+  "questions": [
+   "How do I test whether a file edit actually worked?",
+   "I asked for an interactive counter page and the button didn't update when clicked, so I'm not sure if the revision saved or if it got rejected silently.",
+   "The edit I requested keeps failing. Aster reads the draft but still misses the target text every single retry.",
+   "If a batch of changes gets rejected, does anything in that batch persist at all?"
+  ]
+ },
+ {
+  "id": "context",
+  "questions": [
+   "My chat keeps cutting off mid-answer - what should I adjust?",
+   "I noticed the context counter is way below what the server claims it supports and responses are getting truncated so I opened a fresh conversation with only the essentials.",
+   "How do I see how much context space a conversation has used up right now?",
+   "What happens if I leave the context ceiling blank instead of setting a number?"
+  ]
+ },
+ {
+  "id": "interrupt",
+  "questions": [
+   "Can I ask the model for its status without halting an ongoing build?",
+   "I'm running a long task and want to check whether it's still going without interrupting anything, but I'm worried my question might accidentally cancel the work.",
+   "What takes priority if I send both a progress question and a stop command at the same time?",
+   "How does the interruption test work when the model is idle?"
+  ]
+ },
+ {
+  "id": "self-study",
+  "questions": [
+   "Why did Defender start comparing strategies on its own while I wasn't doing anything?",
+   "I left my agent idle for a few minutes and noticed it was running comparisons behind the scenes - how do I stop that from happening automatically?",
+   "Can I keep the learning journal but turn off automatic strategy comparisons?",
+   "What's the daily limit on automatic comparisons, and what happens to unfinished work when one starts?"
+  ]
+ },
+ {
+  "id": "genesis",
+  "questions": [
+   "How many checks should I run before attempting the full trial course?",
+   "I'm trying to resume a previous build in the same chat but it keeps losing the plan - is there a way to continue without starting over from scratch?",
+   "Does the trial course actually train strategies or interact with live websites during testing?",
+   "What should I do if the preview looks flat after running experiments?"
+  ]
+ },
+ {
+  "id": "companion",
+  "questions": [
+   "What information gets sent to the server when I use Ask?",
+   "I want to ask the local model for an interpretation but I'm not sure whether my earlier exchanges and labels are included in what goes out - can someone clarify?",
+   "After five clean results with a clear gap, will adaptive learning start favoring one reminder over another?",
+   "If I clear journals, does that also wipe server logs or other chat histories?"
+  ]
+ },
+ {
+  "id": "lab",
+  "questions": [
+   "How do I open the strategy lab to review trial assignments?",
+   "I gave a thumbs-up on a result but it still didn't pass - why isn't my approval enough on its own?",
+   "What causes a trial to go unscored, and do model changes create separate groups?",
+   "If I freeze winners, does that stop new measurements or just lock in the promoted strategies?"
+  ]
+ },
+ {
+  "id": "arena",
+  "questions": [
+   "Can I use the arena to compare tactics without training any model weights?",
+   "I'm trying to set up partner comparisons with a local tool model but nothing seems to propose a tactic - what's missing?",
+   "My practice sessions keep showing Genesis activity and I don't know why the ranking won't update.",
+   "What happens if I erase and reset after running several unseen pairings through training?"
+  ]
+ },
+ {
+  "id": "habitat",
+  "questions": [
+   "How do I freeze the scene so I can study a specific decision without it moving?",
+   "I dragged the timeline back to look at an earlier pulse but then couldn't figure out how to jump back to the most recent event.",
+   "The landscape keeps shifting and I just want to inspect one recorded decision from my last task.",
+   "If I select a figure's label, will the pulses show me something about that decision?"
+  ]
+ },
+ {
+  "id": "defender",
+  "questions": [
+   "My progress seems stuck - where do I check whether manual mode or quarantine is blocking things?",
+   "I'm looking in Preferences for advanced controls to review Adaptive in Strategy lab but can't find what's needed for an eligible observer.",
+   "How do I explore each stage like Observe and Protect without accidentally changing anything?",
+   "What if a previously graduated profile pauses - does it always need a manual choice to continue?"
+  ]
+ },
+ {
+  "id": "ecology",
+  "questions": [
+   "Each specialist retires after ninety seconds - is there a way to pause them all before that happens?",
+   "I opened Ecology and selected a role but I'm confused about what the remaining observations count actually means for its decision.",
+   "Clearing history wiped my replay data - does that also remove vault protections or service settings?",
+   "What if I need safe examples to rehearse with instead of live specialists running?"
+  ]
+ },
+ {
+  "id": "recovery",
+  "questions": [
+   "Two verified recoveries make a route eligible - how do I compare results with and without guidance afterward?",
+   "I'm trying to get Defender to learn a recovery path from completed work but the suggestions seem silent and nothing is happening.",
+   "After clearing learned routes in Ecology, will my chat reports still be there or are those gone too?",
+   "What if a suggested check fails - does Explore automatically try a less-tried observation instead?"
+  ]
+ },
+ {
+  "id": "inquiry",
+  "questions": [
+   "I selected Study only between tasks - will optional interventions stay silent during the session?",
+   "My new model keeps showing empty results and I'm not sure what conditions need to be met before scoring actually kicks in.",
+   "How many qualifying batches are needed before Learning activates earlier on a difficult task?",
+   "What if the pattern reverses after it activates - can Defender withdraw the learning automatically?"
+  ]
+ },
+ {
+  "id": "director",
+  "questions": [
+   "How do I pull a CSV of Defender events for review?",
+   "I've been trying to export the security decision log from the live Observatory but the sidebar view only shows development stubs and nothing comes out.",
+   "What if I need to check Local Folder permissions - is that in the Observatory or somewhere else?",
+   "Where do I find detailed Defender controls instead of just the sidebar summary?"
+  ]
+ },
+ {
+  "id": "cartridges",
+  "questions": [
+   "I want to inspect what task is currently running inside Aster but can't figure out where to open it.",
+   "My app keeps showing only basic toggles and I need to see advanced cartridge routing options - how do I reveal them?",
+   "What if I enable advanced controls from Preferences, will that affect my saved portability settings later?",
+   "How do I check which cartridges are available for the current task?"
+  ]
+ },
+ {
+  "id": "adapters",
+  "questions": [
+   "I'm trying to switch LoRA routing but only see basic options - where are the advanced controls?",
+   "The preferences panel doesn't seem to show any LoRA-related toggles no matter what I click, and I've restarted twice.",
+   "What if I open Inside Aster without first enabling advanced controls in Preferences - will it still route correctly?",
+   "Where exactly do I inspect the current task's LoRA configuration?"
+  ]
+ },
+ {
+  "id": "benchmark",
+  "questions": [
+   "How do I find benchmark evaluation settings for my model profile?",
+   "I keep opening preferences but can't locate where to adjust or view benchmark scoring parameters anywhere in the interface.",
+   "What if advanced controls are hidden - will that prevent me from seeing evaluation metrics entirely?",
+   "Where do I inspect which benchmarks apply to the task currently loaded inside Aster?"
+  ]
+ },
+ {
+  "id": "practice",
+  "questions": [
+   "My practice run keeps failing on the ticket challenge - what am I supposed to avoid clicking?",
+   "I've been running Start_Practice.bat three times but my verified answer count is zero and I can't tell why.",
+   "What if a filtered listing shows matching quantity - does that actually confirm a sellout or not?",
+   "How do I start a practice session and confirm which model is selected before testing?"
+  ]
+ },
+ {
+  "id": "sites",
+  "questions": [
+   "I pasted my site list into Mass add but some entries were flagged invalid - how do I fix them?",
+   "The subdomain checkbox keeps causing problems because half my hosts are third-party trackers that get blocked anyway.",
+   "What if a saved site still refuses to interact after I've added it correctly - where should I look next?",
+   "How do I enable subdomains for only certain domains in the mass-add panel?"
+  ]
+ },
+ {
+  "id": "steer",
+  "questions": [
+   "Can I redirect the agent while a task is still running?",
+   "I'm watching it work through several steps and want to nudge it mid-run before it drifts off course.",
+   "The run keeps going wrong but I can't figure out how to intervene or stop it early.",
+   "What happens if I queue a correction while the task is mid-execution?"
+  ]
+ },
+ {
+  "id": "export",
+  "questions": [
+   "Where do I find my exported files after finishing?",
+   "I wrapped up the session and need to grab the saved output and check which artifacts were collected before closing everything out.",
+   "I exported something but have no idea where the copy landed or how to open it outside the app.",
+   "If I skip reviewing unresolved checks, will they cause problems later?"
+  ]
+ },
+ {
+  "id": "memory",
+  "questions": [
+   "How do I turn off auto-memory?",
+   "I'm trying to figure out where the setting is that lets me control whether things get saved automatically into memory because I want to review each one before it's stored.",
+   "I deleted a context block and now I can't find my original file anywhere on disk.",
+   "What happens if I change the working style mid-session?"
+  ]
+ },
+ {
+  "id": "wiki",
+  "questions": [
+   "Where is the build wiki option?",
+   "I added a book to my library but I'm not sure how to actually generate a wiki from it so I can send the draft out to the model for review.",
+   "I keep searching keywords in the library and nothing comes up at all.",
+   "Can I check which sources still need coverage before building?"
+  ]
+ },
+ {
+  "id": "feeds",
+  "questions": [
+   "How do I subscribe to news feeds in the browser?",
+   "I'm trying to add an RSS feed but can't find where to select a category.",
+   "Why do my subscriptions disappear every time I close the app?",
+   "What if I want to remove a feed I no longer follow?"
+  ]
+ },
+ {
+  "id": "voice",
+  "questions": [
+   "How big is the voice model download?",
+   "My friend said something about dictating drafts using voice on Windows but I'm not sure how it works exactly.",
+   "I tried setting up voice input and nothing happened, no microphone prompt appeared at all.",
+   "What if my PC is 32-bit - can I still use the voice feature?"
+  ]
+ },
+ {
+  "id": "privacy",
+  "questions": [
+   "How do I check which cookies are stored for this site?",
+   "My checkout page keeps loading blank every single time and I cannot figure out why the payment frame won't render at all.",
+   "What happens if a third-party provider gets blocked during payment?",
+   "Where can I see filtered cookie headers without exposing their values?"
+  ]
+ },
+ {
+  "id": "secret-protection",
+  "questions": [
+   "How do I test whether my chat phrase might expose something sensitive?",
+   "I noticed that after a message seemed to reference a secret the replies got delayed somehow and I have no idea why.",
+   "Can someone explain how marking a pattern as private actually works?",
+   "What if I accidentally typed something confidential into the workspace chat?"
+  ]
+ },
+ {
+  "id": "mcp",
+  "questions": [
+   "How do I check what data an external tool receives?",
+   "I'm worried about enabling a server that might write things without my knowledge.",
+   "Where exactly in the app do I turn on a tool for this session?",
+   "What if I forget to disable a server after finishing my task?"
+  ]
+ },
+ {
+  "id": "connection",
+  "questions": [
+   "Chat works but agent tools keep failing-what's wrong?",
+   "My server is running and responding, yet the list shows empty.",
+   "How do I fix it when conversation mode blocks my tool calls?",
+   "What if someone left the conversation-only setting on by mistake?"
+  ]
+ },
+ {
+  "id": "tools",
+  "questions": [
+   "How do I fix tools not working in my agent browser?",
+   "My chat responds fine but every tool call just fails silently without any error message.",
+   "What happens if the server rejects a tool template entirely?",
+   "Where can I check whether an approval for an external tool expired?"
+  ]
+ },
+ {
+  "id": "shortcuts",
+  "questions": [
+   "Which shortcut opens Models on Mac?",
+   "I've been trying to open the strategy lab but pressing the usual key combo does nothing at all.",
+   "What if I accidentally type something in the search and want to clear it?",
+   "How do I navigate results with just the keyboard?"
+  ]
+ },
+ {
+  "id": "defender-trace",
+  "questions": [
+   "How do I see the checks that ran for my last task?",
+   "I'm trying to figure out where in the chat interface I can look at what verification stages were performed on a run.",
+   "I opened Defender but clicking around and nothing shows the recorded updates for any stage.",
+   "What happens if I select a stage - will it show me the most recent update?"
+  ]
+ }
+]

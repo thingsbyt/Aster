@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Your profile</title><link rel="stylesheet" href="profile.css"></head>
+<body><main><div class="kicker">ASTER &nbsp; / &nbsp; PRIVATE PROFILE</div><h1>About you</h1>
+<p>Both fields stay out of model requests and chat history. Your chosen name appears in the greeting.</p>
+<form id="edit" autocomplete="off">
+<label for="name">What should we call you?</label><input id="name" maxlength="40" placeholder="Your preferred name" spellcheck="false" autocomplete="off">
+<label for="bio">A little about you <span>Optional</span></label>
+<textarea id="bio" maxlength="640" rows="4" spellcheck="false" placeholder="A private note about your interests, preferences or goals." autocomplete="off"></textarea>
+<p class="tip">This note is visible only in this editor. It does not personalize answers. Keep passwords and tokens out of both fields.</p>
+<div id="note" role="alert"></div>
+<footer><button type="button" id="remove" hidden>Remove</button><div></div><button type="button" id="cancel">Cancel</button><button id="save">Save privately</button></footer>
+</form></main></body></html>

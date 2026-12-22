@@ -1,0 +1,2 @@
+const test=require('node:test');const assert=require('node:assert/strict');const {friendlyError}=require('../ui-errors');
+test('error messages remove Electron wrapper while retaining the actual cause',()=>{assert.equal(friendlyError(new Error("Error invoking remote method 'ask': Error: Strata is unavailable")),'Strata is unavailable');assert.equal(friendlyError(new Error('Permission denied')),'Permission denied');});

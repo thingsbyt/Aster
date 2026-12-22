@@ -1,0 +1,2 @@
+const test=require('node:test');const assert=require('node:assert/strict');const {NoProgressTracker}=require('../no-progress');
+test('warns only after repeated identical no-change tests',()=>{const t=new NoProgressTracker(),a={key:'A',expression:'ship.x',before:3,after:3};assert.equal(t.observe(a),false);assert.equal(t.observe(a),true);assert.equal(t.observe({...a,after:4}),false);assert.equal(t.observe(a),false);assert.equal(t.observe({...a,key:'B'}),false);});

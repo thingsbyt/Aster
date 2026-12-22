@@ -1,0 +1,23 @@
+:root{color-scheme:dark;font-family:Inter,"Segoe UI",sans-serif;background:#0b1211;color:#e8f4e8}*{box-sizing:border-box}body{margin:0}header{height:84px;display:flex;align-items:center;gap:15px;padding:0 28px;border-bottom:1px solid #304237;background:#121d18}.mark{color:#b8ed93;font-size:30px}.eyebrow{font-size:10px;letter-spacing:.18em;font-weight:700;color:#9cb69e}h1{font-size:18px;margin:5px 0 0}#state{margin-left:auto;padding:8px 13px;border-radius:20px;background:#213427;color:#bbedaa;font-size:12px}main{padding:20px 28px}.screen{position:relative;width:100%;height:calc(100vh - 155px);background:radial-gradient(circle at 50% 40%,#1c3028,#101714 65%);border:1px solid #34483b;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center}.screen img{width:100%;height:100%;object-fit:contain}.screen img[hidden],.pointer[hidden]{display:none}#placeholder{text-align:center;color:#a7bdad}#placeholder span{display:block;font-size:45px;color:#b8ed93;margin-bottom:14px}#placeholder strong{color:#e7f3e6}.footer{display:flex;justify-content:space-between;gap:20px;padding:13px 5px;color:#8ca28e;font-size:11px}#url{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pointer{position:absolute;transform:translate(-7%,-5%);color:#fff;pointer-events:none;filter:drop-shadow(0 1px 3px #111)}.cursor{font-size:24px;display:block;transform:rotate(-45deg)}.halo{position:absolute;left:-12px;top:-12px;width:48px;height:48px;border:2px solid #bdfc9e;border-radius:50%;background:#b3ff8b33;box-shadow:0 0 22px #a1ef8b;animation:pulse 1.2s infinite}@keyframes pulse{50%{transform:scale(1.3);opacity:.5}}
+.assignment{padding:10px 5px 0;font-size:12px;color:#c7d8c5;white-space:normal}.assignment[hidden]{display:none}@media(max-height:600px){.screen{height:calc(100vh - 190px)}}
+.report-panel{margin:14px 0 4px;padding:15px 18px;border:1px solid #405447;border-radius:12px;background:#17261d}.report-panel[hidden]{display:none}.report-panel h2{margin:0 0 8px;font-size:13px;color:#c2eca9}.report-panel p{color:#a8bdab;font-size:11px}.report-panel pre{font:12px/1.55 "Segoe UI",sans-serif;color:#e0ecdc;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.has-report .screen{height:min(44vh,390px)}.has-report #placeholder span{font-size:30px;margin-bottom:6px}
+#timeline{margin:0;padding-left:20px;color:#c7d9c5;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+:root{color-scheme:light;background:#f8f6fa;color:#342b3c}header{background:#fff;border-color:#e9e2ee}.mark{color:#9b77d2}.eyebrow{color:#9b8fa5}#state{background:#eee6f8;color:#76519d}.screen{background:radial-gradient(circle,#f2e8fa,#faf8fb 65%);border-color:#e8deed}#placeholder{color:#93849a}#placeholder span{color:#ad87d4}#placeholder strong{color:#514059}.footer,#url,.assignment{color:#8d8094}.report-panel{background:#fff;border-color:#e8deed}.report-panel h2{color:#77509b}.report-panel p,#timeline{color:#88788f}.report-panel pre{color:#45384d}.halo{border-color:#aa82d7;background:#b893e733;box-shadow:0 0 22px #b893e7}
+:root[data-theme="dark"]{color-scheme:dark;background:#0e1017;color:#eceef6}
+:root[data-theme="dark"] header{background:#12151f;border-color:#262d42}
+:root[data-theme="dark"] .mark{color:#a78bfa}
+:root[data-theme="dark"] .eyebrow{color:#8e97b4}
+:root[data-theme="dark"] #state{background:#251f40;color:#d6c7ff}
+:root[data-theme="dark"] .screen{background:radial-gradient(circle at 50% 40%,#1d1936,#0e1017 65%);border-color:#2a3147}
+:root[data-theme="dark"] #placeholder{color:#949db8}
+:root[data-theme="dark"] #placeholder span{color:#a78bfa}
+:root[data-theme="dark"] #placeholder strong{color:#eceef6}
+:root[data-theme="dark"] .footer,
+:root[data-theme="dark"] #url,
+:root[data-theme="dark"] .assignment{color:#929bb6}
+:root[data-theme="dark"] .report-panel{background:#151926;border-color:#262d42}
+:root[data-theme="dark"] .report-panel h2{color:#cbbaff}
+:root[data-theme="dark"] .report-panel p,
+:root[data-theme="dark"] #timeline{color:#a8b1cb}
+:root[data-theme="dark"] .report-panel pre{color:#e2e8f0}
+:root[data-theme="dark"] .halo{border-color:#a78bfa;background:#8b5cf633;box-shadow:0 0 22px #8b5cf6}

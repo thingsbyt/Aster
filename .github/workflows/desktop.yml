@@ -1,0 +1,108 @@
+name: Desktop installers
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ['v*']
+    paths:
+      - .github/workflows/desktop.yml
+      - scripts/build-check.cjs
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          architecture: x64
+          cache: npm
+      - run: npm ci --include=optional
+      - run: npm run test:desktop
+      - run: node test/cross-platform-profile.cjs save fixture.aster
+      - uses: actions/upload-artifact@v7
+        with:
+          name: synthetic-profile
+          path: fixture.aster
+          retention-days: 1
+          if-no-files-found: error
+      - run: npm run dist:win
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Aster-Windows-x64
+          path: |
+            dist/Aster-Windows-x64.exe
+            dist/Aster-Windows-x64.exe.sha256
+          if-no-files-found: error
+  mac:
+    needs: windows
+    # A Windows packaging failure should not hide Mac failures.
+    if: "!cancelled()"
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-26
+            cpu: arm64
+          - runner: macos-26-intel
+            cpu: x64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          architecture: ${{ matrix.cpu }}
+          cache: npm
+      - run: npm ci --include=optional
+      - run: node scripts/build-check.cjs prepare darwin-${{ matrix.cpu }}
+      - run: npm run test:desktop
+      - run: npm run dist:mac
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Aster-Mac-${{ matrix.cpu }}
+          path: |
+            dist/Aster-Mac-${{ matrix.cpu }}.dmg
+            dist/Aster-Mac-${{ matrix.cpu }}.dmg.sha256
+          if-no-files-found: error
+      - uses: actions/download-artifact@v8
+        with:
+          name: synthetic-profile
+      - run: node test/cross-platform-profile.cjs load fixture.aster
+  draft:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, mac]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: Aster-*
+          path: release
+          merge-multiple: true
+      - name: Verify the three installers
+        working-directory: release
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum Aster-Windows-x64.exe Aster-Mac-arm64.dmg Aster-Mac-x64.dmg > SHA256SUMS.txt
+          cat Aster-Windows-x64.exe.sha256 Aster-Mac-arm64.dmg.sha256 Aster-Mac-x64.dmg.sha256 | cmp - SHA256SUMS.txt
+      - name: Create a draft for review
+        working-directory: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --draft --repo "$GITHUB_REPOSITORY" \
+            --title "Aster $GITHUB_REF_NAME" \
+            --notes "Development builds. Windows has no publisher signature. The Mac apps are ad-hoc signed without Developer ID or notarization. Choose arm64 for Apple Silicon or x64 for Intel." \
+            Aster-Windows-x64.exe Aster-Mac-arm64.dmg Aster-Mac-x64.dmg SHA256SUMS.txt

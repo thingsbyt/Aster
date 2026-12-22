@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'nonce-cGlwQXJjYWRlVjE='; style-src 'self' 'nonce-cGlwQXJjYWRlVjE='; frame-src about:; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pip Arcade | Aster</title>
+<link rel="stylesheet" href="pip-arcade.css">
+</head><body>
+<header>
+ <div class="wordmark"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M21 3v7m0-7h5" stroke="#77efc3" stroke-width="3" stroke-linecap="round"/><rect x="3" y="10" width="36" height="27" rx="12" fill="#77efc3"/><rect x="7" y="14" width="28" height="17" rx="8" fill="#111726"/><path d="M15 20v5m12-5v5" stroke="#b7f9e4" stroke-width="3.7" stroke-linecap="round"/></svg>Pip Arcade</div>
+ <span class="branding">ASTER &nbsp; / &nbsp; 01</span><div class="spacer"></div>
+ <select id="sample" aria-label="Choose a built-in game"><option value="">Games</option><option value="stars">StarSkiff</option><option value="foil">Foilwick</option></select><button id="guide">Make a game</button>
+ <button class="mint" id="open">+ &nbsp;Open HTML</button><input type="file" id="file" accept=".html,.htm,text/html" hidden>
+</header>
+<main>
+<section class="cabinet">
+ <div class="bar"><span id="lamp"></span><h1 id="title">StarSkiff</h1><span class="spacer"></span><span id="phase">LOADING</span><button id="refresh" title="Reload this game" aria-label="Reload game">&#8635;</button></div>
+ <div id="slot"></div>
+ <div class="footer">
+  <button id="pilot" class="mint" disabled>Let Pip play</button>
+  <button id="handoff">Take over</button>
+  <button id="watch" aria-pressed="false" aria-describedby="watchInfo" disabled>Watch me</button>
+  <label class="loop"><input id="loop" type="checkbox" checked> Repeat rounds</label>
+  <span id="rounds"></span>
+ </div>
+ <div id="hint" role="status">Drop a single HTML game here. Press Esc to stop Pip.</div>
+</section>
+<aside>
+ <div class="top"><span class="pulse"></span><h2>Live readout</h2><span class="spacer"></span><span id="source">Connecting</span></div>
+ <div id="intent">Waiting for game</div><div id="explain"></div>
+ <button id="circuit" aria-label="Expand Pip's live wiring" title="Expand live wiring"><canvas id="wires"></canvas><span id="enlarge">&#10530;</span></button>
+ <div class="sensors"><canvas id="vision" width="288" height="162" aria-label="Pip's reading of the playfield"></canvas><div id="metrics"></div></div>
+ <section class="panel"><div class="minor">Controls <span id="mapping"></span></div><div id="keys"></div></section>
+ <section class="panel" id="demonstrations" hidden>
+  <div class="minor">Learning from you <span id="watchState"></span></div>
+  <div class="readings"><div><strong id="examples">0</strong>examples</div><div><strong id="contexts">0</strong>states</div><div><strong id="imitations">0</strong>frames reused</div></div>
+  <p id="demoLast"></p>
+ </section>
+ <section class="panel"><div class="minor">Practice <span id="persistence"></span></div>
+  <div class="readings"><div><strong id="lessons">0</strong>outcomes</div><div><strong id="positive">0</strong>positive</div><div><strong id="curiosity">-</strong>curiosity</div></div>
+  <p id="last">Waiting for a score or health change.</p>
+  <button id="memory">Review learning</button>
+ </section>
+</aside>
+</main>
+<div id="drop" hidden>Drop your HTML game here</div>
+<dialog id="sheet"><form method="dialog"><button aria-label="Close" id="close">Close</button></form>
+ <section id="instructions">
+  <h2>Make a game for Pip</h2>
+  <p>Aster includes these instructions when you ask it to build a compatible HTML game. You can also copy them into a prompt for another model.</p>
+  <textarea id="prompt" readonly spellcheck="false" aria-label="Game instructions"></textarea>
+  <button id="copy" class="mint">Copy instructions</button>
+ </section>
+ <section id="details">
+  <h2>Game memory</h2><p id="how"></p><div id="skills"></div>
+  <p id="watchInfo">Watch me learns from your mapped controls in this Arcade window, including games you open next. Esc turns it off. Each game keeps its own local examples. Repeat a move in similar situations to help Pip learn when to try it.</p>
+  <p id="demoSummary"></p>
+  <p>Curiosity comes from prediction error and limited experience. The bars compare positive outcomes with all observed outcomes for each tactic. A change after a move can have other causes. If a game reports personal points and readiness, Pip compares taps and holds by checking for a gain before the next action becomes available.</p>
+  <button id="forget">Clear this game's lessons</button>
+ </section>
+</dialog>
+<script src="pip-core.js"></script>
+<script src="pip-play.js"></script>
+<script src="game-controls.js"></script>
+<script src="game-senses.js"></script>
+<script src="game-contract.js"></script>
+<script src="game-coach.js"></script>
+<script src="pip-game-prompt.js"></script>
+<script src="game-sample.js"></script>
+<script src="game-wiring.js"></script>
+<script src="pip-arcade.js"></script>
+</body></html>

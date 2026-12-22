@@ -1,0 +1,141 @@
+{
+  "budget": 32,
+  "reports": [
+    {
+      "seed": 1031,
+      "counts": {
+        "n": 400,
+        "cold": 22,
+        "warm": 47,
+        "permuted": 33,
+        "gains": 26,
+        "losses": 1
+      },
+      "frozen": {
+        "n": 200,
+        "cold": 11,
+        "warm": 32,
+        "permuted": 20
+      }
+    },
+    {
+      "seed": 2148,
+      "counts": {
+        "n": 400,
+        "cold": 22,
+        "warm": 49,
+        "permuted": 34,
+        "gains": 29,
+        "losses": 2
+      },
+      "frozen": {
+        "n": 200,
+        "cold": 11,
+        "warm": 25,
+        "permuted": 18
+      }
+    },
+    {
+      "seed": 3265,
+      "counts": {
+        "n": 400,
+        "cold": 22,
+        "warm": 46,
+        "permuted": 31,
+        "gains": 26,
+        "losses": 2
+      },
+      "frozen": {
+        "n": 200,
+        "cold": 12,
+        "warm": 26,
+        "permuted": 19
+      }
+    },
+    {
+      "seed": 4382,
+      "counts": {
+        "n": 400,
+        "cold": 22,
+        "warm": 49,
+        "permuted": 33,
+        "gains": 27,
+        "losses": 0
+      },
+      "frozen": {
+        "n": 200,
+        "cold": 11,
+        "warm": 21,
+        "permuted": 16
+      }
+    },
+    {
+      "seed": 5499,
+      "counts": {
+        "n": 400,
+        "cold": 22,
+        "warm": 49,
+        "permuted": 31,
+        "gains": 28,
+        "losses": 1
+      },
+      "frozen": {
+        "n": 200,
+        "cold": 13,
+        "warm": 26,
+        "permuted": 17
+      }
+    },
+    {
+      "seed": 6616,
+      "counts": {
+        "n": 400,
+        "cold": 22,
+        "warm": 46,
+        "permuted": 32,
+        "gains": 24,
+        "losses": 0
+      },
+      "frozen": {
+        "n": 200,
+        "cold": 13,
+        "warm": 31,
+        "permuted": 20
+      }
+    },
+    {
+      "seed": 7733,
+      "counts": {
+        "n": 400,
+        "cold": 22,
+        "warm": 46,
+        "permuted": 32,
+        "gains": 25,
+        "losses": 1
+      },
+      "frozen": {
+        "n": 200,
+        "cold": 11,
+        "warm": 22,
+        "permuted": 14
+      }
+    },
+    {
+      "seed": 8850,
+      "counts": {
+        "n": 400,
+        "cold": 22,
+        "warm": 47,
+        "permuted": 40,
+        "gains": 27,
+        "losses": 2
+      },
+      "frozen": {
+        "n": 200,
+        "cold": 12,
+        "warm": 24,
+        "permuted": 18
+      }
+    }
+  ]
+}

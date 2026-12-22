@@ -1,0 +1,254 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src blob:; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Aster</title><link rel="icon" type="image/png" href="assets/aster-icon-32.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="aster.css"><link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="habitat.css"><link rel="stylesheet" href="ecology.css"><link rel="stylesheet" href="arena.css"><link rel="stylesheet" href="arena-lab.css"><link rel="stylesheet" href="arena-live.css"><link rel="stylesheet" href="training-center.css"><link rel="stylesheet" href="pip-native.css"><link rel="stylesheet" href="defender-trace.css"><link rel="stylesheet" href="companion.css"><link rel="stylesheet" href="genesis.css"><link rel="stylesheet" href="desk.css"><link rel="stylesheet" href="oversight.css"><link rel="stylesheet" href="personal.css"><link rel="stylesheet" href="pip-lab.css"><link rel="stylesheet" href="team-board.css"><link rel="stylesheet" href="held-responses.css"><link rel="stylesheet" href="pip-studio.css"></head><body>
+<header><div class="brand"><img class="aster-mark" width="36" height="36" alt="" src="assets/aster-icon.svg"><span>Aster</span></div><div class="nav" id="app-nav" data-live-controls><button id="artifacts-open" title="Open a movable panel of sources and saved files">Sources &amp; files</button><button id="preview-return" title="Return to the open preview" hidden>Back to preview</button><button id="preview-stop" title="Close the current preview" hidden>Close preview</button><span id="preview-indicator" class="preview-indicator" hidden></span><button id="back" title="Back">←</button><button id="forward" title="Forward">→</button><button id="reload" title="Reload">↻</button><form id="urlform"><input id="url" aria-label="Website address" placeholder="Enter a website address" spellcheck="false"><button>Go</button></form><button id="open-external" type="button" title="Open the current webpage in your default system browser (for Apple Pay, saved cards, or passkeys)" hidden>Open in browser ↗</button></div><div id="reader-header" hidden><strong>Saved chat viewer</strong><span>Read-only · Return to the task to use its controls.</span></div></header>
+<div id="browser-tab-bar" aria-label="Browser tabs"><span id="reader-browser-owner" hidden></span><div id="browser-tabs" role="tablist" data-live-controls></div><button id="browser-tab-new" data-live-controls title="New browser tab" aria-label="New browser tab">＋</button></div>
+<nav class="chat-sidebar" aria-label="Chats">
+<div class="aster-nav"><button id="pip-studio-open" type="button" title="Pip Studio - tasks, skills and outcomes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 5 8-5m-8 5v9"/></svg>Pip Studio</button><button id="aster-models" type="button" title="Local models (Ctrl+Shift+M)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M6 7h2M6 17h2"/></svg>Models<span aria-hidden="true" id="aster-port-label"></span></button><button id="aster-lab" type="button" title="Strategy lab (Ctrl+Shift+L)"><svg viewBox="0 0 24 24"><path d="M4 3v17h17M8 15l4-5 3 2 6-8"/></svg>Strategy lab<span aria-hidden="true" id="aster-score"></span></button><button id="aster-defender" type="button" title="Ask Defender about this task and guide its next experiment"><svg viewBox="0 0 24 24"><path d="M12 2 21 6v5c0 6-5 9-9 11-4-2-9-5-9-11V6z"/><path d="M5 12h4l2-5 3 9 2-4h3"/></svg><strong id="cp-label">Defender</strong><span id="dv-nav"></span></button><button id="aster-bench"  type="button"><svg viewBox="0 0 24 24"><path d="M4 18V9m5 9V4m5 14v-7m5 7V6"/></svg>Benchmark</button><button type="button" id="aster-habitat" title="Watch a task, teach Aster in Arena or inspect specialists in Ecology"><canvas width="48" height="48" aria-hidden="true"></canvas>Habitat<span id="hab-pulse">View</span></button><button type="button" id="aster-arcade" title="Drop an HTML game into Pip Arcade"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6h10q3 0 4 5l1 6a2 2 0 0 1-3 2l-4-4H9l-4 4a2 2 0 0 1-3-2l1-6q1-5 4-5Z"/><path d="M6 11h4M8 9v4m7-2h.1m2.5-2h.1"/></svg>Pip Arcade</button><button type="button" id="aster-guide"  aria-keyshortcuts="F1"><svg viewBox="0 0 24 24"><path d="M3 5Q8 3 12 6Q16 3 21 5v15Q16 18 12 21Q8 18 3 20ZM12 6v15"/></svg>Guide<span>F1</span></button></div><div class="chat-sidebar-top"><span>WORKSPACE</span><button id="new-chat" title="Start a new chat">＋ New chat</button></div><div class="chat-list-heading">YOUR CHATS</div><div id="chat-list" class="chat-list"></div><div class="chat-sidebar-bottom"><span class="privacy-dot"></span> Stored on this computer</div></nav>
+<div id="chat-resize" class="pane-resize" role="separator" tabindex="0" aria-label="Resize chat list" aria-orientation="vertical"></div><aside id="sidebar" data-live-controls><div class="intro"><div class="eyebrow">YOUR LOCAL WORKSPACE</div><h1>Make progress,<br><span>your way.</span></h1><p>Browse, research, and work with files using your own local model.</p></div>
+<div class="connection"><div class="row"><span class="dot" id="dot"></span><strong id="connection-label">Connect to local model</strong><button class="link theme-toggle" id="theme-toggle" type="button" title="Switch to light mode" aria-pressed="true">☀ Light</button><button class="link" id="preferences-toggle">Preferences</button><button class="link" id="settings-toggle">Settings</button></div><div id="model-stats" class="model-stats" aria-live="off">Performance appears when connected</div><div id="settings"><label for="theme-select">Appearance</label><select id="theme-select"><option value="dark">Dark (default)</option><option value="light">Light</option></select><label for="endpoint">Local API address or port</label><div class="connect-row"><input id="endpoint" value="http://127.0.0.1:8081/v1" placeholder="8081 or http://127.0.0.1:8081/v1" spellcheck="false"><button id="connect">Connect</button></div><div class="endpoint-presets" role="group" aria-label="Quick local ports"><button type="button" class="endpoint-preset" data-endpoint="http://127.0.0.1:8081/v1">8081 · Strata</button><button type="button" class="endpoint-preset" data-endpoint="http://127.0.0.1:8080/v1">8080 · Local</button></div><label for="progress-seconds">Progress updates</label><select id="progress-seconds"><option value="0">Off</option><option value="15" data-short="15s">15 seconds</option><option value="30" data-short="30s">30 seconds</option><option value="60" selected data-short="1m">1 minute</option><option value="120" data-short="2m">2 minutes</option><option value="300" data-short="5m">5 minutes</option></select><small>During longer tasks, show the latest activity and any available public evidence.</small><label for="reasoning-budget">Reasoning budget per request</label><select id="reasoning-budget"><option value="0">Model default</option><option value="2048">2,048 tokens</option><option value="4096">4,096 tokens</option><option value="8192">8,192 tokens</option><option value="16384">16,384 tokens</option></select><small>The response limit below includes reasoning and the answer. Smaller specialist limits may cap reasoning sooner.</small><label for="output-tokens">Maximum response length</label><select id="output-tokens"><option value="4096">4,096 tokens</option><option value="8192">8,192 tokens</option><option value="16384">16,384 tokens</option><option value="32768">32,768 tokens</option></select><small>Main agent only; specialists have separate limits. Longer responses can take more time.</small><label for="harness-mode">Agent harness</label><select id="harness-mode"><option value="legacy">Legacy (68 tools)</option><option value="unit">Unit (9-tool kernel · Preview)</option></select><small>Unit uses 9 flat kernel tools, live meter telemetry, and working-context curation with all site and sandbox approvals intact.</small><label for="approval-timeout">Approval timer (auto-skip when away)</label><select id="approval-timeout"><option value="60">60 seconds (default)</option><option value="30">30 seconds</option><option value="120">2 minutes</option><option value="0">Off (wait forever)</option></select><small>Fail-closed: auto-skips unanswered prompts so Aster keeps working on approved sites and never auto-approves. Pause anytime in the prompt.</small></div></div>
+<div class="section-title"><span id="chat-title">ASSISTANT</span><div class="actions"><button class="link" id="project-panel-button">Project</button><button class="link" id="domain-list">Sites</button><button class="link" id="saved-items">Memory &amp; skills</button><button class="link" id="copy-chat" title="Copy messages, chat activity and displayed thinking">Copy</button><button class="link" id="copy-full-run" title="Copy this chat, displayed thinking, visible drafts, tools, checks, decisions, saved evidence and screened withheld responses. Copy before switching chats for the full timeline. Private forms and raw tool data stay out.">Copy full run</button><button class="link" type="button" id="review-held" title="Review generated items flagged by Defender in this chat" aria-haspopup="dialog" aria-controls="held-dialog" hidden>Flagged items (<span id="held-count">0</span>)</button><button class="link" id="open-workspace">Files ↗</button></div></div><details id="team-board" aria-label="Team plan" hidden></details><details id="agent-tray" class="agent-tray" hidden><summary><span>✳ AGENT ACTIVITY</span><span class="agent-hint">Select a view to enlarge ↗</span></summary><div id="agent-cards" class="agent-cards"></div></details><section id="unit-cockpit" class="unit-cockpit" aria-label="Aster cockpit" hidden><div id="unit-boundary" class="unit-boundary"><span class="unit-boundary-brand">Permissions</span><span id="unit-boundary-detail" class="unit-boundary-detail">Never buys, submits, downloads, or messages without you.</span></div><div class="unit-hud"><button type="button" id="unit-defender-btn" class="unit-wb-btn unit-defender-btn" aria-expanded="false" title="Open Defender Observatory: live homeostatic drives, regime inference, actuators, and dual containment"><span class="defender-dot" aria-hidden="true"></span><span id="unit-defender-label">Defender</span></button><span class="unit-badge unit-gear" id="unit-gear" title="Active scaffolding gear">L1-lean</span><span class="unit-pill" id="unit-kv" title="Strata KV-cache prefix reuse">KV —</span><span class="unit-pill" id="unit-speed" title="Live Strata decode speed">— tok/s</span><span class="unit-pill unit-tokens-pill" id="unit-tokens" title="Token usage (session &amp; lifetime)">Tok 0 · Life 0</span><div class="unit-ctx-wrap" id="unit-ctx-wrap" title="Working context budget"><span class="unit-ctx-label" id="unit-ctx-label">0%</span><div class="unit-ctx-track"><div class="unit-ctx-fill" id="unit-ctx-fill"></div></div></div><button type="button" id="unit-shield-badge" class="unit-pill unit-shield-clean" aria-expanded="false" title="Trap Radar: strips hidden directives, blocks loops and unrequested downloads">Shield clean</button><span class="unit-pill unit-critic-pill" id="unit-critic-badge" title="Slot-aware Two-Voice Critic status">1 slot · Host Shield</span><button type="button" id="unit-adapter-toggle" class="unit-wb-btn unit-adapter-btn active" aria-expanded="false" title="Cognitive Adapter: dynamic effort, trial-verified RSI rules, and FreeHand self-retirement">Adapter ON</button><button type="button" id="unit-library-toggle" class="unit-wb-btn unit-lib-btn" aria-expanded="false">Library · 0</button><button type="button" id="unit-workbench-toggle" class="unit-wb-btn" aria-expanded="false">Context · 0</button></div><div id="unit-steer-bar" class="unit-steer-bar" hidden><input id="unit-steer-input" type="text" placeholder="Mid-flight nudge (next turn, preserves KV cache)…" aria-label="Mid-flight nudge" maxlength="4000"><button type="button" id="unit-nudge-btn" class="unit-steer-soft" title="Queue for next turn without aborting current generation">Next turn</button><button type="button" id="unit-urgent-btn" class="unit-steer-urgent" title="Interrupt current generation and redirect immediately">Now</button></div><div id="unit-workbench" class="unit-workbench" hidden><div class="unit-wb-header"><span id="unit-wb-summary">Shared working context</span><button type="button" id="unit-flush-staged" class="link" hidden>Apply staged (1 rebase)</button></div><div id="unit-wb-cards" class="unit-wb-cards"></div></div>
+<div id="unit-shield-panel" class="unit-shield-panel" hidden><div class="unit-wb-header"><span id="unit-shield-summary">Trap Radar · 0 traps neutralized</span></div><div id="unit-shield-list" class="unit-shield-list"></div></div>
+<div id="unit-adapter-panel" class="unit-adapter-panel" hidden>
+  <div class="unit-wb-header">
+    <span id="unit-adapter-summary">Cognitive Adapter · ON · 0 active</span>
+    <div class="unit-lib-actions"><button type="button" id="unit-adapter-switch" class="unit-steer-soft">Turn OFF</button><button type="button" id="unit-adapter-export" class="link">Export cartridge</button></div>
+  </div>
+  <div id="unit-adapter-effort" class="unit-adapter-effort">Dynamic effort: ready (scales on friction; respects Thinking Off)</div>
+  <div id="unit-adapter-tabs" class="unit-lib-tabs" role="tablist">
+    <button type="button" class="unit-lib-tab active" data-adapter-tab="rules">Rules</button>
+    <button type="button" class="unit-lib-tab" data-adapter-tab="strategies">Strategies</button>
+    <button type="button" class="unit-lib-tab" data-adapter-tab="ledger">Evolution Ledger</button>
+    <button type="button" class="unit-lib-tab" data-adapter-tab="pip">Defender Observatory</button>
+  </div>
+  <div id="unit-adapter-rules" class="unit-lib-cards"></div>
+  <div id="unit-adapter-strategies" class="unit-lib-cards" hidden></div>
+  <div id="unit-adapter-ledger" class="unit-lib-cards" hidden></div>
+  <div id="unit-adapter-pip" class="unit-lib-cards" hidden></div>
+  <textarea id="unit-adapter-export-box" class="unit-adapter-export-box" rows="4" readonly hidden></textarea>
+</div>
+<div id="unit-library-panel" class="unit-library-panel" hidden>
+  <div class="unit-wb-header">
+    <span id="unit-lib-summary">The Library · 0 books</span>
+    <div class="unit-lib-actions"><button type="button" id="unit-lib-add-toggle" class="link">+ Add book</button><button type="button" id="wiki-close" class="link" aria-label="Close Library">Close</button></div>
+  </div>
+  <div class="unit-lib-controls">
+    <div id="unit-lib-tabs" class="unit-lib-tabs" role="tablist">
+      <button type="button" class="unit-lib-tab active" data-shelf="">All</button>
+      <button type="button" class="unit-lib-tab" data-shelf="reference">Reference</button>
+      <button type="button" class="unit-lib-tab" data-shelf="routine" hidden>Routines</button>
+      <button type="button" class="unit-lib-tab" data-shelf="lesson">Lessons</button>
+      <button type="button" class="unit-lib-tab" data-shelf="context">Context</button>
+    </div>
+    <input id="unit-lib-search" type="search" placeholder="Search by phrase, concept or reference" aria-label="Search library and wiki">
+  </div>
+  <div class="wiki-bar" id="wiki-controls">
+    <button class="link" type="button" data-wiki="books">Books</button>
+    <button class="link" type="button" data-wiki="pages">Pages</button>
+    <button class="link" type="button" data-wiki="check">Check</button>
+    <button class="link" type="button" data-wiki="log">Changes</button>
+    <button class="link" type="button" data-wiki="build">Update wiki</button>
+    <div id="wiki-status" role="status"></div>
+  </div>
+  <form id="unit-lib-add-form" class="unit-lib-add-form" hidden>
+    <input id="unit-lib-title" type="text" placeholder="Book title (e.g., Python asyncio cheat sheet)" maxlength="140" required>
+    <div class="unit-lib-form-row">
+      <select id="unit-lib-shelf" aria-label="Shelf"><option value="reference">Reference &amp; Syntax</option><option value="context">Your Context</option><option value="lesson">Lesson</option></select>
+      <select id="unit-lib-stability" aria-label="Stability"><option value="evolving">Evolving (Pluto — re-verify if stale)</option><option value="stable">Stable (2+2=4 — timeless)</option></select>
+    </div>
+    <input id="unit-lib-provenance" type="text" placeholder="Optional source URL (Wikipedia, arXiv, docs) or leave blank for User" maxlength="240">
+    <textarea id="unit-lib-content" rows="2" placeholder="Verified facts, syntax, or notes (never passwords or volatile prices)…" maxlength="2000" required></textarea>
+    <div class="unit-lib-form-row"><button type="submit" class="unit-steer-soft">Shelve book</button><button type="button" id="unit-lib-cancel" class="link">Cancel</button></div>
+    <div id="unit-lib-form-msg" class="unit-lib-form-msg" hidden></div>
+  </form>
+  <div id="unit-lib-cards" class="unit-lib-cards"></div>
+</div>
+</section>
+<details id="unit-receipt-card" class="unit-receipt-card" hidden>
+  <summary class="unit-receipt-head"><span id="unit-receipt-badge"></span><span id="unit-receipt-title"></span></summary>
+  <div id="unit-receipt-body" class="unit-receipt-body"></div>
+  <div class="unit-receipt-actions"><button type="button" id="unit-receipt-dismiss" class="link">Dismiss</button></div>
+</details>
+<div class="conversation-tools"><button id="toggle-thinking" class="link" aria-pressed="true">Hide thinking</button><label class="progress-setting" title="Progress updates during a task">Updates <select id="progress-quick" aria-label="Progress updates"></select></label><span id="progress-setting-status" role="status"></span><div class="conversation-nav"><button id="chat-expand" class="link" type="button" aria-pressed="false" title="Hide top panels to give chat maximum height">Expand chat</button><button id="jump-top" class="link" type="button" hidden title="Scroll to top of chat">Top ↑</button><button id="jump-latest" class="link" type="button" hidden title="Scroll to latest message">Latest ↓</button></div></div><section id="progress-proof" role="status" aria-label="Live task progress" aria-live="polite" aria-atomic="true" hidden></section><nav id="chat-waypoints" class="chat-waypoints" aria-label="Highlighted chat jump points" hidden><button id="waypoint-prev" type="button" class="wp-step" title="Previous highlighted point" aria-label="Previous highlighted point">‹</button><div id="waypoint-list" class="wp-list"></div><button id="waypoint-next" type="button" class="wp-step" title="Next highlighted point" aria-label="Next highlighted point">›</button></nav><div class="messages-stage"><div id="messages" aria-live="polite"><div class="welcome"><div class="welcome-icon">✦</div><strong>What are we working on?</strong><p>Ask me to summarize a page, research a topic, or process a text file in your workspace.</p><div class="chips"><button data-prompt="Summarize the current page and give me the key points.">Summarize this page ↗</button><button data-prompt="List the files in my workspace and tell me what you can help me do with them.">Explore my workspace ↗</button></div></div></div><div id="chat-minimap" class="chat-minimap" aria-label="Scroll waypoints rail" hidden></div></div>
+<section id="wallet-panel" aria-labelledby="wallet-title wallet-merchant" aria-describedby="wallet-summary wallet-message wallet-handoff" tabindex="-1" hidden>
+ <div class="wallet-header"><strong id="wallet-title">Wallet check</strong><span id="wallet-merchant"></span><button type="button" id="wallet-dismiss" aria-label="Dismiss wallet status">Close</button></div>
+ <p id="wallet-summary" hidden></p>
+ <p id="wallet-message" role="status" aria-live="polite"></p>
+ <p id="wallet-handoff" hidden></p>
+ <div class="wallet-actions"><div id="wallet-choices" class="wallet-actions"></div><button type="button" id="wallet-browser" title="Open this checkout in your browser. The session may differ. Check the amount before paying." hidden>Open in browser</button><button type="button" id="wallet-cart" hidden>Back to cart</button><button type="button" id="wallet-snapshot" aria-expanded="false" aria-controls="wallet-preview" aria-describedby="wallet-snapshot-note">View snapshot</button></div>
+ <p id="wallet-snapshot-note">View snapshot is private. Aster can send a button crop to your local vision model.</p>
+ <div id="wallet-preview" hidden>
+  <div id="wallet-preview-status" role="status" aria-live="polite"></div>
+  <div id="wallet-preview-scroll" tabindex="0" role="region" aria-label="Private tab image" hidden><img id="wallet-preview-image" alt="Temporary view of the current merchant tab" draggable="false"></div>
+  <button type="button" id="wallet-preview-size" aria-pressed="false" hidden>Actual size</button>
+ </div>
+</section>
+<section id="unit-verification-notice" class="unit-verification-notice" aria-label="Page permissions" hidden>
+ <div class="frame-summary"><button id="frame-switch" type="button" aria-expanded="false" aria-controls="frame-options">Payment frames</button><span id="frame-summary-host"></span></div>
+ <div id="frame-options" hidden>
+  <p id="unit-verification-text" role="status"></p>
+  <div id="frame-grants"><button type="button" id="unit-allow-payment-frame" hidden>Allow payment frame</button></div>
+  <div class="unit-verification-actions"><button type="button" id="unit-open-external" class="link">Open in browser</button><button type="button" id="unit-verification-dismiss" class="link">Collapse</button></div>
+ </div>
+</section>
+<section id="human-check" hidden aria-labelledby="human-check-label">
+  <strong id="human-check-label">Waiting for verification</strong>
+  <p id="human-check-text" role="status"></p>
+  <div><button type="button" id="human-allow" hidden>Allow verification frame</button><button type="button" id="human-resume">Resume</button><button type="button" id="human-pause">Save and pause</button></div>
+</section>
+<div class="composer" id="composer"><div id="composer-drop-hint" class="composer-drop-hint" aria-hidden="true" hidden>Drop files to attach (images, PDF, DOCX, XLSX, text/code)</div><div id="composer-grip" class="composer-grip" role="separator" aria-orientation="horizontal" aria-label="Drag to resize message box" title="Drag up or down to resize · Double-click to reset to auto"></div><div id="composer-tools" class="composer-tools" hidden><span id="composer-char-count" class="composer-char-count" hidden></span><div class="composer-size-actions"><button id="composer-tall-btn" class="composer-size-btn" type="button" hidden title="Toggle extra drafting height">⤢ Taller</button><button id="composer-shrink-btn" class="composer-size-btn" type="button" title="Shrink message box down to compact height">▾ Shrink</button></div></div><div id="payment-session" class="payment-session" hidden><span role="status">Wallet access until exit</span><button type="button" id="payment-session-revoke" aria-label="Revoke wallet access for this session" title="Ask before future wallet actions. This does not undo a payment.">Revoke</button></div><div id="attachments" class="attachments"></div><textarea id="prompt" autocomplete="off" spellcheck="false" placeholder="Ask Aster, or drop a file here" rows="2"></textarea><div class="composer-footer"><button id="sandbox-session-revoke" class="link" type="button" hidden title="Revoke automatic Python execution in chat sandboxes">Sandbox Python approved · Revoke</button><button id="attach" class="secondary" title="Attach images or text files (or drag &amp; drop / paste into message)" disabled>＋ Attach</button><button id="team-open" class="secondary" type="button" aria-haspopup="dialog" title="Assign different tasks to two or three agents">Team</button><div class="session-settings-wrap"><button id="session-settings-btn" class="secondary session-settings-btn" type="button" aria-expanded="false" aria-controls="session-settings-popover" title="Quick session-only permissions and overrides (resets when Aster closes)">Session</button><div id="session-settings-popover" class="session-settings-popover" role="dialog" aria-label="Quick session settings" hidden><div class="session-pop-head"><strong>Quick Session Settings</strong><span class="session-pop-sub">These settings expire when Aster closes.</span></div><div class="session-pop-row session-pop-wallet">
+<input id="ss-payment" type="checkbox" aria-labelledby="ss-payment-label" aria-describedby="ss-payment-info ss-payment-caution ss-payment-status" autocomplete="off" disabled>
+<span>
+<label id="ss-payment-label" for="ss-payment"><b>Preapprove wallet access</b></label>
+<small id="ss-payment-info">Allow requested wallet clicks and payment screens on approved sites until you quit or revoke.</small>
+<label for="ss-cap" class="wallet-cap-label">Cap in USD, including fees</label>
+<span class="wallet-cap-row">
+<input id="ss-cap" type="text" inputmode="decimal" placeholder="No cap" aria-describedby="ss-payment-status ss-payment-caution" autocomplete="off" spellcheck="false" disabled>
+<select id="ss-cap-scope" aria-label="Apply cap" autocomplete="off" disabled><option value="checkout">Per checkout</option><option value="session">Whole session</option></select>
+</span>
+<small id="ss-payment-status" role="status" hidden></small>
+<small id="ss-payment-caution">No spending cap. A merchant can charge immediately, before a phone prompt.</small>
+</span></div><label class="session-pop-row"><input id="ss-sandbox-python" type="checkbox"><span><b>Approve isolated Python</b><small>Chat sandbox only — no network or host files</small></span></label><label class="session-pop-row"><input id="ss-sandbox-draft" type="checkbox"><span><b>Auto-save drafts to sandbox</b><small>Skips “Save in sandbox” popups; chat sandbox only</small></span></label><label class="session-pop-row"><input id="ss-block-sites" type="checkbox"><span><b>Block new site prompts</b><small>Uses approved Sites only; stops unlisted popups</small></span></label><label class="session-pop-row"><input id="ss-readonly-web" type="checkbox"><span><b>Read-only / no-login browsing</b><small>Blocks sign-ins &amp; disables auto site clicks/fills</small></span></label><div class="session-pop-select-row"><label for="ss-approval-timeout">Approval timer</label><select id="ss-approval-timeout" aria-label="Session approval timer override"><option value="default">Default (Settings)</option><option value="30">30s</option><option value="60">60s</option><option value="120">120s</option><option value="0">Off (wait)</option></select></div><div class="session-pop-folders"><div class="session-pop-folders-head"><span><b>Local folders (read-only)</b><small>Ephemeral session mounts · clears on close or Stop</small></span><button id="ss-host-folder-add" class="site-toggle" type="button">+ Add folder</button></div><div id="ss-host-folder-list" class="session-pop-folder-list"></div></div><div class="session-pop-folders session-pop-mcp"><div class="session-pop-folders-head"><span><b>MCP servers (this session)</b><small>0 idle tokens when off · secrets stay in OS vault</small></span><button id="ss-mcp-manage" class="site-toggle" type="button">Manage MCP</button></div><div id="ss-mcp-list" class="session-pop-folder-list"></div></div><div class="session-pop-foot"><span id="ss-active-note" class="session-pop-active-note">No session overrides active</span><button id="ss-reset-btn" class="link" type="button" disabled>Reset all</button></div></div></div><label class="thinking-label">Thinking <select id="thinking" aria-label="Thinking level"><option value="auto">Model default</option><option value="none">Off</option><option value="low">Low</option><option value="high">High</option><option value="xhigh">Extra high</option></select></label><label class="thinking-label">Research <select id="research-budget" aria-label="Research budget"><option value="auto">Auto</option><option value="quick">Quick</option><option value="focused">Focused</option><option value="deep">Deep</option><option value="long">Long project</option></select></label><label class="thinking-label">Extensions <select id="research-extension" aria-label="Research extension policy"><option value="auto">Auto once</option><option value="ask">Ask first</option></select></label><span id="status">Ready</span><span id="task-timer" class="task-timer" hidden title="Elapsed time, including time spent waiting for approvals">0:00</span><button id="stop" class="secondary" aria-keyshortcuts="Escape" title="Stop this task (Esc)" hidden>Stop</button><button id="emergency-stop" class="emergency-stop" type="button" title="Stop Aster’s work and stop the local Qwen 4 server">Stop all</button><button id="send" disabled>Send ↑</button></div></div><div class="footnote">Agent actions are limited. New files need your approval.</div></aside>
+<aside id="chat-reader" aria-labelledby="reader-title" hidden inert>
+  <section id="reader-task" aria-label="Live task in another chat">
+    <div class="reader-task-label">TASK CHAT <span id="reader-owner"></span></div>
+    <strong id="reader-run-status" role="status" aria-live="polite" aria-atomic="true"></strong>
+    <div class="reader-telemetry"><span id="reader-run-detail"></span><span id="reader-elapsed" aria-live="off"></span></div>
+    <div class="reader-task-actions"><button type="button" id="reader-return">Return to task</button><button type="button" id="reader-stop">Stop task</button></div>
+  </section>
+  <div class="reader-heading"><span class="reader-kicker">READ-ONLY CHAT</span><h2 id="reader-title" tabindex="-1"></h2><p>Saved messages only. The browser and approval prompts stay with the task chat.</p></div>
+  <div id="reader-messages" role="region" tabindex="0" aria-label="Saved messages"></div>
+  <div id="reader-pages" aria-label="Saved message pages" hidden><button type="button" id="reader-older">Earlier</button><span id="reader-range"></span><button type="button" id="reader-newer">Later</button></div>
+</aside><div id="assistant-resize" class="pane-resize" role="separator" tabindex="0" aria-label="Resize assistant and browser" aria-orientation="vertical"></div><div class="empty" id="empty" data-live-controls><div class="aster-start">
+<div id="orbit" aria-hidden="true"></div>
+<div class="home-label"><span></span> ASTER WORKSPACE</div>
+<h2>Open a page</h2>
+<p>Browse alongside your agent. Stay in control of every site.</p>
+<form id="home-search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg><input aria-label="Search or enter an address" id="home-query" placeholder="Search the web or enter an address" maxlength="1500" autocomplete="off"><button type="submit" aria-label="Go">&#8594;</button></form>
+<div class="home-links"><button id="example">Wikipedia</button><button data-page="https://arxiv.org/">arXiv</button><button data-page="https://github.com/">GitHub</button><button data-page="https://huggingface.co/">Hugging Face</button></div>
+<div class="home-summary"><button data-hub="models"><span class="caps">LOCAL MODEL</span><strong id="home-model">Connect a model</strong><small id="home-connection">Open model settings</small></button><button data-hub="lab"><span class="caps">STRATEGY LAB</span><strong id="home-trials">No trials yet</strong><small id="home-state">Inspect policy comparisons</small></button></div>
+</div></div><dialog id="held-dialog" aria-labelledby="held-title" aria-describedby="held-info">
+ <div class="held-head">
+  <div><div class="held-caption">Defender · Privacy review</div><h2 id="held-title">Flagged output</h2></div>
+  <button id="held-close" type="button" autofocus>Close</button>
+ </div>
+ <p id="held-info">These items came from Aster. A match can be a false alarm. You don’t need to resend your message.</p>
+ <div id="held-status" role="status"></div>
+ <div id="held-list" aria-label="Recent responses" role="region" tabindex="0"></div>
+ <p class="held-note">Copy full run includes these masked excerpts. Aster clears this list when you quit.</p>
+<div class="held-foot">
+  <button id="held-clear" type="button" hidden>Clear this list</button>
+  <div id="held-confirm" hidden>
+   <span>Clear this chat's flagged items?</span>
+   <button id="held-keep" type="button">Cancel</button>
+   <button id="held-erase" type="button">Clear responses</button>
+  </div>
+ </div>
+</dialog><dialog id="team-dialog" aria-labelledby="team-title">
+<form id="team-form">
+ <div><h2 id="team-title">Start a team</h2><p id="team-capacity"></p></div>
+ <label>Team type<select id="team-mode"><option value="specialists">Specialists</option><option value="research">Web research</option></select></label>
+ <p id="team-access"></p>
+ <label id="team-context">Shared brief (optional)<textarea rows="3" id="team-brief" maxlength="10000" placeholder="What do you want the team to solve?"></textarea></label>
+ <div id="team-rows"></div>
+ <div id="team-error" role="alert" hidden></div>
+ <div id="team-actions"><button class="secondary" type="button" id="team-cancel">Cancel</button><button id="team-start" type="submit">Start team</button></div>
+</form>
+</dialog>
+<dialog id="hab-dialog" aria-label="Aster Habitat"></dialog><dialog id="aster-dialog"  aria-labelledby="hub-heading"><div id="hub-top"><div><span class="caps">ASTER / WORKSPACE</span><h2 id="hub-heading">Models</h2></div><button type="button" id="hub-guide" aria-keyshortcuts="F1">Help</button><button type="button" class="hub-close" id="hub-close" aria-label="Close dialog">&#215;</button></div>
+<div class="hub-tabs"><button data-hub="models">Models</button><button data-hub="lab">Strategy lab</button><button data-hub="defender">Defender</button><button data-hub="bench">Benchmark</button><button data-hub="privacy">Privacy</button><button data-hub="cartridges">Cartridges</button></div>
+<div id="hub-notice" role="status" hidden></div>
+<div id="hub-body">
+<section id="hub-models">
+<div class="hub-model-grid">
+<div><label for="port-address">Port or local API base</label>
+<div class="hub-inline"><input id="port-address" maxlength="512" placeholder="8081"><button id="port-scan">Find models</button></div>
+<div class="hub-presets"><button data-port="8081">Strata</button><button data-port="8080">llama.cpp</button><button data-port="1234">LM Studio</button><button data-port="11434">Ollama</button></div>
+<label for="port-model">Model on this server</label><select id="port-model"></select>
+<label class="hub-check"><input type="checkbox" id="port-manual"> Enter ID manually if discovery is unavailable</label><input id="port-id" aria-label="Exact model ID" placeholder="Exact model ID" maxlength="512" hidden>
+<div class="hub-two"><div><label for="port-format">Request format</label><select id="port-format"><option value="auto">Automatic</option><option value="portable">OpenAI compatible</option><option value="ollama">Ollama native</option><option value="qwen4">Qwen 4 tuned</option><option value="passthrough">Native parameters</option></select></div>
+<div><label for="port-context">Context ceiling</label><input type="number" min="1024" max="4194304" placeholder="Auto" id="port-context"></div></div>
+<label class="hub-check"><input type="checkbox" id="port-stream" checked> Stream responses</label>
+<label class="hub-check"><input type="checkbox" id="port-chat"> Conversation only, for models without tools</label>
+<button id="port-connect" class="hub-primary">Connect model</button>
+</div>
+<div id="profile-side"><span class="caps">ACTIVE CONNECTION</span><div id="active-profile"></div>
+<div id="model-check-panel" hidden><button id="model-check" title="Check the connected model with short sample prompts and four synthetic button images when vision is enabled. This can load a model. No real tools are run.">Check abilities</button><div id="model-check-results" aria-live="polite"></div></div><span class="caps">RECENT PROFILES</span><div id="port-history"></div><p class="hub-tip">Start your inference server first. Use a local OpenAI-compatible endpoint or native Ollama. A local server may forward requests. Choose a provider you trust. Connecting never starts or stops your server.</p><details class="hub-rules"><summary>Windows server controls</summary><p>Stopping a shared launcher also affects other apps. Confirmation required.</p><button type="button" id="stop-strata">Stop Strata</button> <button type="button" id="stop-qwen">Stop Qwen script</button></details></div>
+</div></section>
+<section id="hub-lab" hidden><div class="hub-inline"><div><h3>Live trials</h3><p>Compare a new strategy with the original Unit policy on similar tasks.</p></div><select aria-label="Strategy learning mode" id="lab-mode"><option value="adaptive">Adaptive</option><option value="freeze">Freeze winners</option><option value="off">Original only</option></select></div>
+<div class="hub-inline idle-preference">
+ <div><label for="lab-idle">Learn and grow during idle time</label>
+ <p>Practice locally when Aster has no task. Model lessons wait for two quiet minutes and a free local model. Starting a task stops practice.</p>
+ <small id="lab-idle-status" role="status">Checking study preferences...</small></div>
+ <input id="lab-idle" type="checkbox" role="switch" aria-describedby="lab-idle-status" disabled>
+</div>
+<div id="lab-totals" class="hub-stats"></div><div id="lab-results"></div>
+<details class="hub-rules"><summary>How a strategy earns its place</summary><p>Aster assigns one baseline and one alternative in random order per pair, grouped by task type and model setup. An alternative can request one extra evidence check. Trials use recorded checks as indicators of success. A dislike vetoes the result. Those checks cannot establish that every answer is correct.</p><p>At least 8 observations per arm, 15 percentage points of lift, a one-sided Fisher tail of 0.05 or less, and median time and measured mean tokens within 1.5 times baseline. Repeated checks make this a routing heuristic. After promotion, 20% of runs are randomly held out. Regression triggers rollback.</p><p>Freeze uses promoted strategies without writing results. Original only bypasses trials. Both leave Defender and the existing Director in place. Runs with a new user direction, cancellations and failed requests are excluded. Reset affects just the selected group.</p></details>
+<button type="button" class="hub-text" id="lab-copy">Copy trial summary as JSON</button></section>
+<section id="hub-defender" hidden>
+<section id="genesis" aria-label="Defender observatory"></section>
+<section id="companion" aria-label="Defender journal">
+ <div class="cp-scene">
+ <div class="cp-portrait"><canvas id="cp-art" aria-hidden="true"></canvas><span id="cp-state">Connecting</span></div>
+ <div class="cp-side"><div class="cp-kicker" id="cp-caption">DEFENDER / ON DEVICE</div>
+ <h3 id="cp-name">Defender</h3><p id="cp-line" aria-live="polite">Waiting for the first observation.</p>
+ <div id="cp-questions" role="group" aria-label="Ask Defender">
+ <button data-question="now" aria-pressed="true">What happened?</button><button data-question="learn">What changed?</button><button data-question="why">Why this test?</button></div>
+ </div></div>
+ <div id="cp-path" aria-label="Latest actions"></div>
+ <form id="cp-chat">
+ <div id="cp-exchange" aria-live="polite"></div>
+ <div class="cp-input"><input id="cp-question" type="text" autocomplete="off" maxlength="600" required placeholder="Ask about a decision or suggest an experiment" aria-label="Question for Defender"><button id="cp-send" type="submit" title="Ask your connected model using journal counts and recent action labels. No tools or task text.">Ask</button><button type="button" id="cp-chat-stop" hidden>Cancel</button></div>
+ <small id="cp-chat-note">Local model · read only · latest two exchanges sent · clears when you leave</small>
+ </form>
+ <div class="cp-practice">
+ <div><div class="cp-kicker">NEXT EXPERIMENT</div><h4 id="cp-topic"></h4><p id="cp-explain"></p></div>
+ <button type="button" id="cp-try" title="Compare two approaches on the same fictional problem. Uses the connected model for up to two 90-second attempts.">Run one pair</button>
+ <button type="button" id="cp-stop" hidden>Stop practice</button>
+ </div>
+ <div id="cp-lab"><button id="cp-lesson" title="A two-minute local test of your model. No file is saved and the HTML never runs.">Test an interruption</button><span>Can Aster answer a side question and keep building?</span></div>
+ <div id="cp-reply" role="status" hidden></div>
+ <details id="cp-tune"><summary>Guide Defender</summary>
+ <form id="cp-form"><label>Local nickname<input id="cp-nick" maxlength="22" required autocomplete="off"></label>
+ <label>Practice focus<select id="cp-focus"><option value="auto">Follow the evidence</option><option value="seats">Seat selection</option><option value="source">Source checking</option><option value="math">Calculation</option></select></label>
+ <button>Remember</button></form>
+ <p>Names stay on this computer and out of prompts. Practice uses fictional data on your connected model. Each pair tests both approaches in random order. No live sites or files are touched. Turn off Adaptive in Strategy lab to freeze the journal.</p></details>
+ <details id="cp-evidence"><summary>Journal and evidence</summary><div id="cp-history"></div>
+ <p>Only action labels and results are kept here. The last eight paths show up to twelve actions each. A grey result means no trustworthy verdict. Protector can favor a recovery reminder after five clean trials per approach and a 15-point gap in smoothed success rates. The last 48 trials per problem count. This preference is tentative and can reverse. Permission and safety rules are fixed.</p><button type="button" id="cp-clear">Clear journal</button></details>
+</section>
+<section id="defender-trace" aria-label="Defender activity"></section>
+<div class="dv-scene">
+<div class="dv-copy"><div id="dv-mode" class="caps"></div><h3 id="dv-name"></h3><p id="dv-note"></p>
+<div class="dv-numbers"><div><b id="dv-episodes"></b><small>Runs</small></div><div><b id="dv-updates"></b><small>Mind updates</small></div><div><b id="dv-generation"></b><small>Generation</small></div></div></div>
+<div class="dv-drawing"><div id="dv-orbit"></div><div id="dv-sensor"></div></div></div>
+<div id="dv-track" aria-label="Explore development stages"></div>
+<div id="dv-explain" aria-live="polite"></div>
+<div class="dv-columns"><div><div class="dv-head"><span class="caps">RUN HISTORY</span><small id="dv-length"></small></div><div id="dv-history"></div><p id="dv-verdict"></p></div>
+<div><div class="dv-head"><span class="caps">DIRECTOR CHECKS</span><small id="dv-rounds"></small></div><div id="dv-checks"></div></div></div>
+<details class="hub-rules"><summary>How to read Defender</summary>
+<p>The portrait shows the relative magnitude of learned input weights. Each point is one sensor. Inspect a point for its name and weight. Magnitude alone cannot establish importance or intelligence. Mind updates change Defender's small local controller. The language model stays fixed.</p>
+<p>Bars show steps per run. Older snapshots show replay steps only, capped at 48. Gold marks friction in the replay. Select a bar for the outcome. A completed run can still have an unverified answer.</p>
+<p>At stage 4, roughly one in four eligible Director recommendations gets standard guidance for comparison. Aster compares the eight latest scored runs on each side within one task family and model profile. A clear drop in verified results or a large time penalty without better results pauses optional guidance for eight scored opportunities. Safety controls stay active.</p>
+<div id="dv-actions"></div></details>
+<div class="dv-footer"><span id="dv-passport"></span><button type="button" class="hub-text" id="dv-export">Save offline view</button><button type="button" class="hub-text" data-hub="cartridges">Open passport and cartridges &#8594;</button></div>
+</section>
+<section id="hub-privacy" hidden>
+<section id="cp-site"><div class="hub-inline"><h3>Current site</h3><button id="cp-inspect" title="Inspect metadata for the regular tab you are viewing. No cookie values or navigation.">Inspect this tab</button></div>
+<p class="hub-tip">View cookie names and blocked requests for the active page. Cookie values stay private. No page reload.</p>
+<div id="cp-site-info" role="status"></div></section>
+<div class="hub-inline"><h3>Browser protection</h3><button id="shield-reload">Refresh counts</button></div>
+<p id="shield-state"></p><div id="shield-totals" class="hub-stats"></div>
+<div class="a-panel" id="shield-switches"></div>
+<p class="hub-tip">Only counts from this session are shown. A site pause affects ad rules and link cleanup. Cookie protection stays independent. Sign-in and checkout pages may need third-party cookies. Aster never clicks consent for you.</p>
+</section>
+<section id="hub-cartridges" hidden>
+<div class="a-passport"><div><span class="caps">PARTRIDGE / DEFENDER</span><h3 id="card-id"></h3><span id="card-lineage"></span></div><div id="card-badge"></div></div>
+<div id="card-stats" class="hub-stats"></div><div id="card-mode"></div><p id="card-health"></p>
+<div class="a-actions"><button class="hub-primary" id="card-export">Export signed core</button><button id="card-inspect">Inspect cartridge</button><button id="card-forget" hidden>Clear suggestions</button></div>
+<div id="card-preview" class="a-panel" hidden></div>
+<p class="hub-tip">The core contains Defender, Director and qualifying strategy summaries. Chats, site approvals, model files, free-text rules and lessons stay here. Use Defender's Micro-Lab for a full duel, graft or rollback.</p>
+</section>
+<section id="hub-bench" hidden><h3>Paired model tests</h3><p>Give the same problems to both policies in random order. A separate scorer checks the answer and the tool evidence. Try Three seats together for a fictional ticket board with split seats, sold listings and per-seat fees. These runs stay out of live trials and chats.</p>
+<div class="hub-inline bench-config"><select aria-label="Benchmark suite" id="bench-suite"><option value="math">Checked math</option><option value="source">Source &amp; citation</option><option value="seats">Three seats together</option><option value="field">All three / fixed inputs</option></select><select aria-label="Benchmark size" id="bench-size"><option value="1">1 pair / 2 runs</option><option value="3" selected>3 pairs / 6 runs</option><option value="6">6 pairs / 12 runs</option></select><button class="hub-primary" id="bench-go">Run comparison</button><button id="bench-stop" hidden>Cancel</button></div>
+<div id="bench-progress" role="status"></div><div id="bench-results"></div>
+<p class="hub-tip">Uses the connected model. Each run has a four-step limit and a 90-second timeout. This is a tool-use check, not a general intelligence score.</p><button type="button" class="hub-text" id="bench-copy" hidden>Copy results as JSON</button></section>
+</div></dialog><div id="sites-modal" class="sites-modal" role="dialog" aria-modal="true" aria-label="Sites and approvals" hidden></div><div id="visual-lightbox" class="visual-lightbox" role="dialog" aria-modal="true" aria-label="Enlarged visual preview" hidden></div><dialog id="guide-dialog" class="aster-guide" aria-label="Aster guide"></dialog><div id="guide-tooltip" popover="manual" role="tooltip"><span></span><small>F1 · Read the guide</small></div><script src="ui-errors.js"></script><script src="aster-handbook.js"></script><script src="guide-reader.js"></script><script src="guide-tips.js"></script><script src="guide-desktop.js"></script><script src="message-content.js"></script><script src="chat-reader.js"></script><script src="oversight-view.js"></script><script src="run-journal.js"></script><script src="team-request.js"></script><script src="team-launcher.js"></script><script src="team-board.js"></script><script src="renderer.js"></script><script src="unit-learning-settings.js"></script><script src="defender-panel.js"></script><script src="companion-art.js"></script><script src="companion-ui.js"></script><script src="genesis-ui.js"></script><script src="aster-ui.js"></script><script src="defender-trace.js"></script><script src="habitat.js"></script><script src="ecology-art.js"></script><script src="ecology-copy.js"></script><script src="inquiry-view.js"></script><script src="ecology-view.js"></script><script src="arena-model.js"></script><script src="arena-art.js"></script><script src="arena-orbit.js"></script><script src="arena-lab.js"></script><script src="arena-evolution.js"></script><script src="arena-canopy.js"></script><script src="arena-live.js"></script><script src="pip-analogies.js"></script><script src="pip-native.js"></script><script src="pip-field-ui.js"></script><script src="guided-training.js"></script><script src="training-ui.js"></script><script src="arena-ui.js"></script><script src="habitat-desktop.js"></script><script src="practice.js"></script><script src="personal.js"></script><script src="pip-portrait.js"></script><script src="desk.js"></script>
+<script src="pip-world.js"></script><script src="pip-transfer.js"></script><script src="pip-lesson.js"></script><script src="pip-maze.js"></script><script src="pip-relations.js"></script><script src="pip-shop.js"></script><script src="pip-motor.js"></script><script src="pip-lab.js"></script><script src="pip-studio-ui.js"></script></body></html>

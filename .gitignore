@@ -1,0 +1,76 @@
+# Dependencies and build outputs
+node_modules/
+dist/
+build/
+out/
+
+# Local Python vendored wheels (platform-specific; reinstall via requirements-trafilatura.txt)
+vendor/trafilatura/
+__pycache__/
+*.py[cod]
+
+# Local benchmark dumps, temp outputs, and logs
+qwen4-bench-reports/
+qwen4-wild-errands/
+*.log
+npm-debug.log*
+pid.txt
+tmp/
+.tmp/
+*.tmp
+
+# Local user profile, secrets, and OS metadata
+.env
+.env.*
+pip-state.json
+secret-vault.json
+user-data/
+*.sqlite
+*.sqlite3
+*.db
+.DS_Store
+Thumbs.db
+
+# Personal Aster records never belong in the source repository.
+*.aster
+*.lnk
+*.zip
+*.dmg
+*.exe
+*.msi
+*.dat
+*.pem
+*.pfx
+*.key
+.npmrc
+*.sqlite-*
+*.db-*
+aster-profiles.json
+aster-private-*/
+aster-practice-*/
+transfers/
+file-backups/
+fieldwork-*.json
+secrets.json
+private-profile.*
+mcp-servers.json
+defender-*.json
+pip-*.json
+genesis-v1.json
+training-center-v1.json
+arena-*-v1.json
+strategy-trials.json
+unit-adapter.json
+unit-recovery-memory.v1.json
+unit-library.json
+Aster Workspace/
+Cookies
+Local State
+Partitions/
+Session Storage/
+Local Storage/
+
+# Local profiles and Documents folders for this edition
+aster-desktop-*/
+Aster Desktop/
+Aster Desktop Practice/

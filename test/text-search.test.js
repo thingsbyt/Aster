@@ -1,0 +1,3 @@
+const test=require('node:test');const assert=require('node:assert/strict');const {searchText,textWindow}=require('../text-search');
+test('finds bounded case-insensitive snippets with offsets',()=>{const text='a'.repeat(200)+' Target phrase '+ 'b'.repeat(200);const r=searchText(text,'target phrase');assert.equal(r.length,1);assert.equal(r[0].matchOffset,201);assert.ok(r[0].excerpt.length<400);assert.equal(textWindow(text,r[0].offset,50).offset,r[0].offset);});
+test('rejects too-short queries and invalid offsets',()=>{assert.throws(()=>searchText('abc','a'),/3 to 200/);assert.throws(()=>textWindow('a',2),/offset/);});

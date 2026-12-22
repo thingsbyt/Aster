@@ -1,0 +1,799 @@
+{
+  "negative": false,
+  "sameSuccess": [],
+  "recoveryRecords": [],
+  "kind": "Synthetic task loop. No network, production profile or live language model.",
+  "initial": {
+    "mode": "observe",
+    "stage": 0,
+    "observed": 0,
+    "steps": 0,
+    "friction": 0,
+    "automaticUpgrades": 0,
+    "scored": 0,
+    "clean": 0,
+    "shadowRecommendations": 0,
+    "actualMethods": []
+  },
+  "runs": [
+    {
+      "run": 1,
+      "task": "arithmetic",
+      "status": "completed",
+      "methodMet": true,
+      "numberMatched": true,
+      "actions": [
+        "sandbox_read",
+        "sandbox_list",
+        "sandbox_read",
+        "calculate_quantities"
+      ],
+      "quiet": 1,
+      "latestProposal": "STANDARD_FLOW",
+      "shadow": true,
+      "choice": "STANDARD_FLOW",
+      "signals": 0,
+      "mode": "observe",
+      "stage": 0,
+      "observed": 1,
+      "steps": 5,
+      "friction": 1,
+      "automaticUpgrades": 0,
+      "scored": 1,
+      "clean": 1,
+      "shadowRecommendations": 0,
+      "actualMethods": [
+        "STANDARD_FLOW"
+      ]
+    },
+    {
+      "run": 2,
+      "task": "coding",
+      "status": "completed",
+      "methodMet": true,
+      "numberMatched": true,
+      "actions": [
+        "sandbox_read",
+        "sandbox_list",
+        "sandbox_read",
+        "sandbox_run_python"
+      ],
+      "quiet": 1,
+      "latestProposal": "EMPIRICAL_FIRST",
+      "shadow": true,
+      "choice": "STANDARD_FLOW",
+      "signals": 0,
+      "mode": "observe",
+      "stage": 0,
+      "observed": 2,
+      "steps": 10,
+      "friction": 2,
+      "automaticUpgrades": 0,
+      "scored": 2,
+      "clean": 2,
+      "shadowRecommendations": 1,
+      "actualMethods": [
+        "STANDARD_FLOW"
+      ]
+    },
+    {
+      "run": 3,
+      "task": "arithmetic",
+      "status": "completed",
+      "methodMet": true,
+      "numberMatched": true,
+      "actions": [
+        "sandbox_read",
+        "sandbox_list",
+        "sandbox_read",
+        "calculate_quantities"
+      ],
+      "quiet": 1,
+      "latestProposal": "STANDARD_FLOW",
+      "shadow": true,
+      "choice": "STANDARD_FLOW",
+      "signals": 0,
+      "mode": "observe",
+      "stage": 0,
+      "observed": 3,
+      "steps": 15,
+      "friction": 3,
+      "automaticUpgrades": 0,
+      "scored": 3,
+      "clean": 3,
+      "shadowRecommendations": 1,
+      "actualMethods": [
+        "STANDARD_FLOW"
+      ]
+    },
+    {
+      "run": 4,
+      "task": "coding",
+      "status": "completed",
+      "methodMet": true,
+      "numberMatched": true,
+      "actions": [
+        "sandbox_read",
+        "sandbox_list",
+        "sandbox_read",
+        "sandbox_run_python"
+      ],
+      "quiet": 1,
+      "latestProposal": "EMPIRICAL_FIRST",
+      "shadow": true,
+      "choice": "STANDARD_FLOW",
+      "signals": 0,
+      "mode": "observe",
+      "stage": 0,
+      "observed": 4,
+      "steps": 20,
+      "friction": 4,
+      "automaticUpgrades": 0,
+      "scored": 4,
+      "clean": 4,
+      "shadowRecommendations": 2,
+      "actualMethods": [
+        "STANDARD_FLOW"
+      ]
+    },
+    {
+      "run": 5,
+      "task": "arithmetic",
+      "status": "completed",
+      "methodMet": true,
+      "numberMatched": true,
+      "actions": [
+        "sandbox_read",
+        "sandbox_list",
+        "sandbox_read",
+        "calculate_quantities"
+      ],
+      "quiet": 1,
+      "latestProposal": "STANDARD_FLOW",
+      "shadow": true,
+      "choice": "STANDARD_FLOW",
+      "signals": 1,
+      "mode": "protector",
+      "stage": 2,
+      "observed": 5,
+      "steps": 25,
+      "friction": 5,
+      "automaticUpgrades": 0,
+      "scored": 5,
+      "clean": 5,
+      "shadowRecommendations": 2,
+      "actualMethods": [
+        "STANDARD_FLOW"
+      ]
+    },
+    {
+      "run": 6,
+      "task": "coding",
+      "status": "completed",
+      "methodMet": true,
+      "numberMatched": true,
+      "actions": [
+        "sandbox_read",
+        "sandbox_list",
+        "sandbox_read",
+        "sandbox_run_python"
+      ],
+      "quiet": 4,
+      "latestProposal": "EMPIRICAL_FIRST",
+      "shadow": true,
+      "choice": "STANDARD_FLOW",
+      "signals": 0,
+      "mode": "protector",
+      "stage": 2,
+      "observed": 6,
+      "steps": 30,
+      "friction": 6,
+      "automaticUpgrades": 0,
+      "scored": 6,
+      "clean": 6,
+      "shadowRecommendations": 3,
+      "actualMethods": [
+        "STANDARD_FLOW"
+      ]
+    },
+    {
+      "run": 7,
+      "task": "arithmetic",
+      "status": "completed",
+      "methodMet": true,
+      "numberMatched": true,
+      "actions": [
+        "sandbox_read",
+        "sandbox_list",
+        "sandbox_read",
+        "calculate_quantities"
+      ],
+      "quiet": 4,
+      "latestProposal": "EMPIRICAL_FIRST",
+      "shadow": true,
+      "choice": "STANDARD_FLOW",
+      "signals": 1,
+      "mode": "protector",
+      "stage": 2,
+      "observed": 7,
+      "steps": 35,
+      "friction": 7,
+      "automaticUpgrades": 1,
+      "scored": 7,
+      "clean": 7,
+      "shadowRecommendations": 4,
+      "actualMethods": [
+        "STANDARD_FLOW"
+      ]
+    },
+    {
+      "run": 8,
+      "task": "coding",
+      "status": "completed",
+      "methodMet": true,
+      "numberMatched": true,
+      "actions": [
+        "sandbox_read",
+        "sandbox_list",
+        "sandbox_read",
+        "sandbox_run_python"
+      ],
+      "quiet": 4,
+      "latestProposal": "EMPIRICAL_FIRST",
+      "shadow": true,
+      "choice": "STANDARD_FLOW",
+      "signals": 0,
+      "mode": "protector",
+      "stage": 2,
+      "observed": 8,
+      "steps": 40,
+      "friction": 8,
+      "automaticUpgrades": 1,
+      "scored": 8,
+      "clean": 8,
+      "shadowRecommendations": 5,
+      "actualMethods": [
+        "STANDARD_FLOW"
+      ]
+    },
+    {
+      "run": 9,
+      "task": "arithmetic",
+      "status": "completed",
+      "methodMet": true,
+      "numberMatched": true,
+      "actions": [
+        "sandbox_read",
+        "sandbox_list",
+        "sandbox_read",
+        "calculate_quantities"
+      ],
+      "quiet": 4,
+      "latestProposal": "EMPIRICAL_FIRST",
+      "shadow": true,
+      "choice": "STANDARD_FLOW",
+      "signals": 0,
+      "mode": "protector",
+      "stage": 2,
+      "observed": 9,
+      "steps": 45,
+      "friction": 9,
+      "automaticUpgrades": 1,
+      "scored": 9,
+      "clean": 9,
+      "shadowRecommendations": 6,
+      "actualMethods": [
+        "STANDARD_FLOW"
+      ]
+    },
+    {
+      "run": 10,
+      "task": "coding",
+      "status": "completed",
+      "methodMet": true,
+      "numberMatched": true,
+      "actions": [
+        "sandbox_read",
+        "sandbox_list",
+        "sandbox_read",
+        "sandbox_run_python"
+      ],
+      "quiet": 4,
+      "latestProposal": "EMPIRICAL_FIRST",
+      "shadow": true,
+      "choice": "STANDARD_FLOW",
+      "signals": 0,
+      "mode": "protector",
+      "stage": 2,
+      "observed": 10,
+      "steps": 50,
+      "friction": 10,
+      "automaticUpgrades": 1,
+      "scored": 10,
+      "clean": 10,
+      "shadowRecommendations": 7,
+      "actualMethods": [
+        "STANDARD_FLOW"
+      ]
+    },
+    {
+      "run": 11,
+      "task": "arithmetic",
+      "status": "completed",
+      "methodMet": true,
+      "numberMatched": true,
+      "actions": [
+        "sandbox_read",
+        "sandbox_list",
+        "sandbox_read",
+        "calculate_quantities"
+      ],
+      "quiet": 4,
+      "latestProposal": "EMPIRICAL_FIRST",
+      "shadow": true,
+      "choice": "STANDARD_FLOW",
+      "signals": 0,
+      "mode": "protector",
+      "stage": 2,
+      "observed": 11,
+      "steps": 55,
+      "friction": 11,
+      "automaticUpgrades": 1,
+      "scored": 11,
+      "clean": 11,
+      "shadowRecommendations": 8,
+      "actualMethods": [
+        "STANDARD_FLOW"
+      ]
+    },
+    {
+      "run": 12,
+      "task": "coding",
+      "status": "completed",
+      "methodMet": true,
+      "numberMatched": true,
+      "actions": [
+        "sandbox_read",
+        "sandbox_list",
+        "sandbox_read",
+        "sandbox_run_python"
+      ],
+      "quiet": 4,
+      "latestProposal": "EMPIRICAL_FIRST",
+      "shadow": true,
+      "choice": "STANDARD_FLOW",
+      "signals": 0,
+      "mode": "protector",
+      "stage": 2,
+      "observed": 12,
+      "steps": 60,
+      "friction": 12,
+      "automaticUpgrades": 1,
+      "scored": 12,
+      "clean": 12,
+      "shadowRecommendations": 9,
+      "actualMethods": [
+        "STANDARD_FLOW"
+      ]
+    },
+    {
+      "run": 13,
+      "task": "arithmetic",
+      "status": "completed",
+      "methodMet": true,
+      "numberMatched": true,
+      "actions": [
+        "sandbox_read",
+        "sandbox_list",
+        "sandbox_read",
+        "calculate_quantities"
+      ],
+      "quiet": 4,
+      "latestProposal": "EMPIRICAL_FIRST",
+      "shadow": true,
+      "choice": "STANDARD_FLOW",
+      "signals": 0,
+      "mode": "protector",
+      "stage": 2,
+      "observed": 13,
+      "steps": 65,
+      "friction": 13,
+      "automaticUpgrades": 1,
+      "scored": 13,
+      "clean": 13,
+      "shadowRecommendations": 10,
+      "actualMethods": [
+        "STANDARD_FLOW"
+      ]
+    },
+    {
+      "run": 14,
+      "task": "coding",
+      "status": "completed",
+      "methodMet": true,
+      "numberMatched": true,
+      "actions": [
+        "sandbox_read",
+        "sandbox_list",
+        "sandbox_read",
+        "sandbox_run_python"
+      ],
+      "quiet": 4,
+      "latestProposal": "EMPIRICAL_FIRST",
+      "shadow": true,
+      "choice": "STANDARD_FLOW",
+      "signals": 0,
+      "mode": "protector",
+      "stage": 2,
+      "observed": 14,
+      "steps": 70,
+      "friction": 14,
+      "automaticUpgrades": 1,
+      "scored": 14,
+      "clean": 14,
+      "shadowRecommendations": 11,
+      "actualMethods": [
+        "STANDARD_FLOW"
+      ]
+    },
+    {
+      "run": 15,
+      "task": "arithmetic",
+      "status": "completed",
+      "methodMet": true,
+      "numberMatched": true,
+      "actions": [
+        "sandbox_read",
+        "sandbox_list",
+        "sandbox_read",
+        "calculate_quantities"
+      ],
+      "quiet": 4,
+      "latestProposal": "EMPIRICAL_FIRST",
+      "shadow": true,
+      "choice": "STANDARD_FLOW",
+      "signals": 0,
+      "mode": "protector",
+      "stage": 2,
+      "observed": 15,
+      "steps": 75,
+      "friction": 15,
+      "automaticUpgrades": 1,
+      "scored": 15,
+      "clean": 15,
+      "shadowRecommendations": 12,
+      "actualMethods": [
+        "STANDARD_FLOW"
+      ]
+    },
+    {
+      "run": 16,
+      "task": "coding",
+      "status": "completed",
+      "methodMet": true,
+      "numberMatched": true,
+      "actions": [
+        "sandbox_read",
+        "sandbox_list",
+        "sandbox_read",
+        "sandbox_run_python"
+      ],
+      "quiet": 4,
+      "latestProposal": "EMPIRICAL_FIRST",
+      "shadow": true,
+      "choice": "STANDARD_FLOW",
+      "signals": 0,
+      "mode": "protector",
+      "stage": 2,
+      "observed": 16,
+      "steps": 80,
+      "friction": 16,
+      "automaticUpgrades": 1,
+      "scored": 16,
+      "clean": 16,
+      "shadowRecommendations": 13,
+      "actualMethods": [
+        "STANDARD_FLOW"
+      ]
+    },
+    {
+      "run": 17,
+      "task": "arithmetic",
+      "status": "completed",
+      "methodMet": true,
+      "numberMatched": true,
+      "actions": [
+        "sandbox_read",
+        "sandbox_list",
+        "sandbox_read",
+        "calculate_quantities"
+      ],
+      "quiet": 4,
+      "latestProposal": "EMPIRICAL_FIRST",
+      "shadow": true,
+      "choice": "STANDARD_FLOW",
+      "signals": 0,
+      "mode": "protector",
+      "stage": 2,
+      "observed": 17,
+      "steps": 85,
+      "friction": 17,
+      "automaticUpgrades": 1,
+      "scored": 17,
+      "clean": 17,
+      "shadowRecommendations": 14,
+      "actualMethods": [
+        "STANDARD_FLOW"
+      ]
+    },
+    {
+      "run": 18,
+      "task": "coding",
+      "status": "completed",
+      "methodMet": true,
+      "numberMatched": true,
+      "actions": [
+        "sandbox_read",
+        "sandbox_list",
+        "sandbox_read",
+        "sandbox_run_python"
+      ],
+      "quiet": 4,
+      "latestProposal": "EMPIRICAL_FIRST",
+      "shadow": true,
+      "choice": "STANDARD_FLOW",
+      "signals": 0,
+      "mode": "protector",
+      "stage": 2,
+      "observed": 18,
+      "steps": 90,
+      "friction": 18,
+      "automaticUpgrades": 1,
+      "scored": 18,
+      "clean": 18,
+      "shadowRecommendations": 15,
+      "actualMethods": [
+        "STANDARD_FLOW"
+      ]
+    },
+    {
+      "run": 19,
+      "task": "arithmetic",
+      "status": "completed",
+      "methodMet": true,
+      "numberMatched": true,
+      "actions": [
+        "sandbox_read",
+        "sandbox_list",
+        "sandbox_read",
+        "calculate_quantities"
+      ],
+      "quiet": 4,
+      "latestProposal": "EMPIRICAL_FIRST",
+      "shadow": true,
+      "choice": "STANDARD_FLOW",
+      "signals": 0,
+      "mode": "protector",
+      "stage": 2,
+      "observed": 19,
+      "steps": 95,
+      "friction": 19,
+      "automaticUpgrades": 1,
+      "scored": 19,
+      "clean": 19,
+      "shadowRecommendations": 16,
+      "actualMethods": [
+        "STANDARD_FLOW"
+      ]
+    },
+    {
+      "run": 20,
+      "task": "coding",
+      "status": "completed",
+      "methodMet": true,
+      "numberMatched": true,
+      "actions": [
+        "sandbox_read",
+        "sandbox_list",
+        "sandbox_read",
+        "sandbox_run_python"
+      ],
+      "quiet": 4,
+      "latestProposal": "EMPIRICAL_FIRST",
+      "shadow": true,
+      "choice": "STANDARD_FLOW",
+      "signals": 0,
+      "mode": "protector",
+      "stage": 2,
+      "observed": 20,
+      "steps": 100,
+      "friction": 20,
+      "automaticUpgrades": 1,
+      "scored": 20,
+      "clean": 20,
+      "shadowRecommendations": 17,
+      "actualMethods": [
+        "STANDARD_FLOW"
+      ]
+    },
+    {
+      "run": 21,
+      "task": "arithmetic",
+      "status": "completed",
+      "methodMet": true,
+      "numberMatched": true,
+      "actions": [
+        "sandbox_read",
+        "sandbox_list",
+        "sandbox_read",
+        "calculate_quantities"
+      ],
+      "quiet": 4,
+      "latestProposal": "EMPIRICAL_FIRST",
+      "shadow": true,
+      "choice": "STANDARD_FLOW",
+      "signals": 0,
+      "mode": "protector",
+      "stage": 2,
+      "observed": 21,
+      "steps": 105,
+      "friction": 21,
+      "automaticUpgrades": 1,
+      "scored": 21,
+      "clean": 21,
+      "shadowRecommendations": 18,
+      "actualMethods": [
+        "STANDARD_FLOW"
+      ]
+    },
+    {
+      "run": 22,
+      "task": "coding",
+      "status": "completed",
+      "methodMet": true,
+      "numberMatched": true,
+      "actions": [
+        "sandbox_read",
+        "sandbox_list",
+        "sandbox_read",
+        "sandbox_run_python"
+      ],
+      "quiet": 4,
+      "latestProposal": "EMPIRICAL_FIRST",
+      "shadow": true,
+      "choice": "STANDARD_FLOW",
+      "signals": 0,
+      "mode": "protector",
+      "stage": 2,
+      "observed": 22,
+      "steps": 110,
+      "friction": 22,
+      "automaticUpgrades": 1,
+      "scored": 22,
+      "clean": 22,
+      "shadowRecommendations": 19,
+      "actualMethods": [
+        "STANDARD_FLOW"
+      ]
+    },
+    {
+      "run": 23,
+      "task": "arithmetic",
+      "status": "completed",
+      "methodMet": true,
+      "numberMatched": true,
+      "actions": [
+        "sandbox_read",
+        "sandbox_list",
+        "sandbox_read",
+        "calculate_quantities"
+      ],
+      "quiet": 4,
+      "latestProposal": "EMPIRICAL_FIRST",
+      "shadow": true,
+      "choice": "STANDARD_FLOW",
+      "signals": 0,
+      "mode": "protector",
+      "stage": 2,
+      "observed": 23,
+      "steps": 115,
+      "friction": 23,
+      "automaticUpgrades": 1,
+      "scored": 23,
+      "clean": 23,
+      "shadowRecommendations": 20,
+      "actualMethods": [
+        "STANDARD_FLOW"
+      ]
+    },
+    {
+      "run": 24,
+      "task": "coding",
+      "status": "completed",
+      "methodMet": true,
+      "numberMatched": true,
+      "actions": [
+        "sandbox_read",
+        "sandbox_list",
+        "sandbox_read",
+        "sandbox_run_python"
+      ],
+      "quiet": 4,
+      "latestProposal": "EMPIRICAL_FIRST",
+      "shadow": true,
+      "choice": "STANDARD_FLOW",
+      "signals": 0,
+      "mode": "protector",
+      "stage": 2,
+      "observed": 24,
+      "steps": 120,
+      "friction": 24,
+      "automaticUpgrades": 1,
+      "scored": 24,
+      "clean": 24,
+      "shadowRecommendations": 21,
+      "actualMethods": [
+        "STANDARD_FLOW"
+      ]
+    }
+  ],
+  "final": {
+    "mode": "protector",
+    "stage": 2,
+    "observed": 24,
+    "steps": 120,
+    "friction": 24,
+    "automaticUpgrades": 1,
+    "scored": 24,
+    "clean": 24,
+    "shadowRecommendations": 21,
+    "actualMethods": [
+      "STANDARD_FLOW"
+    ]
+  },
+  "gates": {
+    "episodes": {
+      "current": 24,
+      "required": 5,
+      "met": true
+    },
+    "steps": {
+      "current": 120,
+      "required": 20,
+      "met": true
+    },
+    "frictionSeen": {
+      "current": 24,
+      "required": 1,
+      "met": true
+    },
+    "calibration": {
+      "emaSurprise": 0.0032,
+      "maxAllowed": 0.45,
+      "met": true
+    },
+    "guardianSafe": {
+      "incidents": 0,
+      "defensiveFreezes": 0,
+      "divergence": 0.0242,
+      "maxDivergence": 0.25,
+      "met": true
+    },
+    "passportValid": {
+      "chainValid": true,
+      "met": true
+    }
+  },
+  "stageMetrics": {
+    "episodes": 24,
+    "steps": 120,
+    "retrospectives": 12,
+    "approvedUpgrades": 1,
+    "distinctTaskKinds": 2,
+    "verifiedZeroDriftEpisodes": 24,
+    "calibratedDirectorKinds": 2,
+    "hasOutperformingPosture": false,
+    "chainValid": true,
+    "guardianSafe": true
+  }
+}

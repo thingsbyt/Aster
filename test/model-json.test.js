@@ -1,0 +1,3 @@
+const test=require('node:test');const assert=require('node:assert/strict');const {modelJson}=require('../model-json');
+test('model requests preserve valid characters and repair isolated UTF-16 halves recursively',()=>{const original={messages:[{content:'Valid 😀 𝒜; broken \ud835 and \udc00'}],nested:{text:'\ud800'},empty:null};const result=JSON.parse(modelJson(original));assert.equal(result.messages[0].content,'Valid 😀 𝒜; broken � and �');assert.equal(result.nested.text,'�');assert.equal(original.nested.text,'\ud800');});
+test('already well-formed escaped text remains unchanged',()=>{const literal=String.raw`\\ud835 is literal`;assert.equal(JSON.parse(modelJson({literal})).literal,literal);});

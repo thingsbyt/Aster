@@ -1,0 +1,62 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm');
+const ctx={};
+vm.runInNewContext(require('node:fs').readFileSync(require.resolve('../pip-field-ui.js'),'utf8'),ctx);
+const {percent,delta,units,message,gainLabel,inputReadings,proposal,designAction,blockReason}=ctx.PipFieldUI;
+test('an unknown sensor, a regression and a zero score stay distinct',()=>{
+ assert.equal(percent(null),'No data');
+ assert.equal(percent(0),'0%');
+ assert.equal(percent(21/24),'88%');
+ assert.equal(delta(null),'No change data');
+ assert.equal(delta(-2/48),'-4.2 pts');
+ assert.equal(delta(0),'0 pts');
+ assert.equal(delta(5/48),'+10.4 pts');
+ assert.equal(units(.010343),'0.0103');
+ assert.equal(units(0),'0');assert.equal(units(null),'Unknown');
+});
+test('the scheduler supplies the reported status and resuming a paused discovery explains the side effect',()=>{
+ const reason='A task has priority.';
+ assert.equal(message({enabled:true,reason},{enabled:true}),reason);
+ assert.match(message({enabled:false},{enabled:false}),/title suggestions/);
+});
+test('a flat curiosity score can describe either a plateau or mastery, with no invented input data',()=>{
+ assert.match(gainLabel({curiosity:null}),/Two practice rounds/);
+ assert.match(gainLabel({curiosity:0,senses:[{accuracy:1}]}),/All recent checks passed/);
+ assert.match(gainLabel({curiosity:0,senses:[{accuracy:.1}]}),/No clear recent gain/);
+ assert.match(gainLabel({curiosity:.145}),/Recent gains/);
+ assert.equal(inputReadings([])[0].value,'No attempts recorded');
+ const rows=inputReadings([{name:'dictation',n:5,ok:0},{name:'vision',n:3,ok:2},{name:'other',n:6,ok:6}]);
+ assert.equal(rows.length,1);
+ assert.equal(rows[0].value,'2 of 3 received (67%)');
+ assert.equal(rows[0].title,'Visual check');
+ assert.equal(inputReadings([{name:'vision',n:2,ok:9}])[0].value,'No attempts recorded');
+});
+test('candidate scores can improve, worsen, or stay flat independently of a retention decision',()=>{
+ assert.match(proposal(),/Awaiting/);
+ assert.equal(proposal({before:0,after:2,tests:4,kept:false}),'Candidate rejected / 0 to 2 correct out of 4 (+2)');
+ assert.equal(proposal({before:3,after:2,tests:4,kept:false}),'Candidate rejected / 3 to 2 correct out of 4 (-1)');
+ assert.equal(proposal({before:0,after:0,tests:16,kept:false,rule:''}),'No qualifying rule / 0 correct out of 16 with existing rules');
+ assert.equal(proposal({before:3,after:4,tests:4,kept:true}),'Specialist kept / 3 to 4 correct out of 4 (+1)');
+});
+test('model design discloses both schedules, allows setup without a model and remains stoppable',()=>{
+ assert.equal(designAction({discovery:{}}),null);
+ const designer={enabled:false,state:'off',reason:''};
+ const profile={enabled:true,model:false,discovery:{designer}};
+ const start=designAction(profile);
+ assert.match(start.note,/continuous training and idle study/);
+ assert.match(start.note,/Connect a local model/);
+ assert.equal(start.disabled,false);
+ assert.equal(designAction({...profile,stopped:true}).disabled,true);
+ assert.equal(designAction({...profile,modelProposals:false}).disabled,true);
+ assert.match(blockReason({...profile,enabled:false,stopped:true}),/Emergency stop/);
+ assert.equal(blockReason({...profile,enabled:false,trainingBlock:'Quarantined journal.'}),'Quarantined journal.');
+ assert.equal(blockReason({...profile,error:'Unavailable.',stopped:true}),'Unavailable.');
+ Object.assign(designer,{enabled:true,state:'retry',reason:'Invalid design.',nextAt:Date.now()+60000});
+ assert.equal(designAction({...profile,stopped:true}).disabled,false);
+ const pause=designAction(profile);
+ assert.equal(pause.disabled,false);
+ assert.match(pause.note,/unchanged/);
+ assert.match(pause.reason,/Invalid design\. Earliest next attempt/);
+ designer.nextAt=0;
+ assert.equal(designAction(profile).reason,'Invalid design.');
+});

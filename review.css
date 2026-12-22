@@ -1,0 +1,37 @@
+:root{color-scheme:light;font-family:'Segoe UI',sans-serif;color:#352c3a;background:#fbf9fc}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;display:flex;flex-direction:column}
+header{padding:22px 28px 14px;border-bottom:1px solid #e9e1ed}
+.eyebrow{color:#9979b5;font-size:10px;letter-spacing:1.5px;font-weight:700}
+h1{font-size:21px;margin:8px 0 6px}
+p{font-size:12px;color:#8b7d93;margin:0}
+.timer-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:8px 12px;border-radius:8px;background:#f4eef9;border:1px solid #dfd2eb;font-size:12px;color:#543e6e}
+.timer-bar.urgent{background:#fff4ec;border-color:#e8bfa2;color:#8a4319}
+.timer-bar.paused{background:#eef5f0;border-color:#c6decb;color:#285436}
+#timer-pause{font:600 11px 'Segoe UI';padding:5px 10px;border-radius:6px;background:#fff;color:#4f3a69;border:1px solid #cfbcdc;cursor:pointer;white-space:nowrap}
+.timer-bar.paused #timer-pause{color:#285436;border-color:#a9ceb2}
+main{min-height:0;flex:1;overflow:auto;margin:16px 28px;border:1px solid #e9e1ed;border-radius:8px;background:#fff}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;line-height:1.55;font:12px Consolas,monospace;margin:0;padding:16px}
+footer{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;padding:0 28px 22px}
+button{font:600 12px 'Segoe UI';border-radius:7px;padding:10px 15px;cursor:pointer}
+#cancel{background:#f6f1f8;color:#66586f;border:1px solid #e5dbe9}
+#approve{background:#8057bd;color:#fff;border:0}
+#approve-session{background:#f2ecfa;color:#5d3b91;border:1px solid #d4c4eb}
+#block-new-sites{background:#fff5ed;color:#8f4716;border:1px solid #e5c3a7}
+#stop-task{margin-right:auto;background:#fff1f0;color:#a32c32;border:1px solid #d99a9e}
+:root[data-theme="dark"]{color-scheme:dark;color:#eceef6;background:#12141e}
+:root[data-theme="dark"] header{border-bottom-color:#262d42}
+:root[data-theme="dark"] .eyebrow{color:#b49ef2}
+:root[data-theme="dark"] p{color:#919ab5}
+:root[data-theme="dark"] .timer-bar{background:#1c1930;border-color:#3b325c;color:#d9cefa}
+:root[data-theme="dark"] .timer-bar.urgent{background:#2e1c12;border-color:#7c4723;color:#fed7aa}
+:root[data-theme="dark"] .timer-bar.paused{background:#102820;border-color:#245e4b;color:#86efac}
+:root[data-theme="dark"] #timer-pause{background:#161a27;color:#ddd2ff;border-color:#4b3e78}
+:root[data-theme="dark"] .timer-bar.paused #timer-pause{color:#86efac;border-color:#2c735b}
+:root[data-theme="dark"] main{border-color:#272e44;background:#0d1018}
+:root[data-theme="dark"] pre{color:#e2e8f0}
+:root[data-theme="dark"] #cancel{background:#1b2030;color:#cfd5e8;border-color:#323a54}
+:root[data-theme="dark"] #approve{background:#7c52e0;color:#fff}
+:root[data-theme="dark"] #approve-session{background:#241e3c;color:#dcd0ff;border-color:#4d3e7c}
+:root[data-theme="dark"] #block-new-sites{background:#2c1e12;color:#fdba74;border-color:#754a22}
+:root[data-theme="dark"] #stop-task{background:#32151b;color:#fda4af;border-color:#822e3c}

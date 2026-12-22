@@ -1,0 +1,45 @@
+{
+  "seed": 7343,
+  "defender": {
+    "counts": {
+      "trial": [
+        6,
+        0
+      ],
+      "control": [
+        0,
+        6
+      ]
+    },
+    "preferred": "preferred",
+    "reopened": "trial",
+    "held": {
+      "guided": 12,
+      "baseline": 0,
+      "n": 12
+    },
+    "regression": "paused",
+    "withdrawals": 1
+  },
+  "director": [
+    {
+      "initial": "Standard Flow",
+      "trained": "Empirical-First",
+      "scored": 18,
+      "reopened": "Empirical-First",
+      "clean": 12,
+      "cold": 0,
+      "n": 12
+    },
+    {
+      "initial": "Standard Flow",
+      "trained": "Standard Flow",
+      "scored": 18,
+      "reopened": "Standard Flow",
+      "clean": 12,
+      "cold": 12,
+      "n": 12
+    }
+  ],
+  "contrasts": 2
+}

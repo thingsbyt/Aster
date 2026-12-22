@@ -1,0 +1,23 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
+const {ChatStore}=require('../chat-store');
+const {interruptedTask}=require('../work-state');
+test('interrupted work remains available across a restart and subsequent requests only in its chat',async t=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'i-recovery-'));
+ t.after(()=>fs.rm(dir,{recursive:true,force:true}));
+ let store=await new ChatStore(dir).load();
+ const id=(await store.list()).activeId;
+ await store.startTask(id,'Build the demo');
+ await store.taskDirection(id,'Keep sound optional');
+ await store.taskAction(id,'draft_preview',false,'Missing draft');
+ assert.equal(interruptedTask(await store.get(id),true),null);
+ store=await new ChatStore(dir).load();
+ assert.equal(interruptedTask(await store.get(id)).status,'interrupted');
+ await store.startTask(id,'Where did we leave off?');
+ await store.finishTask(id,'ended');
+ store=await new ChatStore(dir).load();
+ const record=interruptedTask(await store.get(id));
+ assert.equal(record.goal,'Build the demo');assert.equal(record.lastDirection,'Keep sound optional');assert.equal(record.lastAction.ok,false);
+ const other=await store.create();assert.equal(interruptedTask(other),null);
+});

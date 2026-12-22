@@ -1,0 +1,5 @@
+(function(root){
+ function bands(length,isGap){const result=[];let start=0,i=0;while(i<length){if(!isGap(i)){i++;continue;}let end=i+1;while(end<length&&isGap(end))end++;if(end-i>=2){if(i-start>=20)result.push([start,i]);start=end;}i=end;}if(length-start>=20)result.push([start,length]);return result;}
+ function detectPanels(data,width,height){if(!Number.isInteger(width)||!Number.isInteger(height)||width<20||height<20||width*height>40000000||data.length!==width*height*4)throw new Error('Invalid or oversized image.');const white=(x,y)=>{const i=(y*width+x)*4;return data[i+3]<16||(data[i]>235&&data[i+1]>235&&data[i+2]>235)};const rows=bands(height,y=>{let n=0;for(let x=0;x<width;x++)if(white(x,y))n++;return n/width>=0.96;});const out=[];for(const [top,bottom] of rows){const cols=bands(width,x=>{let n=0;for(let y=top;y<bottom;y++)if(white(x,y))n++;return n/(bottom-top)>=0.96;});for(const [left,right] of cols)out.push({x:left,y:top,width:right-left,height:bottom-top});}return out.slice(0,40);}
+ if(typeof module!=='undefined'&&module.exports)module.exports={detectPanels};else root.detectPanels=detectPanels;
+})(globalThis);

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Move your profile</title>
+<link rel="stylesheet" href="profile.css">
+</head><body><main>
+<div class="kicker">ASTER &nbsp; / &nbsp; PRIVATE TRANSFER</div>
+<h1 id="title">Move your profile</h1>
+<p id="info"></p>
+<label for="password">Passphrase <span>12 or more characters</span></label>
+<input type="password" id="password" autocomplete="off" maxlength="512" spellcheck="false" disabled>
+<div id="confirmation" hidden>
+<label for="repeat">Repeat passphrase</label>
+<input type="password" id="repeat" autocomplete="off" maxlength="512" spellcheck="false">
+</div>
+<p class="tip" id="tip"></p>
+<div id="note" aria-live="polite"></div>
+<footer><div></div><button id="cancel">Cancel</button><button id="save" disabled>Continue</button></footer>
+</main></body></html>
