@@ -35,7 +35,8 @@
     "test:studio": "node test/studio/checks.cjs",
     "test:desktop": "node --test test/first-run.test.js test/desktop-platform.test.js test/model-startup.test.js test/transfer-profiles.test.js test/distribution.test.js",
     "dist:win": "node scripts/build-check.cjs prepare win32-x64 && npm exec --yes --package=electron-builder@26.18.0 -- electron-builder --win nsis --x64 --publish never && node scripts/build-check.cjs verify",
-    "dist:mac": "node scripts/build-check.cjs prepare darwin && npm exec --yes --package=electron-builder@26.18.0 -- electron-builder --mac dmg --publish never && node scripts/build-check.cjs verify",
+    "pack:mac": "npm exec --yes --package=electron-builder@26.18.0 -- electron-builder --mac dmg --publish never",
+    "dist:mac": "node scripts/build-check.cjs prepare darwin && npm run pack:mac && node scripts/build-check.cjs verify",
     "stage:win": "node scripts/stage-windows.cjs"
   },
   "build": {

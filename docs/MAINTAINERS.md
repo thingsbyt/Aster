@@ -75,7 +75,7 @@ Stop on a flag or incomplete review. If a credential was committed, remove it fr
 
 ## Build and check installers
 
-1. Open **Actions > Desktop installers**. Pushes to **main** that change the workflow or build checks start a test build. To test any other revision manually, choose **Run workflow** and select the branch. Treat logs and artifacts in a public repository as public. These jobs must use synthetic data only.
+1. Open **Actions > Desktop installers**. Changes to the workflow, package files, staging script or build checks on **main** start a test build. To test any other revision manually, choose **Run workflow** and select the branch. Treat logs and artifacts in a public repository as public. These jobs must use synthetic data only.
 2. Wait for Windows x64, Apple Silicon and Intel Mac. Each job installs its own native dependencies, runs desktop checks and tests the packaged app in a disposable profile. Both Mac jobs also try a synthetic profile exported by the Windows job with simulated device keys.
 3. Open the run and scroll to **Artifacts**. Choose **Aster-Windows-x64**, **Aster-Mac-arm64** or **Aster-Mac-x64**. Extract the archive and keep its checksum alongside the installer. The synthetic profile is a test fixture.
 4. [Install](SETUP.md#get-the-app) on a clean account on each platform. Confirm the correct icon, launch, connection on port 8081, PDF opening, restart, profile transfer and return to the original profile. Check both Mac chips. The launch test alone cannot prove the downloaded installer works.

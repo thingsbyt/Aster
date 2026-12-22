@@ -6,7 +6,10 @@ on:
     tags: ['v*']
     paths:
       - .github/workflows/desktop.yml
+      - package.json
+      - package-lock.json
       - scripts/build-check.cjs
+      - scripts/stage-windows.cjs
 permissions:
   contents: read
 jobs:
@@ -47,9 +50,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - runner: macos-26
+          - runner: macos-15
             cpu: arm64
-          - runner: macos-26-intel
+          - runner: macos-15-intel
             cpu: x64
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 35
@@ -65,7 +68,12 @@ jobs:
       - run: npm ci --include=optional
       - run: node scripts/build-check.cjs prepare darwin-${{ matrix.cpu }}
       - run: npm run test:desktop
-      - run: npm run dist:mac
+      - name: Package the app and disk image
+        run: npm run pack:mac
+        timeout-minutes: 15
+      - name: Verify the bundle, signature and disk image, then launch Aster
+        run: node scripts/build-check.cjs verify
+        timeout-minutes: 5
       - uses: actions/upload-artifact@v7
         with:
           name: Aster-Mac-${{ matrix.cpu }}

@@ -45,16 +45,21 @@ const {target,checkEnvironment,nativeHeader,checkCanvas,digest}=require('../scri
 test('native installer jobs build separate CPU packages, manual runs cannot release, version tags can only draft',()=>{
  const yaml=fs.readFileSync(path.join(root,'.github/workflows/desktop.yml'),'utf8');
  const [build,draft]=yaml.split('\n  draft:\n');
- assert.match(build,/^on:\n  workflow_dispatch:\n  push:\n    branches: \[main\]\n    tags: \['v\*'\]\n    paths:\n      - \.github\/workflows\/desktop\.yml\n      - scripts\/build-check\.cjs\npermissions:\n  contents: read\njobs:/m);
+ assert.match(build,/^on:\n  workflow_dispatch:\n  push:\n    branches: \[main\]\n    tags: \['v\*'\]\n    paths:\n/m);
+ const paths=build.split('    paths:\n')[1].split('\npermissions:')[0].split('\n');
+ for(const file of ['.github/workflows/desktop.yml','package.json','package-lock.json','scripts/build-check.cjs','scripts/stage-windows.cjs'])
+  assert.ok(paths.includes('      - '+file),file);
+ assert.match(build,/^permissions:\n  contents: read\njobs:/m);
  assert.doesNotMatch(build,/contents: write|pull_request|write-all|gh release|GH_TOKEN/);
- assert.match(build,/windows-2025[\s\S]*profile.cjs save[\s\S]*macos-26\n\s+cpu: arm64[\s\S]*macos-26-intel\n\s+cpu: x64[\s\S]*profile.cjs load/);
+ assert.match(build,/windows-2025[\s\S]*profile.cjs save[\s\S]*macos-\d+\n\s+cpu: arm64[\s\S]*macos-\d+-intel\n\s+cpu: x64[\s\S]*profile.cjs load/);
  assert.equal((build.match(/npm ci --include=optional/g)||[]).length,2);
  assert.match(build,/prepare darwin-\$\{\{ matrix\.cpu \}\}/);
- for(const run of ['win','mac']){
-  const cmd=pkg.scripts['dist:'+run];
-  assert.match(cmd,/build-check\.cjs prepare .*electron-builder@[\d.]+ .*--publish never && node scripts\/build-check\.cjs verify$/);
-  if(run==='mac')assert.doesNotMatch(cmd,/--(?:arm64|x64)/);
- }
+ const pack=pkg.scripts['pack:mac'];
+ assert.match(pack,/electron-builder@[\d.]+ -- electron-builder --mac dmg --publish never$/);
+ assert.doesNotMatch(pack,/--(?:arm64|x64)/);
+ assert.match(pkg.scripts['dist:win'],/build-check\.cjs prepare win32-x64 .*electron-builder@[\d.]+ .*--publish never && node scripts\/build-check\.cjs verify$/);
+ assert.match(pkg.scripts['dist:mac'],/build-check\.cjs prepare darwin && npm run pack:mac && node scripts\/build-check\.cjs verify$/);
+ assert.match(build,/npm run pack:mac[\s\S]*run: node scripts\/build-check\.cjs verify[\s\S]*name: Aster-Mac-/);
  assert.match(draft,/if: github\.event_name == 'push' && startsWith\(github\.ref, 'refs\/tags\/v'\)/);
  assert.match(draft,/needs: \[windows, mac\]/);
  assert.match(draft,/contents: write/);
